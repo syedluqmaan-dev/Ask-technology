@@ -66,6 +66,12 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 90],
     minimumCacheTTL: 60 * 60 * 24 * 30,
+    // Site files, plus CMS uploads (served by this app at /api/media/file/… with Payload's storage prefix).
+    localPatterns: [
+      { pathname: "/api/media/file/**", search: "?prefix=media" },
+      { pathname: "/api/media/file/**", search: "" },
+      { pathname: "/**", search: "" },
+    ],
     remotePatterns: [
       ...(LEGACY ? [{ protocol: "https" as const, hostname: new URL(LEGACY).hostname }] : []),
       { protocol: "https", hostname: "*.supabase.co" },
@@ -80,6 +86,12 @@ const nextConfig: NextConfig = {
       { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/videos/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }] },
       { source: "/images/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }] },
+      // Public CMS images and PDFs (CVs live in a separate private collection and are not matched here).
+      // Cached for a week in browsers and a month at Vercel's edge, so each file isn't re-fetched from storage on every visit.
+      ...["/api/media/file/:path*", "/api/documents/file/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400" }],
+      })),
     ];
   },
   async redirects() {

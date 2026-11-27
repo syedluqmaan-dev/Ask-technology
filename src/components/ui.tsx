@@ -218,10 +218,20 @@ export function LinkCard({ href, title, text, icon, cta = "Learn more" }: { href
 }
 
 /** Heading text with the chosen words shown in the brand gradient. */
+/**
+ * Shows the CMS "gradient words" in blue. Forgiving of editor typos: ignores extra spaces and letter case,
+ * and if the words don't all match, highlights the longest leading part that does.
+ */
 export function Accent({ text, accent }: { text: string; accent?: string }) {
-  const i = accent ? text.indexOf(accent) : -1;
-  if (!accent || i < 0) return <>{text}</>;
-  return <>{text.slice(0, i)}<span className="grad-text">{accent}</span>{text.slice(i + accent.length)}</>;
+  const words = (accent || "").trim().split(/\s+/).filter(Boolean);
+  const lower = text.toLowerCase();
+  for (let n = words.length; n > 0; n--) {
+    const phrase = words.slice(0, n).join(" ");
+    if (n < words.length && phrase.length < 4) break;
+    const i = lower.indexOf(phrase.toLowerCase());
+    if (i >= 0) return <>{text.slice(0, i)}<span className="grad-text">{text.slice(i, i + phrase.length)}</span>{text.slice(i + phrase.length)}</>;
+  }
+  return <>{text}</>;
 }
 
 /** Compact linked row with icon, as used for "Works well with" in the approved design. */

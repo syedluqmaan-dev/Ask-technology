@@ -1,10 +1,25 @@
 import type { Settings } from "@/lib/types";
 
+const LIVE_URL = "https://www.asktek.net";
+
+/**
+ * Public address used in canonical tags, the sitemap and structured data.
+ * On the live (production) deployment it is always the real domain, even if NEXT_PUBLIC_SERVER_URL
+ * was left as localhost or a *.vercel.app address, so Google never indexes the wrong host.
+ */
+function siteUrl() {
+  const env = (process.env.NEXT_PUBLIC_SERVER_URL || "").replace(/\/$/, "");
+  const live = process.env.VERCEL_ENV === "production";
+  if (!env) return LIVE_URL;
+  if (live && /localhost|127\.0\.0\.1|\.vercel\.app/.test(env)) return LIVE_URL;
+  return env;
+}
+
 /** Default site settings. Editable in CMS → Settings → Site settings. */
 export const settings: Settings = {
   name: "ASK Technology",
   legalName: "ASK Technology",
-  url: (process.env.NEXT_PUBLIC_SERVER_URL || "https://www.asktek.net").replace(/\/$/, ""),
+  url: siteUrl(),
   tagline: "Garment ERP software for manufacturers, exporters and buying houses",
   description:
     "ASK Technology builds TARGET 360, the garment ERP software used by apparel manufacturers, exporters, buying houses and fashion brands to run costing, sampling, production, quality and shipment in one system.",

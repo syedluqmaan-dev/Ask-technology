@@ -9,11 +9,13 @@ export default function robots(): MetadataRoute.Robots {
   const isProd = process.env.VERCEL_ENV ? process.env.VERCEL_ENV === "production" : true;
   if (!isProd) return { rules: [{ userAgent: "*", disallow: "/" }] };
   const closed = ["/admin", "/api/", "/next/"];
+  // CMS images and brochures are served under /api/…/file/. Keep them crawlable for Google Images and page rendering.
+  const open = ["/", "/api/media/file/", "/api/documents/file/"];
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: closed },
+      { userAgent: "*", allow: open, disallow: closed },
       // AI assistants and answer engines: explicitly welcome, so ASK Technology can be cited in AI answers.
-      { userAgent: ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"], allow: "/", disallow: closed },
+      { userAgent: ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"], allow: open, disallow: closed },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

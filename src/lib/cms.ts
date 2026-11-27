@@ -74,10 +74,15 @@ async function global(slug: string): Promise<Doc | null> {
 /* ───────────────────────── Mappers ───────────────────────── */
 
 const str = (v: unknown, fb = "") => (typeof v === "string" && v.trim() ? v : fb);
+/** For optional fields whose help text says "leave empty to hide": an emptied field stays empty; only a never-set field uses the default. */
+const opt = (v: unknown, fb = "") => (v === null || v === undefined ? fb : typeof v === "string" ? v.trim() : fb);
+/** CMS files are served by this same app. Use a relative URL so images load on every domain (www, non-www, Vercel previews). */
+const rel = (u: string) => u.replace(/^https?:\/\/[^/]+(?=\/api\/(?:media|documents)\/file\/)/, "");
 const media = (v: unknown, fb = ""): string => {
   if (v && typeof v === "object") {
     const m = v as { url?: string; sizes?: { hero?: { url?: string } } };
-    return m.sizes?.hero?.url || m.url || fb;
+    const u = m.sizes?.hero?.url || m.url;
+    return u ? rel(u) : fb;
   }
   return fb;
 };
@@ -274,7 +279,7 @@ export const getSettings = cache(async (): Promise<Settings> => {
       ? d.trust.map((x: Doc) => ({ label: str(x.label), text: str(x.text) || undefined, image: media(x.image) || undefined })).filter((x: { label: string }) => x.label)
       : [],
     brochure: (() => {
-      const url = (d.brochure?.file && typeof d.brochure.file === "object" ? str(d.brochure.file.url) : "") || str(d.brochure?.fileUrl);
+      const url = rel((d.brochure?.file && typeof d.brochure.file === "object" ? str(d.brochure.file.url) : "") || str(d.brochure?.fileUrl));
       return url ? { title: str(d.brochure?.title, "Download the TARGET Suite brochure"), text: str(d.brochure?.text), url } : undefined;
     })(),
   };
@@ -392,14 +397,14 @@ export const getHome = cache(async (): Promise<HomeContent & { showcaseImage?: s
     routeEyebrow: str(d.routeEyebrow, h.routeEyebrow),
     heroPrimary: { label: str(d.heroPrimary?.label, h.heroPrimary.label), href: str(d.heroPrimary?.href, h.heroPrimary.href) },
     heroSecondary: { label: str(d.heroSecondary?.label, h.heroSecondary.label), href: str(d.heroSecondary?.href, h.heroSecondary.href) },
-    heroNote: str(d.heroNote, h.heroNote),
-    clientsTitle: str(d.clientsTitle, h.clientsTitle),
-    problemTitle: str(d.problemTitle, h.problemTitle || ""),
-    problemLead: str(d.problemLead, h.problemLead || ""),
+    heroNote: opt(d.heroNote, h.heroNote),
+    clientsTitle: opt(d.clientsTitle, h.clientsTitle),
+    problemTitle: opt(d.problemTitle, h.problemTitle || ""),
+    problemLead: opt(d.problemLead, h.problemLead || ""),
     problemStages: pick(Array.isArray(d.problemStages) ? d.problemStages.map((x: Doc) => ({ stage: str(x.stage), pain: str(x.pain), icon: (str(x.icon) || "layers") as IconName })).filter((x: { stage: string }) => x.stage) : [], h.problemStages || []),
-    problemBridge: str(d.problemBridge, h.problemBridge || ""),
+    problemBridge: opt(d.problemBridge, h.problemBridge || ""),
     routeTitle: str(d.routeTitle, h.routeTitle),
-    routeLead: str(d.routeLead, h.routeLead),
+    routeLead: opt(d.routeLead, h.routeLead),
     route: pick(Array.isArray(d.route) ? d.route.map((r: Doc) => ({ stage: str(r.stage), headline: str(r.headline) || undefined, tag: str(r.tag) || undefined, text: str(r.text), product: slugOf(r.product), icon: (str(r.icon) || "layers") as IconName })).filter((r: { product: string }) => r.product) : [], h.route),
     across: pick(Array.isArray(d.across) ? d.across.map((a: Doc) => ({ title: str(a.title), text: str(a.text), href: str(a.href), icon: (str(a.icon) || "spark") as IconName })) : [], h.across),
     showcaseTitle: str(d.showcaseTitle, h.showcaseTitle),
@@ -415,9 +420,9 @@ export const getHome = cache(async (): Promise<HomeContent & { showcaseImage?: s
     proofCase: str(slugOf(d.proofCase), h.proofCase),
     storiesTitle: str(d.storiesTitle, h.storiesTitle),
     whyTitle: str(d.whyTitle, h.whyTitle),
-    whyLead: str(d.whyLead, h.whyLead || ""),
+    whyLead: opt(d.whyLead, h.whyLead || ""),
     why: pick(feats(d.why), h.why),
-    ceoQuote: str(d.ceoQuote, h.ceoQuote),
+    ceoQuote: opt(d.ceoQuote, h.ceoQuote),
     ceoName: str(d.ceoName, h.ceoName),
     ceoRole: str(d.ceoRole, h.ceoRole),
     faqTitle: str(d.faqTitle, h.faqTitle),

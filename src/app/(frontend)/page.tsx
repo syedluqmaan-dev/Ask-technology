@@ -12,6 +12,7 @@ import { Brochure } from "@/components/Brochure";
 import { getAbout, getCaseStudies, getClients, getHome, getPosts, getProducts, getSettings, getTestimonials } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { itemList } from "@/lib/schema";
+import { telHref } from "@/lib/format";
 
 export const revalidate = 3600;
 
@@ -52,6 +53,9 @@ export default async function HomePage() {
               <Link className="btn btn-primary" href={h.heroPrimary.href}>{h.heroPrimary.label} <Arrow /></Link>
               <Link className="btn btn-ghost" href={h.heroSecondary.href}>{h.heroSecondary.label}</Link>
             </div>
+            {h.heroNote && s.phone && (
+              <p className="hero-note">{h.heroNote} <a href={telHref(s.phone)}>{s.phone}</a></p>
+            )}
             {h.heroPoints.length > 0 && (
               <ul className="trio">
                 {h.heroPoints.map((t) => <li key={t}><Check />{t}</li>)}
@@ -178,7 +182,7 @@ export default async function HomePage() {
             <p className="eyebrow chapter"><span>03</span>The intelligence</p>
             <h2 className="h2">{h.aiTitle}</h2>
             <p className="sub" style={{ margin: "18px 0 30px" }}>{h.aiLead}</p>
-            {/* On phones these become stacking cards: each one sticks and the next slides over it. */}
+            {/* On phones these become a list of cards. */}
             <div className="grid g2 ai-points" style={{ gap: "24px 28px" }}>
               {h.aiPoints.map((f, i) => (
                 <div key={f.title} className="ai-pt" style={{ display: "flex", gap: 14, "--i": i } as React.CSSProperties}>

@@ -2361,6 +2361,9 @@ export interface HomePage {
     label: string;
     href: string;
   };
+  /**
+   * Optional, e.g. “Prefer to talk? Call”. Shown under the hero buttons followed by the phone number from Site settings. Leave empty to hide.
+   */
   heroNote?: string | null;
   clientsTitle?: string | null;
   problemTitle?: string | null;
@@ -2440,14 +2443,8 @@ export interface HomePage {
         id?: string | null;
       }[]
     | null;
-  /**
-   * Leave empty to hide the dashboard showcase section on the home page.
-   */
   showcaseTitle?: string | null;
   showcaseLead?: string | null;
-  /**
-   * Product dashboard screenshot. Leave empty to use the default.
-   */
   showcaseImage?: (number | null) | Media;
   solutionsTitle?: string | null;
   solutionsLead?: string | null;
@@ -2530,6 +2527,9 @@ export interface HomePage {
     | null;
   ceoName?: string | null;
   ceoRole?: string | null;
+  /**
+   * Leave empty to hide the quote.
+   */
   ceoQuote?: string | null;
   faqTitle?: string | null;
   /**
@@ -3047,6 +3047,9 @@ export interface SiteSetting {
     country?: string | null;
   };
   mapUrl?: string | null;
+  /**
+   * For Google (structured data), in this format: Mo-Sa 09:30-18:30
+   */
   hours?: string | null;
   social?:
     | {

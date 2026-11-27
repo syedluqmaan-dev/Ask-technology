@@ -67,6 +67,8 @@ export function localBusiness(s: Settings) {
       addressCountry: s.address.country,
     },
     hasMap: s.mapUrl,
+    ...(s.hours ? { openingHours: s.hours } : {}),
+    areaServed: ["IN", "BD", "LK", "AE", "GB"],
   };
 }
 

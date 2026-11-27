@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Hero ad video, framed as the live TARGET 360 app in a browser window,
@@ -13,6 +13,24 @@ import { useRef, useState } from "react";
 export function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
+
+  // Load and play only while the video is on screen, so phones don't download it before the page is usable.
+  // Respects reduced motion and data saver: the poster image stays until the visitor taps play.
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) v.play().catch(() => {});
+        else if (v.muted) v.pause();
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
 
   const toggle = () => {
     const v = ref.current;
@@ -44,11 +62,10 @@ export function HeroVideo() {
             ref={ref}
             src="/videos/ask-ad-web.mp4"
             poster="/videos/ask-ad-poster.jpg"
-            autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             aria-label="ASK Technology TARGET 360 ERP product video"
             style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", background: "#F6F9FE" }}
           />

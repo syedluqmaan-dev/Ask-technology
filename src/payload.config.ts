@@ -19,8 +19,15 @@ import { pathFor, globalPaths } from "./cms/paths";
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
-const serverURL = (process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000").replace(/\/$/, "");
-const origins = Array.from(new Set([serverURL, serverURL.replace("://www.", "://"), "http://localhost:3000"]));
+const envURL = (process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000").replace(/\/$/, "");
+// On the live deployment, never point the CMS at localhost or a *.vercel.app address by mistake.
+const serverURL =
+  process.env.VERCEL_ENV === "production" && /localhost|127\.0\.0\.1|\.vercel\.app/.test(envURL) ? "https://www.asktek.net" : envURL;
+/** Addresses the CMS accepts signed-in requests from. Includes Vercel's own preview and production URLs, so editors can save from any of them. */
+const vercelHosts = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL].filter(Boolean).map((h) => `https://${h}`);
+const origins = Array.from(
+  new Set([serverURL, serverURL.replace("://www.", "://"), "https://www.asktek.net", "https://asktek.net", ...vercelHosts, "http://localhost:3000"]),
+);
 
 if (process.env.NODE_ENV === "production" && !process.env.PAYLOAD_SECRET) {
   throw new Error("PAYLOAD_SECRET is not set. Add it in Vercel → Settings → Environment Variables.");

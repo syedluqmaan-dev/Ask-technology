@@ -28,7 +28,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; line-height: 1.5; }
 img { max-width: 100%; display: block; }
 a { color: var(--deep); }
@@ -36,6 +36,8 @@ a:hover { color: var(--ink); }
 :focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; border-radius: 4px; }
 h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
+/* iPhone Safari zooms the whole page into any form field under 16px and leaves it zoomed. Keep fields at 16px on touch screens. */
+@media (max-width: 640px), (pointer: coarse) { input, select, textarea { font-size: 16px !important; } }
 ::selection { background: #cfe6fb; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -116,7 +118,7 @@ a.card { text-decoration: none; color: inherit; }
 .util a:hover { color: var(--deep); }
 .util .right a { margin: 0 0 0 22px; }
 .util .tag { color: var(--deep); font-weight: 600; }
-.site-header { position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid var(--line); }
+.site-header { position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,.92); -webkit-backdrop-filter: saturate(1.6) blur(12px); backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid var(--line); }
 .site-header .bar { display: flex; align-items: center; justify-content: space-between; height: 78px; gap: 24px; }
 .main-nav { display: flex; gap: 4px; align-items: center; height: 100%; }
 .nav-item { position: static; height: 100%; display: flex; align-items: center; }
@@ -140,8 +142,8 @@ a.card { text-decoration: none; color: inherit; }
 .mega-feature img { width: 100%; height: auto; border-radius: 10px; background: #fff; aspect-ratio: 16/9; object-fit: cover; object-position: left top; border: 1px solid var(--line); }
 .mega-feature:hover { border-color: var(--line-2); color: var(--ink); }
 .burger { display: none; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 12px; background: #fff; align-items: center; justify-content: center; cursor: pointer; }
-.drawer { position: fixed; inset: 0; top: 0; z-index: 90; background: #fff; overflow-y: auto; padding: 0 20px 32px; }
-.drawer-top { display: flex; justify-content: space-between; align-items: center; height: 70px; border-bottom: 1px solid var(--line); margin: 0 -20px 8px; padding: 0 20px; }
+.drawer { position: fixed; inset: 0; top: 0; z-index: 90; background: #fff; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px calc(32px + env(safe-area-inset-bottom)); }
+.drawer-top { position: sticky; top: 0; z-index: 1; background: #fff; display: flex; justify-content: space-between; align-items: center; height: 70px; border-bottom: 1px solid var(--line); margin: 0 -20px 8px; padding: 0 20px; }
 .drawer details { border-bottom: 1px solid var(--line); }
 .drawer summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font-family: var(--font-head); font-weight: 600; font-size: 19px; cursor: pointer; }
 .drawer summary::-webkit-details-marker { display: none; }
@@ -164,9 +166,13 @@ a.card { text-decoration: none; color: inherit; }
 .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(44, 62, 158, .09) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(180deg, #000 0%, transparent 75%); -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 75%); pointer-events: none; }
 .hero .wrap { position: relative; }
 .hero-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 48px; align-items: center; }
+/* Grid and flex children default to "never narrower than my content", which pushed content off small phones. Let them shrink. */
+.hero-grid > *, .split > *, .grid > *, .show > *, .book-grid > * { min-width: 0; }
 .pill { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 26px; padding: 6px 14px 6px 6px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--deep); box-shadow: var(--shadow-sm); text-decoration: none; }
 .pill span { padding: 4px 10px; border-radius: 999px; background: var(--grad); color: #fff; font-size: 12px; font-weight: 800; }
 .hero .lead { margin-top: 24px; max-width: 560px; }
+.hero-note { margin-top: 16px; font-size: 15px; color: var(--text); }
+.hero-note a { font-weight: 700; color: var(--deep); white-space: nowrap; }
 .trio { display: grid; grid-template-columns: repeat(2, max-content); gap: 12px 32px; margin-top: 34px; list-style: none; padding: 0; font-weight: 700; font-size: 15px; line-height: 1.35; color: var(--ink); }
 .trio li { display: flex; align-items: center; gap: 10px; }
 .trio li svg { flex: none; }
@@ -269,7 +275,7 @@ a.card { text-decoration: none; color: inherit; }
 
 /* ============ Logos marquee ============ */
 .logos { padding: 44px 0 52px; border-bottom: 1px solid var(--line); background: #fff; }
-.logos .label { text-align: center; font-size: 15px; color: var(--muted); margin-bottom: 26px; }
+.logos .label { text-align: center; font-size: 15px; color: var(--muted); margin: 0 auto 26px; padding: 0 20px; max-width: var(--wrap); }
 .logos .label b { color: var(--ink); }
 .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
 .marquee + .marquee { margin-top: 16px; }
@@ -416,7 +422,7 @@ a.case:hover .cover img { transform: scale(1.04); }
 .foot-bottom a { margin-left: 22px; }
 
 /* ============ Booking ============ */
-.booking-wrap { background: var(--tint); min-height: 100vh; }
+.booking-wrap { background: var(--tint); min-height: 100vh; min-height: 100dvh; }
 .focus-head { background: #fff; border-bottom: 1px solid var(--line); }
 .focus-head .wrap { display: flex; justify-content: space-between; align-items: center; height: 72px; gap: 16px; }
 .book-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: start; padding-top: 56px; padding-bottom: 80px; }
@@ -471,15 +477,17 @@ a.case:hover .cover img { transform: scale(1.04); }
 
 /* ============ Responsive ============ */
 @media (max-width: 1140px) {
-  .main-nav, .header-cta { display: none !important; }
+  .main-nav { display: none !important; }
   .burger { display: flex; }
-  .hero-grid { grid-template-columns: 1fr; }
+  .util .tag { display: none; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .float.f1 { left: 12px; } .float.f2 { right: 12px; }
   .explorer { grid-template-columns: 1fr; }
   .g5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .journey .track { display: none; }
 }
 @media (max-width: 900px) {
+  .util { display: none; }
   .split, .split.wide-l, .split.wide-r, .book-grid, .show { grid-template-columns: 1fr; gap: 40px; }
   .show.flip .show-media { order: 0; }
   .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -493,7 +501,7 @@ a.case:hover .cover img { transform: scale(1.04); }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; }
-  .util { display: none; }
+  .header-cta { display: none !important; }
   .site-header .bar { height: 68px; }
   .section { padding: 72px 0; }
   .section.sm { padding: 56px 0; }
@@ -941,26 +949,21 @@ html, body { overflow-x: clip; }
 }
 .why-n { -webkit-text-stroke: 1.4px #a7b6d2; }
 
-/* ============ Phones: stacking cards (Why ASK and AI points) ============
-   Each card sticks under the header; the next one slides up and covers it, a little lower, so the stack stays readable. */
+/* ============ Phones: card lists (Why ASK and AI points) ============
+   Plain stacked cards. (A sticky "deck" effect was removed: tall cards were covered before they could be read.) */
 @media (max-width: 640px) {
   .why-list { border-top: 0; display: flex; flex-direction: column; gap: 16px; padding-bottom: 8px; }
   .why-list li {
-    position: sticky; top: calc(84px + var(--i, 0) * 10px);
     padding: 22px 18px; border: 1px solid var(--line); border-radius: 18px; background: #fff;
-    box-shadow: 0 -10px 30px -18px rgba(23, 33, 63, .28), var(--shadow-sm);
+    box-shadow: var(--shadow-sm);
   }
   .why-list li .why-n { color: var(--indigo); -webkit-text-stroke-color: var(--indigo); }
 
   .ai-points { display: flex !important; flex-direction: column; gap: 14px !important; }
   .ai-pt {
-    position: sticky; top: calc(84px + var(--i, 0) * 10px);
     padding: 20px 18px; border: 1px solid var(--line); border-radius: 18px; background: #fff;
-    box-shadow: 0 -10px 30px -18px rgba(23, 33, 63, .28), var(--shadow-sm);
+    box-shadow: var(--shadow-sm);
   }
-}
-@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
-  .why-list li, .ai-pt { position: static; }
 }
 
 /* ============ Home story: chapter labels ============ */
@@ -1174,14 +1177,13 @@ html, body { overflow-x: clip; }
 .office-map-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 @media (max-width: 640px) { .office-map-frame { height: 210px; } }
 
-/* ============ Phones: stacking cards on product pages (.stack-m) ============
-   Same deck effect as Why ASK: each card sticks under the header and the next slides up over it, a little lower. */
+/* ============ Phones: card lists on product pages (.stack-m) ============
+   Each item becomes its own framed card, stacked normally. */
 @media (max-width: 640px) {
   .stack-m { display: flex !important; flex-direction: column; gap: 16px !important; }
   .stack-m > * {
-    position: sticky; top: calc(84px + var(--i, 0) * 10px);
     background-color: #fff; border: 1px solid var(--line); border-radius: 18px;
-    box-shadow: 0 -10px 30px -18px rgba(23, 33, 63, .28), var(--shadow-sm);
+    box-shadow: var(--shadow-sm);
   }
   :where(.stack-m) > * { padding: 22px 18px; }
   .stack-m > .card, .stack-m > .feat, .stack-m > li { padding: 22px 18px; }
@@ -1193,12 +1195,5 @@ html, body { overflow-x: clip; }
   .modes.stack-m > .mode + .mode { background: linear-gradient(180deg, var(--tint) 0%, #fff 100%); }
   /* A wrapper around a card that already has its own frame (customer stories): keep the stacking, drop the second frame. */
   .stack-m > :has(> .card) { padding: 0 !important; border: 0; background: none; box-shadow: none; }
-  .stack-m > :has(> .card) > .card { box-shadow: 0 -10px 30px -18px rgba(23, 33, 63, .28), var(--shadow-sm); }
-  .stack-m > :nth-child(2) { --i: 1; } .stack-m > :nth-child(3) { --i: 2; } .stack-m > :nth-child(4) { --i: 3; }
-  .stack-m > :nth-child(5) { --i: 4; } .stack-m > :nth-child(6) { --i: 5; } .stack-m > :nth-child(7) { --i: 6; }
-  .stack-m > :nth-child(8) { --i: 7; } .stack-m > :nth-child(9) { --i: 8; } .stack-m > :nth-child(10) { --i: 9; }
-  .stack-m > :nth-child(11) { --i: 10; } .stack-m > :nth-child(12) { --i: 11; } .stack-m > :nth-child(n+13) { --i: 12; }
-}
-@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
-  .stack-m > * { position: static; }
+  .stack-m > :has(> .card) > .card { box-shadow: var(--shadow-sm); }
 }
