@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/seo";
  * Only the CMS, API and preview routes are closed. Preview deployments block all crawling.
  */
 export default function robots(): MetadataRoute.Robots {
-  const isProd = process.env.VERCEL_ENV ? process.env.VERCEL_ENV === "production" : true;
+  const isProd = process.env.VERCEL_ENV ? process.env.VERCEL_ENV === "production" : process.env.CONTEXT ? process.env.CONTEXT === "production" : true;
   if (!isProd) return { rules: [{ userAgent: "*", disallow: "/" }] };
   const closed = ["/admin", "/api/", "/next/"];
   // CMS images and brochures are served under /api/…/file/. Keep them crawlable for Google Images and page rendering.

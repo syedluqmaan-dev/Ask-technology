@@ -22,9 +22,11 @@ const dirname = path.dirname(filename);
 const envURL = (process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000").replace(/\/$/, "");
 // On the live deployment, never point the CMS at localhost or a *.vercel.app address by mistake.
 const serverURL =
-  process.env.VERCEL_ENV === "production" && /localhost|127\.0\.0\.1|\.vercel\.app/.test(envURL) ? "https://www.asktek.net" : envURL;
+  (process.env.VERCEL_ENV === "production" || process.env.CONTEXT === "production") && /localhost|127\.0\.0\.1|\.vercel\.app|\.netlify\.app/.test(envURL) ? "https://www.asktek.net" : envURL;
 /** Addresses the CMS accepts signed-in requests from. Includes Vercel's own preview and production URLs, so editors can save from any of them. */
-const vercelHosts = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL].filter(Boolean).map((h) => `https://${h}`);
+const vercelHosts = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL].filter(Boolean).map((h) => `https://${h}`)
+  // Netlify gives full URLs for the site, this deploy and its branch/preview.
+  .concat([process.env.URL, process.env.DEPLOY_URL, process.env.DEPLOY_PRIME_URL].filter((u): u is string => !!u && u.startsWith("https://")));
 const origins = Array.from(
   new Set([serverURL, serverURL.replace("://www.", "://"), "https://www.asktek.net", "https://asktek.net", ...vercelHosts, "http://localhost:3000"]),
 );

@@ -9,9 +9,9 @@ const LIVE_URL = "https://www.asktek.net";
  */
 function siteUrl() {
   const env = (process.env.NEXT_PUBLIC_SERVER_URL || "").replace(/\/$/, "");
-  const live = process.env.VERCEL_ENV === "production";
+  const live = process.env.VERCEL_ENV === "production" || process.env.CONTEXT === "production";
   if (!env) return LIVE_URL;
-  if (live && /localhost|127\.0\.0\.1|\.vercel\.app/.test(env)) return LIVE_URL;
+  if (live && /localhost|127\.0\.0\.1|\.vercel\.app|\.netlify\.app/.test(env)) return LIVE_URL;
   return env;
 }
 

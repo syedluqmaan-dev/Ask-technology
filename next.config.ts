@@ -2,7 +2,12 @@ import type { NextConfig } from "next";
 import { withPayload } from "@payloadcms/next/withPayload";
 
 const LEGACY = process.env.LEGACY_ORIGIN || "";
-const isProd = process.env.VERCEL_ENV ? process.env.VERCEL_ENV === "production" : process.env.NODE_ENV === "production";
+// Vercel sets VERCEL_ENV, Netlify sets CONTEXT. Preview/branch deploys on either are kept out of Google.
+const isProd = process.env.VERCEL_ENV
+  ? process.env.VERCEL_ENV === "production"
+  : process.env.CONTEXT
+    ? process.env.CONTEXT === "production"
+    : process.env.NODE_ENV === "production";
 
 /** Content-Security-Policy for the public website (the CMS at /admin uses its own). */
 const csp = [
