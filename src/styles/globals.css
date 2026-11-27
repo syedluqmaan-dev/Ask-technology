@@ -949,21 +949,26 @@ html, body { overflow-x: clip; }
 }
 .why-n { -webkit-text-stroke: 1.4px #a7b6d2; }
 
-/* ============ Phones: card lists (Why ASK and AI points) ============
-   Plain stacked cards. (A sticky "deck" effect was removed: tall cards were covered before they could be read.) */
+/* ============ Phones: stacking cards (Why ASK and AI points) ============
+   Each card sticks under the header; the next one slides up and covers it, a little lower, so the stack stays readable. */
 @media (max-width: 640px) {
   .why-list { border-top: 0; display: flex; flex-direction: column; gap: 16px; padding-bottom: 8px; }
   .why-list li {
+    position: sticky; top: calc(84px + var(--i, 0) * 10px);
     padding: 22px 18px; border: 1px solid var(--line); border-radius: 18px; background: #fff;
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 -10px 30px -18px rgba(23, 33, 63, .28), var(--shadow-sm);
   }
   .why-list li .why-n { color: var(--indigo); -webkit-text-stroke-color: var(--indigo); }
 
   .ai-points { display: flex !important; flex-direction: column; gap: 14px !important; }
   .ai-pt {
+    position: sticky; top: calc(84px + var(--i, 0) * 10px);
     padding: 20px 18px; border: 1px solid var(--line); border-radius: 18px; background: #fff;
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 -10px 30px -18px rgba(23, 33, 63, .28), var(--shadow-sm);
   }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .why-list li, .ai-pt { position: static; }
 }
 
 /* ============ Home story: chapter labels ============ */
@@ -1177,13 +1182,14 @@ html, body { overflow-x: clip; }
 .office-map-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 @media (max-width: 640px) { .office-map-frame { height: 210px; } }
 
-/* ============ Phones: card lists on product pages (.stack-m) ============
-   Each item becomes its own framed card, stacked normally. */
+/* ============ Phones: stacking cards on product pages (.stack-m) ============
+   Same deck effect as Why ASK: each card sticks under the header and the next slides up over it, a little lower. */
 @media (max-width: 640px) {
   .stack-m { display: flex !important; flex-direction: column; gap: 16px !important; }
   .stack-m > * {
+    position: sticky; top: calc(84px + var(--i, 0) * 10px);
     background-color: #fff; border: 1px solid var(--line); border-radius: 18px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 -10px 30px -18px rgba(23, 33, 63, .28), var(--shadow-sm);
   }
   :where(.stack-m) > * { padding: 22px 18px; }
   .stack-m > .card, .stack-m > .feat, .stack-m > li { padding: 22px 18px; }
@@ -1195,5 +1201,12 @@ html, body { overflow-x: clip; }
   .modes.stack-m > .mode + .mode { background: linear-gradient(180deg, var(--tint) 0%, #fff 100%); }
   /* A wrapper around a card that already has its own frame (customer stories): keep the stacking, drop the second frame. */
   .stack-m > :has(> .card) { padding: 0 !important; border: 0; background: none; box-shadow: none; }
-  .stack-m > :has(> .card) > .card { box-shadow: var(--shadow-sm); }
+  .stack-m > :has(> .card) > .card { box-shadow: 0 -10px 30px -18px rgba(23, 33, 63, .28), var(--shadow-sm); }
+  .stack-m > :nth-child(2) { --i: 1; } .stack-m > :nth-child(3) { --i: 2; } .stack-m > :nth-child(4) { --i: 3; }
+  .stack-m > :nth-child(5) { --i: 4; } .stack-m > :nth-child(6) { --i: 5; } .stack-m > :nth-child(7) { --i: 6; }
+  .stack-m > :nth-child(8) { --i: 7; } .stack-m > :nth-child(9) { --i: 8; } .stack-m > :nth-child(10) { --i: 9; }
+  .stack-m > :nth-child(11) { --i: 10; } .stack-m > :nth-child(12) { --i: 11; } .stack-m > :nth-child(n+13) { --i: 12; }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .stack-m > * { position: static; }
 }
