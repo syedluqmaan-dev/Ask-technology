@@ -953,7 +953,8 @@ html, body { overflow-x: clip; }
 .suite-ico { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--tint-2); color: var(--deep); flex: none; }
 .suite-tag { padding: 5px 11px; border-radius: 999px; background: var(--tint); border: 1px solid var(--line); font-size: 12.5px; font-weight: 700; color: var(--deep); }
 .suite-n { margin-left: auto; font-family: var(--font-head); font-size: 15px; font-weight: 600; color: var(--line-2); letter-spacing: .02em; }
-.suite-name { font-size: 13.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.suite-name { align-self: flex-start; display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; background: var(--grad); color: #fff; font-size: 15px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; line-height: 1.2; box-shadow: 0 8px 18px -10px rgba(69, 96, 208, .75); }
+.suite-name::selection { color: #fff; -webkit-text-fill-color: #fff; background: var(--deep); }
 /* Let visitors select and copy text inside the product cards (they are links, which browsers otherwise drag). */
 .suite-card a { -webkit-user-drag: none; user-select: text; -webkit-user-select: text; }
 .suite-head { display: block; margin-top: 8px; font-family: var(--font-head); font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
@@ -970,7 +971,8 @@ html, body { overflow-x: clip; }
 .flagship .suite-ico { width: 52px; height: 52px; background: rgba(255,255,255,.16); color: #fff; }
 .flagship .suite-tag { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.25); color: #fff; }
 .flagship .suite-n { color: rgba(255,255,255,.5); }
-.flagship .suite-name { color: #fff; }
+.flagship .suite-name { background: #fff; color: var(--deep); box-shadow: 0 8px 18px -10px rgba(10, 20, 60, .5); }
+.flagship .suite-name::selection { color: #fff; -webkit-text-fill-color: #fff; background: var(--deep); }
 .flagship ::selection { background: #fff; color: var(--deep); -webkit-text-fill-color: var(--deep); }
 .flagship .suite-head { font-size: clamp(26px, 2.4vw, 32px); }
 .flagship .suite-text { color: rgba(255,255,255,.85); font-size: 16px; }
