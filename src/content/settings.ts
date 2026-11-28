@@ -38,7 +38,7 @@ export const settings: Settings = {
   mapUrl: "https://maps.google.com/?q=ASK+Technology+Kodambakkam+Chennai",
   hours: "",
   social: [
-    { label: "LinkedIn", url: "https://www.linkedin.com/company/askteksolutions" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/showcase/asktek-apparel-solutions/" },
     { label: "YouTube", url: "https://www.youtube.com/@asktechnology4871" },
     { label: "Instagram", url: "https://www.instagram.com/targetbyasktek" },
   ],
