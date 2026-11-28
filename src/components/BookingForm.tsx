@@ -1,17 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { getAttribution, trackLead } from "./Consent";
 import { Turnstile } from "./Turnstile";
-import { HEARD_FROM } from "@/lib/heard";
 
 const SLOTS = ["10:00 am", "11:30 am", "2:00 pm", "3:30 pm", "5:00 pm"];
-const ZONES = ["India (IST)", "Bangladesh (BST)", "UAE (GST)", "UK (GMT)"];
+const ZONES = [
+  { label: "India (IST)", country: "India" },
+  { label: "Bangladesh (BST)", country: "Bangladesh" },
+  { label: "UAE (GST)", country: "United Arab Emirates" },
+  { label: "UK (GMT)", country: "United Kingdom" },
+];
+const BUSINESS = ["Apparel manufacturer", "Exporter", "Buying house", "Fashion brand or retailer", "Textile mill"];
+const STEPS = ["Products", "Date & time", "Your details"];
 
-/** Next six working days (Mon–Sat), starting tomorrow. Sunday is skipped. */
-function nextDays(n = 6) {
+/** Next eight working days (Mon–Sat), starting tomorrow. Sunday is skipped. */
+function nextDays(n = 8) {
   const out: Date[] = [];
   const d = new Date();
   while (out.length < n) {
@@ -21,34 +27,66 @@ function nextDays(n = 6) {
   return out;
 }
 
+/** Google Calendar link for the requested slot, so the visitor can hold the time. */
+function calendarLink(day: Date | undefined, slot: string, products: string) {
+  if (!day) return "";
+  const m = slot.match(/(\d+):(\d+)\s*(am|pm)/i);
+  if (!m) return "";
+  let h = Number(m[1]) % 12;
+  if (m[3].toLowerCase() === "pm") h += 12;
+  const start = new Date(day);
+  start.setHours(h, Number(m[2]), 0, 0);
+  const end = new Date(start.getTime() + 30 * 60000);
+  const f = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const q = new URLSearchParams({ action: "TEMPLATE", text: "TARGET 360 demo with ASK Technology", dates: `${f(start)}/${f(end)}`, details: `Products: ${products}. Our team will confirm the time and send the joining link.` });
+  return `https://calendar.google.com/calendar/render?${q}`;
+}
+
 type Mod = { slug: string; shortName: string };
 
-/** Demo request with a preferred date and time. Used when no Cal.com link is set in Site settings. */
+/** Three-step demo booking: products → date and time → details. Each request is saved as a lead and emailed to sales. */
 export function BookingForm({ products, phone }: { products: Mod[]; phone: string }) {
-  const MODULES = [...products.map((p) => ({ id: p.slug, label: p.shortName })), { id: "ai-solution", label: "AI Solution" }, { id: "full-suite", label: "Full suite" }];
+  const MODULES = [...products.map((p) => ({ id: p.slug, label: p.shortName })), { id: "ai-solution", label: "AI Solution" }, { id: "full-suite", label: "Not sure yet, show me everything" }];
   const params = useSearchParams();
   const pre = params.get("product");
+  const top = useRef<HTMLDivElement>(null);
+  const [step, setStep] = useState(0);
   const [mods, setMods] = useState<string[]>(pre && MODULES.some((m) => m.id === pre) ? [pre] : []);
   const [days, setDays] = useState<Date[]>([]);
-  const [day, setDay] = useState(0);
+  const [day, setDay] = useState<number | null>(null);
   const [slot, setSlot] = useState<number | null>(null);
-  const [zone, setZone] = useState(ZONES[0]);
+  const [zone, setZone] = useState(0);
+  const [hint, setHint] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "err">("idle");
   const [error, setError] = useState("");
   const [token, setToken] = useState("");
 
   useEffect(() => setDays(nextDays()), []);
 
-  const dateLabel = useMemo(() => {
-    const d = days[day];
-    return d ? d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "long" }) : "";
-  }, [days, day]);
-  const summary = slot === null ? "Pick a date and time" : `${dateLabel} · ${SLOTS[slot]} ${zone.match(/\((.+)\)/)?.[1] ?? ""}`;
   const modLabels = MODULES.filter((m) => mods.includes(m.id)).map((m) => m.label);
+  const productText = modLabels.join(", ") || "TARGET 360";
+  const dateLabel = useMemo(() => (day !== null && days[day] ? days[day].toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }) : ""), [days, day]);
+  const zoneShort = ZONES[zone].label.match(/\((.+)\)/)?.[1] ?? "";
+  const when = day !== null && slot !== null ? `${dateLabel} · ${SLOTS[slot]} ${zoneShort}` : "";
+
+  function go(n: number) {
+    setHint("");
+    setStep(n);
+    // Bring the start of the form into view on phones after each step.
+    requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }
+
+  function next() {
+    if (step === 0 && mods.length === 0) return setHint("Choose at least one product, or “Not sure yet”.");
+    if (step === 1 && day === null) return setHint("Choose a date for your demo.");
+    if (step === 1 && slot === null) return setHint("Choose a time that suits you.");
+    go(step + 1);
+  }
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (slot === null) return;
+    if (step < 2) return next();
+    if (day === null || slot === null) return go(1);
     setState("sending");
     const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
     try {
@@ -58,8 +96,9 @@ export function BookingForm({ products, phone }: { products: Mod[]; phone: strin
         body: JSON.stringify({
           ...data,
           type: "demo",
-          product: modLabels.join(", ") || "TARGET 360",
-          preferredSlot: `${days[day]?.toISOString().slice(0, 10)} ${SLOTS[slot]} ${zone}`,
+          country: ZONES[zone].country,
+          product: productText,
+          preferredSlot: `${days[day]?.toISOString().slice(0, 10)} ${SLOTS[slot]} ${ZONES[zone].label}`,
           page: location.pathname,
           turnstile: token,
           source: getAttribution(),
@@ -67,8 +106,9 @@ export function BookingForm({ products, phone }: { products: Mod[]; phone: strin
       });
       const out = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(out.error || "");
-      trackLead("generate_lead", { form_type: "demo", product: modLabels.join(", ") });
+      trackLead("generate_lead", { form_type: "demo", product: productText });
       setState("done");
+      requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     } catch (err) {
       setError((err as Error).message);
       setState("err");
@@ -76,93 +116,118 @@ export function BookingForm({ products, phone }: { products: Mod[]; phone: strin
   }
 
   if (state === "done") {
+    const cal = slot !== null ? calendarLink(day !== null ? days[day] : undefined, SLOTS[slot], productText) : "";
     return (
-      <div className="form" style={{ maxWidth: 640, margin: "0 auto", textAlign: "center", padding: 48 }} role="status">
-        <h2 className="h2">Your demo request is in</h2>
-        <p style={{ marginTop: 10, fontSize: 18, fontWeight: 700 }}>{summary}</p>
-        <p className="sub mt-s">{modLabels.join(", ") || "TARGET 360"}. Our team will confirm the time and send the joining link by email and WhatsApp.</p>
-        <div className="btn-row mt-l" style={{ justifyContent: "center" }}>
-          <button className="btn btn-ghost" onClick={() => setState("idle")}>Change time</button>
-          <Link className="btn btn-primary" href="/products">Explore the products</Link>
+      <div ref={top} className="form bk-done" role="status">
+        <span className="bk-done-ico" aria-hidden="true">✓</span>
+        <h2 className="h3">Your demo is requested</h2>
+        <p className="bk-when">{when}</p>
+        <p className="body">{productText}</p>
+        <p className="sub" style={{ marginTop: 14 }}>We&apos;ve emailed you a confirmation. A product specialist will confirm the time and send the joining link by email and WhatsApp, usually within a few working hours.</p>
+        <div className="btn-row" style={{ justifyContent: "center", marginTop: 24 }}>
+          {cal && <a className="btn btn-primary" href={cal} target="_blank" rel="noopener">Add to Google Calendar</a>}
+          <Link className="btn btn-ghost" href="/products">Explore the products</Link>
         </div>
       </div>
     );
   }
 
   return (
-    <form className="form" onSubmit={submit}>
-      <p className="step-label">Step 1 of 3</p>
-      <p className="step-title">Which products interest you?</p>
-      <div className="picks" role="group" aria-label="Products">
-        {MODULES.map((m) => {
-          const on = mods.includes(m.id);
-          return (
-            <button type="button" key={m.id} className="pick" aria-pressed={on} onClick={() => setMods(on ? mods.filter((x) => x !== m.id) : [...mods, m.id])}>
-              {m.label}
-            </button>
-          );
-        })}
-      </div>
+    <div ref={top} className="bk">
+      <ol className="bk-progress" aria-label="Booking steps">
+        {STEPS.map((s, i) => (
+          <li key={s} className={i < step ? "done" : i === step ? "on" : undefined} aria-current={i === step ? "step" : undefined}>
+            <span className="bk-dot">{i < step ? "✓" : i + 1}</span>
+            <span className="bk-name">{s}</span>
+          </li>
+        ))}
+      </ol>
 
-      <p className="step-label">Step 2 of 3</p>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 14 }}>
-        <p className="step-title" style={{ margin: 0 }}>Pick a date and time</p>
-        <label className="fld" style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <span style={{ fontSize: 13.5, color: "var(--text)" }}>Time zone</span>
-          <select value={zone} onChange={(e) => setZone(e.target.value)} style={{ minHeight: 40 }}>
-            {ZONES.map((z) => <option key={z}>{z}</option>)}
-          </select>
-        </label>
-      </div>
-      <div className="days" role="group" aria-label="Date">
-        {days.map((d, i) => (
-          <button type="button" key={d.toISOString()} className="pick" aria-pressed={day === i} onClick={() => setDay(i)}>
-            <small>{d.toLocaleDateString("en-IN", { weekday: "short" })}</small>
-            <strong>{d.getDate()}</strong>
-            <small>{d.toLocaleDateString("en-IN", { month: "short" })}</small>
+      <form className="form bk-card" onSubmit={submit} noValidate={step < 2}>
+        {step === 0 && (
+          <fieldset className="bk-step">
+            <legend className="step-title">Which products would you like to see?</legend>
+            <p className="bk-help">Pick one or more. We&apos;ll tailor the demo to them.</p>
+            <div className="bk-options" role="group" aria-label="Products">
+              {MODULES.map((m) => {
+                const on = mods.includes(m.id);
+                return (
+                  <button type="button" key={m.id} className="bk-opt" aria-pressed={on} onClick={() => { setHint(""); setMods(on ? mods.filter((x) => x !== m.id) : [...mods, m.id]); }}>
+                    <span className="bk-check" aria-hidden="true">{on ? "✓" : ""}</span>{m.label}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+        )}
+
+        {step === 1 && (
+          <fieldset className="bk-step">
+            <legend className="step-title">When suits you?</legend>
+            <p className="bk-help">A 30-minute live demo, online.</p>
+            <label className="bk-zone">
+              <span>Time zone</span>
+              <select value={zone} onChange={(e) => setZone(Number(e.target.value))}>
+                {ZONES.map((z, i) => <option key={z.label} value={i}>{z.label}</option>)}
+              </select>
+            </label>
+            <p className="bk-sub">Date</p>
+            <div className="bk-days" role="group" aria-label="Date">
+              {days.map((d, i) => (
+                <button type="button" key={d.toISOString()} className="bk-day" aria-pressed={day === i} onClick={() => { setHint(""); setDay(i); }}>
+                  <small>{d.toLocaleDateString("en-IN", { weekday: "short" })}</small>
+                  <strong>{d.getDate()}</strong>
+                  <small>{d.toLocaleDateString("en-IN", { month: "short" })}</small>
+                </button>
+              ))}
+            </div>
+            <p className="bk-sub">Time</p>
+            <div className="bk-slots" role="group" aria-label="Time">
+              {SLOTS.map((s, i) => (
+                <button type="button" key={s} className="bk-slot" aria-pressed={slot === i} onClick={() => { setHint(""); setSlot(i); }}>{s}</button>
+              ))}
+            </div>
+          </fieldset>
+        )}
+
+        {step === 2 && (
+          <fieldset className="bk-step">
+            <legend className="step-title">Where should we send the invite?</legend>
+            <div className="bk-recap">
+              <div><b>{when}</b><span>{productText}</span></div>
+              <button type="button" className="bk-edit" onClick={() => go(1)}>Change</button>
+            </div>
+            <div className="fields bk-fields">
+              <label className="fld"><span>Full name <span className="req" aria-hidden="true">*</span></span><input name="name" autoComplete="name" required minLength={2} /></label>
+              <label className="fld"><span>Work email <span className="req" aria-hidden="true">*</span></span><input name="email" type="email" autoComplete="email" inputMode="email" required /></label>
+              <label className="fld"><span>Phone or WhatsApp <span className="req" aria-hidden="true">*</span></span><input name="phone" type="tel" autoComplete="tel" inputMode="tel" required /></label>
+              <label className="fld"><span>Company name <span className="req" aria-hidden="true">*</span></span><input name="company" autoComplete="organization" required /></label>
+              <label className="fld full">Business type
+                <select name="businessType" defaultValue={BUSINESS[0]}>
+                  {BUSINESS.map((b) => <option key={b}>{b}</option>)}
+                </select>
+              </label>
+            </div>
+            <div className="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+            <label className="fld-check">
+              <input type="checkbox" name="consent" value="yes" required />
+              <span>I agree that ASK Technology may contact me about this demo, as described in the <Link href="/privacy-policy">privacy policy</Link>.</span>
+            </label>
+            <Turnstile onToken={setToken} />
+          </fieldset>
+        )}
+
+        {hint && <p className="form-msg err" role="alert">{hint}</p>}
+        {state === "err" && <p className="form-msg err" role="alert">{error || `The booking could not be sent. Please call ${phone}.`}</p>}
+
+        <div className="bk-actions">
+          {step > 0 ? <button type="button" className="btn btn-ghost" onClick={() => go(step - 1)}>Back</button> : <span />}
+          <button className="btn btn-primary" type="submit" disabled={state === "sending"}>
+            {step < 2 ? "Continue" : state === "sending" ? "Booking…" : "Confirm my demo"}
           </button>
-        ))}
-      </div>
-      <div className="slots" role="group" aria-label="Time">
-        {SLOTS.map((s, i) => (
-          <button type="button" key={s} className="pick" aria-pressed={slot === i} onClick={() => setSlot(i)}>{s}</button>
-        ))}
-      </div>
-
-      <p className="step-label">Step 3 of 3</p>
-      <p className="step-title">Your details</p>
-      <div className="fields">
-        <label className="fld"><span>Name <span className="req" aria-hidden="true">*</span></span><input name="name" autoComplete="name" required /></label>
-        <label className="fld"><span>Work email <span className="req" aria-hidden="true">*</span></span><input name="email" type="email" autoComplete="email" required /></label>
-        <label className="fld"><span>Phone or WhatsApp <span className="req" aria-hidden="true">*</span></span><input name="phone" type="tel" autoComplete="tel" required /></label>
-        <label className="fld">Company name<input name="company" autoComplete="organization" /></label>
-        <label className="fld">City<input name="city" /></label>
-        <label className="fld">Country<input name="country" autoComplete="country-name" defaultValue="India" /></label>
-        <label className="fld">Business type
-          <select name="businessType" defaultValue="Apparel manufacturer">
-            <option>Apparel manufacturer</option><option>Buying house</option><option>Exporter</option><option>Fashion brand or retailer</option><option>Textile mill</option>
-          </select>
-        </label>
-        <label className="fld">How did you hear about us?
-          <select name="heardFrom" defaultValue="">
-            <option value="">Choose one (optional)</option>
-            {HEARD_FROM.map((x) => <option key={x}>{x}</option>)}
-          </select>
-        </label>
-      </div>
-      <div className="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-      <label className="fld-check">
-        <input type="checkbox" name="consent" value="yes" required />
-        <span>I agree that ASK Technology may use these details to arrange my demo, as described in the <Link href="/privacy-policy">privacy policy</Link>.</span>
-      </label>
-      <Turnstile onToken={setToken} />
-      <div className="summary">
-        <p style={{ fontSize: 15, lineHeight: 1.5 }}><b>{summary}</b><br /><span className="body">{modLabels.join(", ") || "No products selected yet"}</span></p>
-        <button className="btn btn-primary" type="submit" disabled={slot === null || state === "sending"}>
-          {state === "sending" ? "Booking…" : "Confirm booking"}
-        </button>
-      </div>
-      {state === "err" && <p className="form-msg err" role="alert">{error || `The booking could not be sent. Please call ${phone}.`}</p>}
-    </form>
+        </div>
+      </form>
+      <p className="bk-trust">Free · 30 minutes · No obligation<br />Prefer to talk? <a href={`tel:${phone.replace(/[^\d+]/g, "")}`}>Call {phone}</a></p>
+    </div>
   );
 }
