@@ -39,6 +39,7 @@ export function Header(props: Props) {
   const { email, phone, phoneHref, landline, landlineHref, whatsappHref, cta, products } = props;
   const [open, setOpen] = useState<MenuKey>(null);
   const [drawer, setDrawer] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const ref = useRef<HTMLElement>(null);
 
@@ -51,6 +52,13 @@ export function Header(props: Props) {
     return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onClick); };
   }, []);
   useEffect(() => { document.body.style.overflow = drawer ? "hidden" : ""; }, [drawer]);
+  // Shrinks the floating phone header once the visitor starts scrolling.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   if (FOCUS_ROUTES.includes(pathname)) return null;
 
@@ -79,7 +87,7 @@ export function Header(props: Props) {
           </div>
         </div>
       </div>
-      <header className="site-header" ref={ref}>
+      <header className={`site-header${scrolled ? " scrolled" : ""}${drawer ? " menu-open" : ""}`} ref={ref}>
         <div className="wrap bar">
           <Logo id="hdr" />
           <nav className="main-nav" aria-label="Main">
@@ -99,11 +107,17 @@ export function Header(props: Props) {
         </div>
       </header>
 
+      {drawer && <div className="drawer-backdrop" aria-hidden="true" onClick={() => setDrawer(false)} />}
       {drawer && (
         <div className="drawer" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="drawer-top">
             <Logo compact id="dr" />
             <button className="burger" style={{ display: "flex" }} aria-label="Close menu" onClick={() => setDrawer(false)}><Close /></button>
+          </div>
+          <div className="d-quick" aria-label="Quick actions">
+            <a href={phoneHref}><span aria-hidden="true">📞</span>Call</a>
+            <a href={whatsappHref}><span aria-hidden="true">💬</span>WhatsApp</a>
+            <Link href={cta.href} className="on"><span aria-hidden="true">📅</span>Book demo</Link>
           </div>
           <details open>
             <summary>Products <Chevron size={20} /></summary>
@@ -135,10 +149,7 @@ export function Header(props: Props) {
           </details>
           <Link className="d-top" href="/contact">Contact</Link>
           <Link className="btn btn-primary" href={cta.href}>{cta.label}</Link>
-          <div className="grid g2" style={{ gap: 10, marginTop: 10, gridTemplateColumns: "1fr 1fr" }}>
-            <a className="btn btn-ghost btn-sm" href={phoneHref}>Call us</a>
-            <a className="btn btn-ghost btn-sm" href={whatsappHref}>WhatsApp</a>
-          </div>
+          <p className="d-foot">{email}</p>
         </div>
       )}
     </>

@@ -43,7 +43,7 @@ export const countries: Country[] = [
     answer:
       "Garment trading companies, buying offices and manufacturers in Dubai and across the UAE use TARGET 360 to manage buyer costing, vendor bidding, factory orders, inspections and invoicing across their suppliers in South Asia. Our team in Chennai works 1.5 hours ahead of UAE time, so support hours overlap fully.",
     intro:
-      "The UAE garment trade is built on sourcing and re-export: offices in Dubai buy from factories in India, Bangladesh and Sri Lanka and sell on to retailers in the Gulf, Africa and Europe. That makes vendor control and order visibility the main job of the software.",
+      "The UAE garment trade is built on sourcing and re-export: offices in Dubai buy from factories in India and Bangladesh and sell on to retailers in the Gulf, Africa and Europe. That makes vendor control and order visibility the main job of the software.",
     industry:
       "Trading companies here rarely own every factory they buy from. They need costing, vendor bids, factory orders and quality results from many suppliers in one place, often with several currencies on the same order.",
     points: [
@@ -73,7 +73,7 @@ export const countries: Country[] = [
     answer:
       "UK fashion brands, importers and sourcing offices use TARGET 360 to manage product development, sampling, costing, supplier bidding, factory orders and quality inspection with factories in South Asia. Buyers see live order and inspection status without waiting for weekly reports from their suppliers.",
     intro:
-      "Most UK fashion businesses design in Britain and manufacture in India, Bangladesh, Sri Lanka or Turkey. The distance makes visibility the main problem: what stage is my order at, and did it pass inspection?",
+      "Most UK fashion businesses design in Britain and manufacture in India, Bangladesh or Turkey. The distance makes visibility the main problem: what stage is my order at, and did it pass inspection?",
     industry:
       "UK buyers also face growing scrutiny of their supply chains. Keeping specifications, approvals, factory orders and inspection results in one system makes it easier to show where and how a product was made.",
     points: [
