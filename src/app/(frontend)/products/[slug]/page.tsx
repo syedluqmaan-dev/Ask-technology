@@ -221,8 +221,9 @@ export default async function ProductPage({ params }: Props) {
           <div className="wrap">
             <Reveal className="section-head"><p className="eyebrow">Reports</p><h2 className="h2">{p.reports.title}</h2>{p.reports.lead && <p className="sub">{p.reports.lead}</p>}</Reveal>
             <div className="reports">
+              {/* Zigzag: the hero image is on the right, so screenshots alternate left, right, left… below it. */}
               {p.reports.items.map((r, i) => (
-                <div key={r.title} className={`split report${i % 2 ? " flip" : ""}`}>
+                <div key={r.title} className={`split report${i % 2 ? "" : " flip"}`}>
                   <Reveal>
                     <h3 className="h3 report-title">{r.title}</h3>
                     <p className="sub" style={{ marginTop: 10 }}>{r.text}</p>
