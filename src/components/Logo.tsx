@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 type Props = { compact?: boolean; bg?: string; id?: string };
 
 /** ASK Technology logo: cloud-ribbon mark, divider and wordmark with the sky-blue K. */
@@ -34,7 +32,8 @@ export const LOGO_BLUE = "#2C3E9E";
 export function Logo({ compact = false, bg = "#fff", id = "lg" }: Props) {
   const ink = bg.toLowerCase() === "#fff" || bg.toLowerCase() === "#ffffff" ? LOGO_BLUE : "#fff";
   return (
-    <Link href="/" className="logo" aria-label="ASK Technology home">
+    // A plain link on purpose: clicking the logo always reloads the home page from the top, even when already on it.
+    <a href="/" className="logo" aria-label="ASK Technology home">
       <LogoMark id={id} bg={bg} size={compact ? 46 : 54} />
       {!compact && <span className="rule" aria-hidden="true" />}
       <span className="word" aria-hidden="true">
@@ -48,6 +47,6 @@ export function Logo({ compact = false, bg = "#fff", id = "lg" }: Props) {
         </span>
         <span className="tech" style={compact ? { fontSize: 10 } : undefined}>Technology</span>
       </span>
-    </Link>
+    </a>
   );
 }
