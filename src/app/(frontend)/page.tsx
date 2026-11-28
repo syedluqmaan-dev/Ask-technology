@@ -35,6 +35,8 @@ export default async function HomePage() {
     getHome(), getSettings(), getProducts(), getCaseStudies(), getClients(), getTestimonials(),
   ]);
   const productBy = (slug: string) => products.find((p) => p.slug === slug);
+  // The timeline under the hero shows the hero ticks (CMS → Home page → Ticks under the buttons), in order.
+  const stages = h.heroPoints.length >= 2 ? h.heroPoints.slice(0, 6) : LIFECYCLE;
   const logo = logoLookup(clients);
   const featured = cases.filter((c) => c.featured).slice(0, 3);
   const stories = featured.length >= 3 ? featured : cases.slice(0, 3);
@@ -67,11 +69,11 @@ export default async function HomePage() {
         </div>
         {/* The seam: one stitched thread through every stage of an order. */}
         <div className="wrap">
-          <div className="seam">
+          <div className={`seam n${stages.length}`} style={{ "--n": stages.length } as React.CSSProperties}>
             <div className="seam-line" aria-hidden="true"><span className="seam-run"><i /></span></div>
-            <ol aria-label="Every stage of an order, in one system">
-              {LIFECYCLE.map((stage, i) => (
-                <li key={stage} style={{ "--i": i } as React.CSSProperties} className={i === LIFECYCLE.length - 1 ? "done" : undefined}>
+            <ol aria-label="Why teams choose TARGET 360">
+              {stages.map((stage, i) => (
+                <li key={stage} style={{ "--i": i } as React.CSSProperties} className={i === stages.length - 1 ? "done" : undefined}>
                   <span className="seam-node" aria-hidden="true"><span className="seam-check" /></span>
                   <span className="seam-label">{stage}</span>
                 </li>

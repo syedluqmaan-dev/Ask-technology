@@ -209,17 +209,17 @@ a.card { text-decoration: none; color: inherit; }
 
 /* The seam: a stitched thread through every stage of an order */
 .seam { position: relative; margin-top: 76px; --node: 16px; }
-.seam ol { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.seam ol { position: relative; display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
 .seam li { display: grid; grid-template-rows: var(--node) auto; justify-items: center; row-gap: 14px; }
-.seam-line { position: absolute; top: calc(var(--node) / 2 - 1px); left: calc(100% / 12); right: calc(100% / 12); height: 2px; clip-path: inset(-12px 100% -12px 0); animation: seam-draw 1.8s .5s cubic-bezier(.65, 0, .35, 1) forwards; }
+.seam-line { position: absolute; top: calc(var(--node) / 2 - 1px); left: calc(100% / (2 * var(--n, 6))); right: calc(100% / (2 * var(--n, 6))); height: 2px; clip-path: inset(-12px 100% -12px 0); animation: seam-draw 1.8s .5s cubic-bezier(.65, 0, .35, 1) forwards; }
 .seam-line::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--indigo) 0 8px, transparent 8px 14px); opacity: .5; }
 .seam-line::after { content: ""; position: absolute; inset: -4px 0; border-radius: 6px; background: linear-gradient(90deg, rgba(69, 96, 208, .07), rgba(28, 151, 221, .1)); }
 .seam-run { position: absolute; inset: 0; z-index: 2; animation: seam-run 8s 2.4s linear infinite; transform: translateX(0); }
 .seam-run i { position: absolute; top: 50%; left: 0; width: 22px; height: 4px; margin: -2px 0 0 -22px; border-radius: 4px; background: linear-gradient(90deg, transparent, var(--sky)); opacity: 0; animation: seam-fade 8s 2.4s linear infinite; }
 .seam-run i::after { content: ""; position: absolute; right: -3px; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--sky); box-shadow: 0 0 0 4px rgba(28, 151, 221, .18); }
 .seam-node { position: relative; z-index: 1; grid-row: 1; width: var(--node); height: var(--node); border-radius: 50%; background: #fff; border: 2px solid var(--indigo); opacity: 0; transform: scale(.4); animation: seam-pop .45s calc(.6s + var(--i) * .26s) cubic-bezier(.34, 1.56, .64, 1) forwards; }
-.seam-node::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--sky); opacity: 0; animation: seam-hit 8s calc(2.4s + var(--i) * 8s * .8 / 5) ease-out infinite; }
-.seam-label { grid-row: 2; font-family: var(--font-head); font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; opacity: 0; animation: seam-pop-l .5s calc(.7s + var(--i) * .26s) ease forwards; }
+.seam-node::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--sky); opacity: 0; animation: seam-hit 8s calc(2.4s + var(--i) * 8s * .8 / (var(--n, 6) - 1)) ease-out infinite; }
+.seam-label { grid-row: 2; font-family: var(--font-head); font-size: 14px; font-weight: 600; color: var(--text); text-align: center; line-height: 1.25; padding: 0 4px; text-wrap: balance; opacity: 0; animation: seam-pop-l .5s calc(.7s + var(--i) * .26s) ease forwards; }
 .seam li.done .seam-label { color: var(--ink); font-weight: 700; }
 /* Each stage turns green with a tick when the running dot reaches it, then all reset when the dot starts over. */
 .seam-check { position: absolute; inset: -2px; border-radius: 50%; background: var(--ok); opacity: 0; transform: scale(.3); }
@@ -236,6 +236,17 @@ a.card { text-decoration: none; color: inherit; }
 @keyframes seam-ck-3 { 0%, 47.99% { opacity: 0; transform: scale(.3); } 50% { opacity: 1; transform: scale(1.2); } 52%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: none; } }
 @keyframes seam-ck-4 { 0%, 63.99% { opacity: 0; transform: scale(.3); } 66% { opacity: 1; transform: scale(1.2); } 68%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: none; } }
 @keyframes seam-ck-5 { 0%, 79.99% { opacity: 0; transform: scale(.3); } 82% { opacity: 1; transform: scale(1.2); } 84%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: none; } }
+/* 5-stop timeline: ticks land when the moving dot reaches each stop (0, 20, 40, 60, 80% of the cycle). */
+.seam.n5 li:nth-child(1) .seam-check { animation-name: seam5-ck-0; }
+.seam.n5 li:nth-child(2) .seam-check { animation-name: seam5-ck-1; }
+.seam.n5 li:nth-child(3) .seam-check { animation-name: seam5-ck-2; }
+.seam.n5 li:nth-child(4) .seam-check { animation-name: seam5-ck-3; }
+.seam.n5 li:nth-child(5) .seam-check { animation-name: seam5-ck-4; }
+@keyframes seam5-ck-0 { 0% { opacity: 0; transform: scale(.3); } 2% { opacity: 1; transform: scale(1.2); } 4%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: none; } }
+@keyframes seam5-ck-1 { 0%, 19.99% { opacity: 0; transform: scale(.3); } 22% { opacity: 1; transform: scale(1.2); } 24%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: none; } }
+@keyframes seam5-ck-2 { 0%, 39.99% { opacity: 0; transform: scale(.3); } 42% { opacity: 1; transform: scale(1.2); } 44%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: none; } }
+@keyframes seam5-ck-3 { 0%, 59.99% { opacity: 0; transform: scale(.3); } 62% { opacity: 1; transform: scale(1.2); } 64%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: none; } }
+@keyframes seam5-ck-4 { 0%, 79.99% { opacity: 0; transform: scale(.3); } 82% { opacity: 1; transform: scale(1.2); } 84%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: none; } }
 @keyframes seam-draw { to { clip-path: inset(-12px 0 -12px 0); } }
 @keyframes seam-run { 0% { transform: translateX(0); } 80%, 100% { transform: translateX(100%); } }
 @keyframes seam-fade { 0% { opacity: 0; } 3%, 78% { opacity: 1; } 86%, 100% { opacity: 0; } }
@@ -256,8 +267,12 @@ a.card { text-decoration: none; color: inherit; }
 }
 @media (max-width: 640px) {
   .seam { margin-top: 48px; --node: 14px; }
-  .seam li { grid-template-rows: 16px var(--node) 16px; row-gap: 8px; }
-  .seam-line { top: calc(16px + 8px + var(--node) / 2 - 1px); }
+  .seam li { grid-template-rows: 30px var(--node) 30px; row-gap: 8px; }
+  .seam-line { top: calc(30px + 8px + var(--node) / 2 - 1px); }
+  .seam-label { width: 160%; max-width: 112px; font-size: 11.5px; align-self: start; }
+  .seam li:nth-child(even) .seam-label { align-self: end; }
+  .seam li:first-child .seam-label { justify-self: start; text-align: left; padding-left: 0; }
+  .seam li:last-child .seam-label { justify-self: end; text-align: right; padding-right: 0; }
   .seam-node { grid-row: 2; }
   .seam-label { font-size: 12px; }
   .seam li:nth-child(odd) .seam-label { grid-row: 3; }
@@ -677,7 +692,7 @@ html, body { overflow-x: clip; }
 /* Very long headings (80+ characters, e.g. a full product statement) step down again so the buttons stay above the fold. */
 .hero .h1.xlong { font-size: clamp(30px, 3.3vw, 44px); line-height: 1.1; }
 /* Smallest phones: keep “Knit & Woven Apparel” on one line inside the screen. */
-@media (max-width: 359px) { .hero .h1.xlong { font-size: 26px; } }
+@media (max-width: 359px) { .hero .h1.xlong { font-size: 26px; } .seam li { grid-template-rows: 40px var(--node) 40px; } .seam-line { top: calc(40px + 8px + var(--node) / 2 - 1px); } .seam-label { font-size: 10.5px; width: 190%; max-width: 108px; } }
 @media (max-width: 640px) {
   .foot-countries { font-size: 11.5px; letter-spacing: .03em; }
   .foot-countries a { padding: 0 6px; }
