@@ -43,22 +43,22 @@ export const HomePage = page("home-page", "Home page", [
       },
       {
         label: "The problem",
-        description: "Chapter 01 of the home page story: the moments where an order loses time and money without one system. Leave the heading empty to hide it.",
+        description: "This section was removed from the home page. These fields are kept (hidden) so no saved content is lost.",
         fields: [
-          { name: "problemTitle", type: "text", label: "Heading" },
-          { name: "problemLead", type: "textarea", label: "Intro" },
+          { name: "problemTitle", type: "text", label: "Heading", admin: { hidden: true } },
+          { name: "problemLead", type: "textarea", label: "Intro", admin: { hidden: true } },
           {
             name: "problemStages",
             type: "array",
             label: "Hand-offs (in order)",
             maxRows: 6,
-            admin: { initCollapsed: true },
+            admin: { hidden: true },
             fields: [
               { type: "row", fields: [{ name: "stage", type: "text", required: true }, { name: "icon", type: "select", options: ICONS }] },
               { name: "pain", type: "textarea", required: true, label: "What goes wrong", admin: { description: "One sentence, under 20 words." } },
             ],
           },
-          { name: "problemBridge", type: "text", label: "Closing line", admin: { description: "Leads into the Target Suite, e.g. TARGET 360 joins every hand-off into one record." } },
+          { name: "problemBridge", type: "text", label: "Closing line", admin: { hidden: true, description: "Leads into the Target Suite, e.g. TARGET 360 joins every hand-off into one record." } },
         ],
       },
       {

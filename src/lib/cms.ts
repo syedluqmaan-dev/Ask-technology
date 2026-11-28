@@ -238,12 +238,15 @@ const mapJob = (d: Doc): Job => ({
   summary: str(d.summary), responsibilities: lines(d.responsibilities), requirements: lines(d.requirements), datePosted: date(d.datePosted), validThrough: date(d.validThrough) || undefined,
 });
 
+/** Countries kept off menus, the footer and listings. Their own pages (e.g. /locations/sri-lanka) still work. */
+export const isHiddenCountry = (v: string) => /sri[\s-]*lanka/i.test(v);
+
 /* ───────────────────────── Settings and menus ───────────────────────── */
 
 export const getSettings = cache(async (): Promise<Settings> => {
   const d = await global("site-settings");
   const s = D.settings;
-  if (!d) return s;
+  if (!d) return { ...s, footerCountries: s.footerCountries.filter((c) => !isHiddenCountry(c.label + c.href)) };
   return {
     ...s,
     name: str(d.name, s.name),
@@ -266,7 +269,7 @@ export const getSettings = cache(async (): Promise<Settings> => {
     hours: str(d.hours, s.hours),
     social: pick(Array.isArray(d.social) ? d.social.map((x: Doc) => ({ label: str(x.label), url: str(x.url) })).filter((x: { url: string }) => x.url) : [], s.social),
     footerAbout: str(d.footerAbout, s.footerAbout),
-    footerCountries: pick(Array.isArray(d.footerCountries) ? d.footerCountries.map((x: Doc) => ({ label: str(x.label), href: str(x.href) })) : [], s.footerCountries),
+    footerCountries: pick(Array.isArray(d.footerCountries) ? d.footerCountries.map((x: Doc) => ({ label: str(x.label), href: str(x.href) })) : [], s.footerCountries).filter((c: { label: string; href: string }) => !isHiddenCountry(c.label + c.href)),
     stats: pick(Array.isArray(d.stats) ? d.stats.map((x: Doc) => ({ value: str(x.value), label: str(x.label) })) : [], s.stats),
     calLink: str(d.calLink, s.calLink),
     gtmId: str(d.gtmId, s.gtmId),

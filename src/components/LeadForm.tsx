@@ -79,16 +79,16 @@ export function LeadForm({ type, button = "Request a call back", products, defau
   return (
     <form className="form" onSubmit={onSubmit} noValidate>
       <div className="fields">
-        <label className="fld">Name
+        <label className="fld"><span>Name <span className="req" aria-hidden="true">*</span></span>
           <input name="name" type="text" autoComplete="name" required aria-invalid={!!errors.name} aria-describedby={errors.name ? f("name-e") : undefined} />
           {err("name", f("name-e"))}
         </label>
-        <label className="fld">Phone
+        <label className="fld"><span>Phone <span className="req" aria-hidden="true">*</span></span>
           <input name="phone" type="tel" inputMode="tel" autoComplete="tel" required aria-invalid={!!errors.phone} aria-describedby={errors.phone ? f("phone-e") : undefined} />
           {err("phone", f("phone-e"))}
         </label>
         <label className="fld">Company name<input name="company" type="text" autoComplete="organization" /></label>
-        <label className="fld">Work email
+        <label className="fld"><span>Work email <span className="req" aria-hidden="true">*</span></span>
           <input name="email" type="email" autoComplete="email" required aria-invalid={!!errors.email} aria-describedby={errors.email ? f("email-e") : undefined} />
           {err("email", f("email-e"))}
         </label>

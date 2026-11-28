@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Testimonials } from "@/components/Testimonials";
 import { InlineCta } from "@/components/InlineCta";
 import { Brochure } from "@/components/Brochure";
-import { getAbout, getCaseStudies, getClients, getHome, getPosts, getProducts, getSettings, getTestimonials } from "@/lib/cms";
+import { getCaseStudies, getClients, getHome, getPosts, getProducts, getSettings, getTestimonials } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { itemList } from "@/lib/schema";
 import { telHref } from "@/lib/format";
@@ -31,8 +31,8 @@ export async function generateMetadata() {
 }
 
 export default async function HomePage() {
-  const [h, s, products, cases, posts, clients, testimonials, about] = await Promise.all([
-    getHome(), getSettings(), getProducts(), getCaseStudies(), getPosts(), getClients(), getTestimonials(), getAbout(),
+  const [h, s, products, cases, posts, clients, testimonials] = await Promise.all([
+    getHome(), getSettings(), getProducts(), getCaseStudies(), getPosts(), getClients(), getTestimonials(),
   ]);
   const productBy = (slug: string) => products.find((p) => p.slug === slug);
   const logo = logoLookup(clients);
@@ -95,39 +95,11 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Story, chapter 01: the problem. One dark chapter so the bright solution that follows lands with contrast. */}
-      {h.problemTitle && h.problemStages && h.problemStages.length > 0 && (
-        <section className="section story-problem" id="the-problem">
-          <div className="wrap">
-            <Reveal className="section-head">
-              <p className="eyebrow chapter on-dark"><span>01</span>The problem</p>
-              <h2 className="h2">{h.problemTitle}</h2>
-              {h.problemLead && <p className="sub">{h.problemLead}</p>}
-            </Reveal>
-            <ol className="breaks">
-              {h.problemStages.map((x, i) => (
-                <Reveal as="li" key={x.stage} delay={i * 90}>
-                  <span className="break-node"><Icon name={x.icon} size={20} /></span>
-                  <span className="break-stage">{x.stage}</span>
-                  <p>{x.pain}</p>
-                </Reveal>
-              ))}
-            </ol>
-            {h.problemBridge && (
-              <Reveal className="bridge" delay={200}>
-                <p>{h.problemBridge}</p>
-                <a href="#products">See how <Arrow /></a>
-              </Reveal>
-            )}
-          </div>
-        </section>
-      )}
-
       {/* 3. Solution: the Target Suite, opened by a 40–60 word direct answer that search and AI assistants can quote. */}
       <section className="section" id="products" style={{ paddingTop: 40 }}>
         <div className="wrap">
           <Reveal className="section-head center">
-            <p className="eyebrow chapter"><span>02</span>{h.routeEyebrow || "The solution"}</p>
+            <p className="eyebrow chapter"><span>01</span>{h.routeEyebrow || "The solution"}</p>
             <h2 className="h2">{h.routeTitle}</h2>
             {h.routeLead && <p className="sub">{h.routeLead}</p>}
           </Reveal>
@@ -179,7 +151,7 @@ export default async function HomePage() {
       <section className="section bg-tint" id="ai">
         <div className="wrap split ai-split">
           <Reveal>
-            <p className="eyebrow chapter"><span>03</span>The intelligence</p>
+            <p className="eyebrow chapter"><span>02</span>The intelligence</p>
             <h2 className="h2">{h.aiTitle}</h2>
             <p className="sub" style={{ margin: "18px 0 30px" }}>{h.aiLead}</p>
             {/* On phones these become a list of cards. */}
@@ -223,21 +195,10 @@ export default async function HomePage() {
         <div className="wrap why">
           <div className="why-aside">
             <Reveal>
-              <p className="eyebrow chapter"><span>04</span>Why ASK Technology</p>
+              <p className="eyebrow chapter"><span>03</span>Why ASK Technology</p>
               <h2 className="h2">{h.whyTitle}</h2>
               {h.whyLead && <p className="sub why-lead">{h.whyLead}</p>}
             </Reveal>
-            {about.process.length > 0 && (
-              <Reveal className="rollout" delay={100}>
-                <p className="rollout-label">How a rollout works</p>
-                <ol>
-                  {about.process.map((step, i) => (
-                    <li key={step}><span className="rollout-n">{i + 1}</span><span>{step}</span></li>
-                  ))}
-                </ol>
-                <Link className="link rollout-link" href="/about#engagement">How we work with you <Arrow /></Link>
-              </Reveal>
-            )}
           </div>
           <ol className="why-list">
             {h.why.map((w, i) => (
@@ -261,7 +222,7 @@ export default async function HomePage() {
         <div className="wrap">
           <Reveal className="head-row">
             <div>
-              <p className="eyebrow chapter"><span>05</span>The proof</p>
+              <p className="eyebrow chapter"><span>04</span>The proof</p>
               <h2 className="h2">{h.storiesTitle}</h2>
             </div>
             <Link className="btn btn-ghost" href="/case-studies">All {cases.length} stories <Arrow /></Link>

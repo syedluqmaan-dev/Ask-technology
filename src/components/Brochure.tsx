@@ -51,8 +51,8 @@ export function Brochure({ title, text, url }: { title: string; text: string; ur
             </div>
           ) : (
             <form className="brochure-form" onSubmit={submit} noValidate>
-              <label className="fld">Name<input name="name" autoComplete="name" required /></label>
-              <label className="fld">Work email<input name="email" type="email" autoComplete="email" required /></label>
+              <label className="fld"><span>Name <span className="req" aria-hidden="true">*</span></span><input name="name" autoComplete="name" required /></label>
+              <label className="fld"><span>Work email <span className="req" aria-hidden="true">*</span></span><input name="email" type="email" autoComplete="email" required /></label>
               <div className="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
               <label className="fld-check full">
                 <input type="checkbox" name="consent" value="yes" />

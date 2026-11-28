@@ -59,7 +59,7 @@ export default async function ContactPage() {
             <LeadForm type="contact" button="Send message" extraLabel="Message" products={products.map((p) => ({ slug: p.slug, name: p.name }))} phone={s.phone} email={s.email} />
           </div>
         </div>
-        <LocationsMap title="Serving garment businesses across five countries" lead="From our head office in Chennai, we implement and support TARGET 360 for manufacturers, exporters and buying houses in India, the UK, the UAE, Bangladesh and Sri Lanka." />
+        <LocationsMap title="Serving garment businesses across four countries" lead="From our head office in Chennai, we implement and support TARGET 360 for manufacturers, exporters and buying houses in India, the UK, the UAE and Bangladesh." />
       </div>
     </section>
   );

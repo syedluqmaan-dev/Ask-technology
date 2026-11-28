@@ -8,7 +8,7 @@ import { Turnstile } from "./Turnstile";
 import { HEARD_FROM } from "@/lib/heard";
 
 const SLOTS = ["10:00 am", "11:30 am", "2:00 pm", "3:30 pm", "5:00 pm"];
-const ZONES = ["India (IST)", "Bangladesh (BST)", "Sri Lanka (SLST)", "UAE (GST)", "UK (GMT)"];
+const ZONES = ["India (IST)", "Bangladesh (BST)", "UAE (GST)", "UK (GMT)"];
 
 /** Next six working days (Mon–Sat), starting tomorrow. Sunday is skipped. */
 function nextDays(n = 6) {
@@ -132,9 +132,9 @@ export function BookingForm({ products, phone }: { products: Mod[]; phone: strin
       <p className="step-label">Step 3 of 3</p>
       <p className="step-title">Your details</p>
       <div className="fields">
-        <label className="fld">Name<input name="name" autoComplete="name" required /></label>
-        <label className="fld">Work email<input name="email" type="email" autoComplete="email" required /></label>
-        <label className="fld">Phone or WhatsApp<input name="phone" type="tel" autoComplete="tel" required /></label>
+        <label className="fld"><span>Name <span className="req" aria-hidden="true">*</span></span><input name="name" autoComplete="name" required /></label>
+        <label className="fld"><span>Work email <span className="req" aria-hidden="true">*</span></span><input name="email" type="email" autoComplete="email" required /></label>
+        <label className="fld"><span>Phone or WhatsApp <span className="req" aria-hidden="true">*</span></span><input name="phone" type="tel" autoComplete="tel" required /></label>
         <label className="fld">Company name<input name="company" autoComplete="organization" /></label>
         <label className="fld">City<input name="city" /></label>
         <label className="fld">Country<input name="country" autoComplete="country-name" defaultValue="India" /></label>

@@ -11,7 +11,6 @@ const AREAS = [
   { "@type": "Country", name: "United Arab Emirates" },
   { "@type": "Country", name: "United Kingdom" },
   { "@type": "Country", name: "Bangladesh" },
-  { "@type": "Country", name: "Sri Lanka" },
 ];
 
 export const orgId = (s: Settings) => `${s.url}/#organization`;
@@ -68,7 +67,7 @@ export function localBusiness(s: Settings) {
     },
     hasMap: s.mapUrl,
     ...(s.hours ? { openingHours: s.hours } : {}),
-    areaServed: ["IN", "BD", "LK", "AE", "GB"],
+    areaServed: ["IN", "BD", "AE", "GB"],
   };
 }
 

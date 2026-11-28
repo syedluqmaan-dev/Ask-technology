@@ -222,6 +222,20 @@ export function LinkCard({ href, title, text, icon, cta = "Learn more" }: { href
  * Shows the CMS "gradient words" in blue. Forgiving of editor typos: ignores extra spaces and letter case,
  * and if the words don't all match, highlights the longest leading part that does.
  */
+/** Phrases that must never split across two lines in a heading, on any screen. */
+const KEEP_TOGETHER = ["Knit & Woven Apparel", "Knit and Woven Apparel", "AI-Powered", "Target 360°", "TARGET 360", "Target 360", "ERP Solution", "ASK Technology"];
+
+/** Wraps the keep-together phrases in a no-wrap span. */
+export function Nowrap({ text }: { text: string }): React.ReactNode {
+  for (const ph of KEEP_TOGETHER) {
+    const i = text.indexOf(ph);
+    if (i >= 0) {
+      return <>{i > 0 && <Nowrap text={text.slice(0, i)} />}<span className="nowrap">{ph}</span>{i + ph.length < text.length && <Nowrap text={text.slice(i + ph.length)} />}</>;
+    }
+  }
+  return text;
+}
+
 export function Accent({ text, accent }: { text: string; accent?: string }) {
   const words = (accent || "").trim().split(/\s+/).filter(Boolean);
   const lower = text.toLowerCase();
@@ -229,9 +243,9 @@ export function Accent({ text, accent }: { text: string; accent?: string }) {
     const phrase = words.slice(0, n).join(" ");
     if (n < words.length && phrase.length < 4) break;
     const i = lower.indexOf(phrase.toLowerCase());
-    if (i >= 0) return <>{text.slice(0, i)}<span className="grad-text">{text.slice(i, i + phrase.length)}</span>{text.slice(i + phrase.length)}</>;
+    if (i >= 0) return <><Nowrap text={text.slice(0, i)} /><span className="grad-text"><Nowrap text={text.slice(i, i + phrase.length)} /></span><Nowrap text={text.slice(i + phrase.length)} /></>;
   }
-  return <>{text}</>;
+  return <Nowrap text={text} />;
 }
 
 /** Compact linked row with icon, as used for "Works well with" in the approved design. */

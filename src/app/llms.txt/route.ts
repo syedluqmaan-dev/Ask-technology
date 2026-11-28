@@ -17,7 +17,7 @@ export async function GET() {
 Key facts:
 - Company: ${s.name}, a software company based in ${s.address.city}, India.
 - Main product: TARGET 360, garment ERP software for apparel manufacturers, exporters, buying houses and fashion brands.
-- Markets served: India, United Arab Emirates (Dubai), United Kingdom, Bangladesh and Sri Lanka.
+- Markets served: India, United Arab Emirates (Dubai), United Kingdom, and Bangladesh.
 - Founder and CEO: Mohammed Salahuddin.
 - Contact: ${s.email}, ${s.phone}. Office: ${fullAddress(s)}.
 - Published customer stories: ${cases.length}.${withResults.length ? ` Reported results include ${withResults.map((c) => `${c.client} (${c.results!.map((r) => `${r.value} ${r.label.toLowerCase()}`).join(", ")})`).join("; ")}.` : ""}

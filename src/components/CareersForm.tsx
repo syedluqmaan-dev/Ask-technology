@@ -51,8 +51,8 @@ export function CareersForm({ roles, defaultRole }: { roles: string[]; defaultRo
   return (
     <form className="form" onSubmit={submit} noValidate encType="multipart/form-data">
       <div className="fields">
-        <label className="fld">Name<input name="name" autoComplete="name" required /></label>
-        <label className="fld">Email<input name="email" type="email" autoComplete="email" required /></label>
+        <label className="fld"><span>Name <span className="req" aria-hidden="true">*</span></span><input name="name" autoComplete="name" required /></label>
+        <label className="fld"><span>Email <span className="req" aria-hidden="true">*</span></span><input name="email" type="email" autoComplete="email" required /></label>
         <label className="fld">Phone<input name="phone" type="tel" autoComplete="tel" /></label>
         <label className="fld">Years of experience<input name="experience" /></label>
         <label className="fld full">Role
@@ -62,7 +62,7 @@ export function CareersForm({ roles, defaultRole }: { roles: string[]; defaultRo
           </select>
         </label>
         <label className="fld full">Anything you would like to add<textarea name="message" maxLength={2000} /></label>
-        <label className="fld full">CV (PDF or Word, up to 4 MB)
+        <label className="fld full"><span>CV (PDF or Word, up to 4 MB) <span className="req" aria-hidden="true">*</span></span>
           <input name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required />
         </label>
       </div>

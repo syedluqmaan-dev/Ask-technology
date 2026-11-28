@@ -4,15 +4,15 @@ import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { Arrow } from "@/components/Icon";
 import { PageHero } from "@/components/ui";
-import { getCities, getCountries, getSettings } from "@/lib/cms";
+import { getCities, getCountries, getSettings, isHiddenCountry } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { itemList } from "@/lib/schema";
 
 export const revalidate = 3600;
 
 export const metadata = buildMetadata({
-  title: "Garment ERP in India, Dubai, UK, Bangladesh, Sri Lanka",
-  description: "TARGET 360 garment ERP for apparel businesses in India, the UAE, the United Kingdom, Bangladesh and Sri Lanka, with local cluster pages.",
+  title: "Garment ERP in India, Dubai, UK and Bangladesh",
+  description: "TARGET 360 garment ERP for apparel businesses in India, the UAE, the United Kingdom and Bangladesh, with local cluster pages.",
   path: "/locations",
 });
 
@@ -27,7 +27,7 @@ export default async function LocationsPage() {
         title={<>Where garment businesses use <span className="grad-text">TARGET 360</span></>}
         lead="Our team implements and supports TARGET 360 for apparel businesses across South Asia, the Gulf and the UK."
       />
-      {countries.map((c, i) => {
+      {countries.filter((c) => !isHiddenCountry(c.slug)).map((c, i) => {
         const list = cities.filter((x) => x.country === c.slug);
         return (
           <section key={c.slug} className={`section sm${i % 2 ? " bg-tint" : ""}`} aria-labelledby={`c-${c.slug}`}>
@@ -45,7 +45,7 @@ export default async function LocationsPage() {
       })}
       <div style={{ height: 112 }} />
       <DemoBand title="Wherever your factories are" text="TARGET 360 runs in the cloud, so office, factory and buyers work in one system across countries." />
-      <JsonLd data={itemList(s, "Locations", countries.map((c) => ({ name: c.name, path: `/locations/${c.slug}` })))} />
+      <JsonLd data={itemList(s, "Locations", countries.filter((c) => !isHiddenCountry(c.slug)).map((c) => ({ name: c.name, path: `/locations/${c.slug}` })))} />
     </>
   );
 }

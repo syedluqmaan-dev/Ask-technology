@@ -9,7 +9,6 @@ const PLACES: Place[] = [
   { slug: "uae", country: "UAE", city: "Dubai", point: "dubai", side: "t" },
   { slug: "india", country: "India", city: "Chennai", point: "chennai", hq: true, side: "l" },
   { slug: "bangladesh", country: "Bangladesh", city: "Dhaka", point: "dhaka", side: "t" },
-  { slug: "sri-lanka", country: "Sri Lanka", city: "Colombo", point: "colombo", side: "r" },
 ];
 
 /** Curved line from the head office to a location, bowing upwards. */
