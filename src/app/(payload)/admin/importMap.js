@@ -27,6 +27,7 @@ import { Logo as Logo_67b5933b1125a92daeb072b605fa27b4 } from '../../../cms/admi
 import { AfterLogin as AfterLogin_7ed77f2bec89354b791741f5c29fa80d } from '../../../cms/admin/LoginExtras'
 import { BeforeLogin as BeforeLogin_7ed77f2bec89354b791741f5c29fa80d } from '../../../cms/admin/LoginExtras'
 import { NavHeader as NavHeader_28541c169cbf7cbed83f0d3c9949d912 } from '../../../cms/admin/NavExtras'
+import { PoweredBy as PoweredBy_8dfe411e012de8e788b61ef6f07dca7a } from '../../../cms/admin/PoweredBy'
 import { Dashboard as Dashboard_bcc9457ef7c3b677576160df84c91a20 } from '../../../cms/admin/Dashboard'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
@@ -62,6 +63,7 @@ export const importMap = {
   "/cms/admin/LoginExtras#AfterLogin": AfterLogin_7ed77f2bec89354b791741f5c29fa80d,
   "/cms/admin/LoginExtras#BeforeLogin": BeforeLogin_7ed77f2bec89354b791741f5c29fa80d,
   "/cms/admin/NavExtras#NavHeader": NavHeader_28541c169cbf7cbed83f0d3c9949d912,
+  "/cms/admin/PoweredBy#PoweredBy": PoweredBy_8dfe411e012de8e788b61ef6f07dca7a,
   "/cms/admin/Dashboard#Dashboard": Dashboard_bcc9457ef7c3b677576160df84c91a20,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24

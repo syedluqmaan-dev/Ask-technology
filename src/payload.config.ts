@@ -64,6 +64,7 @@ export default buildConfig({
       afterLogin: ["/cms/admin/LoginExtras#AfterLogin"],
       views: { dashboard: { Component: "/cms/admin/Dashboard#Dashboard" } },
       beforeNavLinks: ["/cms/admin/NavExtras#NavHeader"],
+      providers: ["/cms/admin/PoweredBy#PoweredBy"],
       logout: { Button: "/cms/admin/NavExtras#SignOut" },
     },
     livePreview: {
