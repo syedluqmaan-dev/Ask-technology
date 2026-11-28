@@ -105,8 +105,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 a.card { text-decoration: none; color: inherit; }
 .card.hover:hover, a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #d3dff0; }
 .card .link { margin-top: auto; padding-top: 18px; }
-.ico { width: 48px; height: 48px; border-radius: 14px; background: var(--cloud); color: var(--deep); display: inline-flex; align-items: center; justify-content: center; flex: none; }
-.ico.grad { background: var(--grad); color: #fff; }
+.ico { position: relative; width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(145deg, #eef4ff 0%, #d7eafb 100%); color: var(--indigo); display: inline-flex; align-items: center; justify-content: center; flex: none;
+  box-shadow: inset 0 0 0 1px rgba(69, 96, 208, .14), 4px 4px 0 0 rgba(28, 151, 221, .22); }
+.ico svg { filter: drop-shadow(1px 1px 0 rgba(255, 255, 255, .9)); }
+.ico.grad { background: var(--grad); color: #fff; box-shadow: 4px 4px 0 0 rgba(28, 151, 221, .25); }
+.ico.grad svg { filter: none; }
 .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--deep); background: var(--tint); border: 1px solid var(--line); padding: 5px 10px; border-radius: 999px; }
 .chip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14.5px; }
 .ticklist { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
@@ -729,10 +732,17 @@ html, body { overflow-x: clip; }
 .vs-with { color: var(--ink); margin-top: 4px; }
 .workflow-img { margin-bottom: 28px; border-radius: 22px; border: 1px solid var(--line); background: #fff; padding: 20px; box-shadow: var(--shadow-sm); }
 .workflow-img img { display: block; width: 100%; height: auto; }
-/* On phones the diagram keeps a readable size and scrolls sideways inside its box. */
+/* Highlight frame: a soft brand-blue box behind every product screenshot and diagram. */
+.report .browser, .workflow-img, .show-media, .hero-shot {
+  box-shadow: 0 0 0 10px rgba(69, 96, 208, .07), 0 0 0 11px rgba(69, 96, 208, .10), 0 30px 60px -30px rgba(23, 33, 63, .35);
+}
 @media (max-width: 640px) {
-  .workflow-img { padding: 8px; border-radius: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .workflow-img img { width: 760px; max-width: none; }
+  .report .browser, .workflow-img, .show-media, .hero-shot { box-shadow: 0 0 0 6px rgba(69, 96, 208, .07), 0 0 0 7px rgba(69, 96, 208, .10), 0 20px 40px -24px rgba(23, 33, 63, .3); }
+}
+/* On phones the full diagram fits the screen like on desktop (no sideways scroll). Tap opens the HD image to zoom. */
+.workflow-img a { display: block; cursor: zoom-in; }
+@media (max-width: 640px) {
+  .workflow-img { padding: 10px; border-radius: 16px; }
 }
 .problem.vs .fix { margin-top: 16px; padding-left: 14px; border-left: 3px solid var(--indigo); color: var(--ink); }
 .problem.vs .fix b { color: var(--deep); }

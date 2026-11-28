@@ -194,7 +194,7 @@ export default async function ProductPage({ params }: Props) {
             {p.stepsImage && (
               <Reveal className="workflow-img">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.stepsImage} alt={p.stepsImageAlt || p.stepsTitle} loading="lazy" />
+                <a href={p.stepsImage} target="_blank" rel="noopener" aria-label="Open the full-size diagram"><img src={p.stepsImage} alt={p.stepsImageAlt || p.stepsTitle} loading="lazy" /></a>
               </Reveal>
             )}
             {p.steps && p.steps.length > 0 && (

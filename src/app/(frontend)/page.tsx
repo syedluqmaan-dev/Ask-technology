@@ -3,13 +3,13 @@ import { ClientLogos } from "@/components/ClientLogos";
 import { DemoBand } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { HeroVideo } from "@/components/HeroVideo";
-import { Accent, CaseCard, FaqSection, PostCard, logoLookup } from "@/components/ui";
+import { Accent, CaseCard, FaqSection, logoLookup } from "@/components/ui";
 import { Arrow, Check, Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { Testimonials } from "@/components/Testimonials";
 import { InlineCta } from "@/components/InlineCta";
 import { Brochure } from "@/components/Brochure";
-import { getCaseStudies, getClients, getHome, getPosts, getProducts, getSettings, getTestimonials } from "@/lib/cms";
+import { getCaseStudies, getClients, getHome, getProducts, getSettings, getTestimonials } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { itemList } from "@/lib/schema";
 import { telHref } from "@/lib/format";
@@ -31,14 +31,13 @@ export async function generateMetadata() {
 }
 
 export default async function HomePage() {
-  const [h, s, products, cases, posts, clients, testimonials] = await Promise.all([
-    getHome(), getSettings(), getProducts(), getCaseStudies(), getPosts(), getClients(), getTestimonials(),
+  const [h, s, products, cases, clients, testimonials] = await Promise.all([
+    getHome(), getSettings(), getProducts(), getCaseStudies(), getClients(), getTestimonials(),
   ]);
   const productBy = (slug: string) => products.find((p) => p.slug === slug);
   const logo = logoLookup(clients);
   const featured = cases.filter((c) => c.featured).slice(0, 3);
   const stories = featured.length >= 3 ? featured : cases.slice(0, 3);
-  const latest = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
   return (
     <>
@@ -241,22 +240,7 @@ export default async function HomePage() {
 
       <Testimonials items={testimonials.filter((t) => t.home)} />
 
-      {/* 8. Learn more: guides for people still researching, then the brochure (hidden until a PDF is set). */}
-      <section className="section" id="insights">
-        <div className="wrap">
-          <Reveal className="head-row">
-            <div>
-              <p className="eyebrow">Insights</p>
-              <h2 className="h2">{h.insightsTitle}</h2>
-            </div>
-            <Link className="btn btn-ghost" href="/insights">All articles <Arrow /></Link>
-          </Reveal>
-          <div className="grid g3">
-            {latest.map((p, i) => <Reveal key={p.slug} delay={i * 80} style={{ display: "grid" }}><PostCard p={p} /></Reveal>)}
-          </div>
-        </div>
-      </section>
-
+      {/* 8. Brochure (hidden until a PDF is set). */}
       {s.brochure && <Brochure {...s.brochure} />}
 
       {/* 9. Objections: FAQ with FAQPage structured data, right before the final call to action. */}
