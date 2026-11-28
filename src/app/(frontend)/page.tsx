@@ -4,7 +4,7 @@ import { DemoBand } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { HeroVideo } from "@/components/HeroVideo";
 import { Accent, CaseCard, FaqSection, logoLookup } from "@/components/ui";
-import { Arrow, Check, Icon } from "@/components/Icon";
+import { Arrow, Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { Testimonials } from "@/components/Testimonials";
 import { InlineCta } from "@/components/InlineCta";
@@ -56,11 +56,6 @@ export default async function HomePage() {
             </div>
             {h.heroNote && s.phone && (
               <p className="hero-note">{h.heroNote} <a href={telHref(s.phone)}>{s.phone}</a></p>
-            )}
-            {h.heroPoints.length > 0 && (
-              <ul className="trio">
-                {h.heroPoints.map((t) => <li key={t}><Check />{t}</li>)}
-              </ul>
             )}
           </div>
           <div className="hero-visual">

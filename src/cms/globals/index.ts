@@ -34,7 +34,7 @@ export const HomePage = page("home-page", "Home page", [
           { name: "heroTitle", type: "text", required: true, label: "Main heading (H1)", admin: { description: "Keep the main keyword, “garment ERP software”, in this heading." } },
           { name: "heroAccent", type: "text", label: "Gradient words in the heading", admin: { description: "Copy the exact words from the heading that should show in blue, e.g. “from enquiry to shipment”." } },
           { name: "heroLead", type: "textarea", required: true },
-          linesField("heroPoints", "Ticks under the buttons (one per line)"),
+          linesField("heroPoints", "Timeline under the hero (one per line)", "Shown as the animated timeline below the hero, in order. 2 to 6 short items."),
           link("heroPrimary", "Main button"),
           link("heroSecondary", "Second button"),
           { name: "heroNote", type: "text", label: "Text before the phone number", admin: { description: "Optional, e.g. “Prefer to talk? Call”. Shown under the hero buttons followed by the phone number from Site settings. Leave empty to hide." } },

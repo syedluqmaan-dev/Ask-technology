@@ -2350,7 +2350,7 @@ export interface HomePage {
   heroAccent?: string | null;
   heroLead: string;
   /**
-   * One item per line.
+   * Shown as the animated timeline below the hero, in order. 2 to 6 short items.
    */
   heroPoints?: string | null;
   heroPrimary: {
