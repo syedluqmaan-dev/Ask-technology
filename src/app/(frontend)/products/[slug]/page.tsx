@@ -14,6 +14,7 @@ import { getProduct, getProducts, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { areaId, productPage, softwareApp } from "@/lib/schema";
 import { products as builtIn } from "@/content/products";
+import { Lightbox, ZoomImage } from "@/components/Lightbox";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -64,41 +65,45 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero product-hero">
         <div className="wrap">
           <Crumbs s={s} items={[{ name: "Products", path: "/products" }, { name: p.name, path: `/products/${p.slug}` }]} />
           <div className="split wide-r">
             <div>
-              <h1 className="h1" style={{ fontSize: heading.length > 40 ? "clamp(32px,3.4vw,46px)" : "clamp(36px,4.4vw,56px)" }}>{heading}</h1>
-              {p.heroText && <p className="lead" style={{ marginTop: 20 }}>{p.heroText}</p>}
+              <p className="eyebrow">{p.brand}</p>
+              <h1 className="h1" style={{ fontSize: heading.length > 40 ? "clamp(30px,3.4vw,46px)" : "clamp(34px,4.4vw,56px)" }}>{heading}</h1>
+              {p.heroText && <p className="lead" style={{ marginTop: 18 }}>{p.heroText}</p>}
               <div className="btn-row" style={{ marginTop: 30 }}>
                 <Link className="btn btn-primary" href={`/book-a-demo?product=${p.slug}`}>Book demo <Arrow /></Link>
                 {p.brochureUrl && <a className="btn btn-ghost" href={p.brochureUrl} target="_blank" rel="noopener" download>Download brochure <Download /></a>}
               </div>
             </div>
             <div className="hero-shot">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.image} alt={`${p.brand} dashboard`} fetchPriority="high" />
+              <ZoomImage src={p.image} alt={`${p.brand} dashboard`} caption={`${p.brand} dashboard`} group="hero" priority />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section sm">
+      <section className="section sm overview" aria-labelledby="overview-title">
         <div className="wrap">
-          <Reveal className="section-head" style={{ marginBottom: 0 }}><h2 className="sr-only">About {p.brand}</h2><p className="sub product-intro">{p.intro}</p></Reveal>
+          <Reveal className="overview-card">
+            <p className="eyebrow">Overview</p>
+            <h2 className="sr-only" id="overview-title">About {p.brand}</h2>
+            <p className="product-intro">{p.intro}</p>
+          </Reveal>
         </div>
       </section>
 
       {p.keyFeatures && p.keyFeatures.length > 0 && (
-        <section className="section bg-tint">
+        <section className="section sm" aria-labelledby="key-title">
           <div className="wrap">
-            <Reveal className="section-head"><h2 className="h2">Key Features</h2></Reveal>
+            <Reveal className="section-head center"><p className="eyebrow">Key Features</p><h2 className="h2" id="key-title">Key Features</h2></Reveal>
             <div className="grid g3 stack-m key-feats">
               {p.keyFeatures.map((k, i) => (
                 <Reveal key={k.title} className="card" delay={(i % 3) * 70}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={k.image} alt="" width={64} height={64} loading="lazy" />
+                  <img src={k.image} alt="" width={56} height={56} loading="lazy" />
                   <h3 className="h3">{k.title}</h3>
                 </Reveal>
               ))}
@@ -108,12 +113,11 @@ export default async function ProductPage({ params }: Props) {
       )}
 
       {p.stepsTitle && p.stepsImage && (
-        <section className="section" id="how">
+        <section className="section sm" id="how" aria-labelledby="flow-title">
           <div className="wrap">
-            <Reveal className="section-head"><h2 className="h2">{p.stepsTitle}</h2></Reveal>
-            <Reveal className="workflow-img">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <a href={p.stepsImage} target="_blank" rel="noopener" aria-label="Open the full-size chart"><img src={p.stepsImage} alt={p.stepsImageAlt || p.stepsTitle} loading="lazy" /></a>
+            <Reveal className="section-head center"><p className="eyebrow">Functional Flow</p><h2 className="h2" id="flow-title">{p.stepsTitle}</h2></Reveal>
+            <Reveal className="flow-frame">
+              <ZoomImage src={p.stepsImage} alt={p.stepsImageAlt || p.stepsTitle} caption={p.stepsTitle} group="flow" />
             </Reveal>
           </div>
         </section>
@@ -137,8 +141,7 @@ export default async function ProductPage({ params }: Props) {
                 </div>
                 <div className="area-img">
                   {f.image
-                    // eslint-disable-next-line @next/next/no-img-element
-                    ? <img src={f.image} alt={`${p.shortName}: ${f.title}`} loading="lazy" decoding="async" />
+                    ? <ZoomImage src={f.image} alt={`${p.shortName}: ${f.title}`} caption={f.title} group="areas" />
                     : <span className="ico"><Icon name={f.icon ?? "layers"} /></span>}
                 </div>
               </Reveal>
@@ -154,16 +157,16 @@ export default async function ProductPage({ params }: Props) {
       </section>
 
       {p.benefits && p.benefits.length > 0 && (
-        <section className="section">
+        <section className="section" aria-labelledby="benefits-title">
           <div className="wrap">
-            <Reveal className="section-head"><p className="eyebrow">Business Benefits</p><h2 className="h2">Unlocking Business Advantages</h2></Reveal>
-            <div className={`grid g${p.benefits.length === 4 ? 4 : 3} stack-m`}>
+            <Reveal className="section-head center"><p className="eyebrow">Business Benefits</p><h2 className="h2" id="benefits-title">Unlocking Business Advantages</h2></Reveal>
+            <div className={`grid g${p.benefits.length === 4 ? 4 : 3} stack-m benefits`}>
               {p.benefits.map((b, i) => (
                 <Reveal key={b.title} className="card benefit" delay={(i % 3) * 70}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {b.image && <img src={b.image} alt="" width={56} height={56} loading="lazy" />}
-                  <h3 className="h3" style={{ fontSize: 18 }}>{b.title}</h3>
-                  <p className="body" style={{ marginTop: 8 }}>{b.text}</p>
+                  <h3 className="h3">{b.title}</h3>
+                  <p className="body">{b.text}</p>
                 </Reveal>
               ))}
             </div>
@@ -172,14 +175,14 @@ export default async function ProductPage({ params }: Props) {
       )}
 
       {p.roles && p.roles.length > 0 && (
-        <section className="section">
+        <section className="section" aria-labelledby="roles-title">
           <div className="wrap">
-            <Reveal className="section-head"><p className="eyebrow">Business Benefits</p><h2 className="h2">{p.rolesTitle || "Unlocking Business Advantages"}</h2></Reveal>
-            <div className="grid g2 stack-m">
+            <Reveal className="section-head center"><p className="eyebrow">Business Benefits</p><h2 className="h2" id="roles-title">{p.rolesTitle || "Unlocking Business Advantages"}</h2></Reveal>
+            <div className="grid g2 stack-m roles">
               {p.roles.map((r) => (
                 <Reveal key={r.title} className="card">
-                  <h3 className="h3" style={{ fontSize: 19 }}>{r.title}</h3>
-                  <ul className="ticklist" style={{ marginTop: 14 }}>
+                  <h3 className="h3">{r.title}</h3>
+                  <ul className="ticklist">
                     {r.points.map((x) => {
                       const [t, ...rest] = x.split(": ");
                       return <li key={x}><Check /><span>{rest.length ? <><b>{t}</b>: {rest.join(": ")}</> : x}</span></li>;
@@ -209,6 +212,7 @@ export default async function ProductPage({ params }: Props) {
 
       <JsonLd data={softwareApp(s, p)} />
       <JsonLd data={productPage(s, p)} />
+      <Lightbox />
     </>
   );
 }
