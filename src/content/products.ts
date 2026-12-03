@@ -345,62 +345,62 @@ const base = [
 const extra: Record<string, Pick<Product, "answer" | "keywords" | "seo">> = {
   "garment-erp-knit-woven": {
     answer:
-      "TARGET 360 ERP is garment ERP software for knit and woven manufacturers and exporters. Enquiries, live costing with markup control, sampling, booked orders, production and shipments run in one record across companies, units and currencies, so you know your margin before the buyer says yes.",
+      "TARGET ERP is ERP software for textile and garment manufacturers and exporters by ASK Technology. It streamlines production, optimizes inventory and simplifies export documentation, covering order processing, supply chain integration, inventory management, quality control, production management, financial management and commercial invoicing on one platform.",
     keywords: ["garment ERP software", "apparel ERP", "ERP for garment manufacturers", "textile ERP software", "ERP for garment exporters"],
     seo: {
       title: "Garment ERP Software for Manufacturers | TARGET 360",
       description:
-        "Garment ERP for knit and woven manufacturers and exporters: orders, costing, stores, production, quality and export invoicing in one system. Book a demo.",
+        "TARGET ERP for textile and garment manufacturers and exporters: order processing, supply chain, inventory, quality control, production, finance and commercial invoicing.",
     },
   },
   "buying-house-management": {
     answer:
-      "Target BMS is buying house management software. It handles buyer costing, vendor registration and bidding, factory orders on trading or commission terms, time and action plans, offline inspection audits, commercial invoices and accounts, with a projected profit on every order.",
+      "TARGET BMS is buying house management software by ASK Technology. It covers buyer costing, factory orders on trading or commission basis with a projected profit report, time and action planning, offline inspection audits, commercial invoicing, vendor bidding and quotation evaluation, accounting vouchers for every party, log-based buyer access and an outlet management dashboard.",
     keywords: ["buying house software", "buying house management software", "garment sourcing software", "vendor bidding software", "merchandising software"],
     seo: {
       title: "Buying House Management Software | Target BMS",
       description:
-        "Buying house software for costing, vendor bidding, factory orders, T&A plans, offline inspections and invoicing, with projected profit per order.",
+        "TARGET BMS buying house software: buyer costing, factory orders with projected profit, T&A planning, offline inspection audits, vendor bidding and accounts.",
     },
   },
   "garment-inspection-software": {
     answer:
-      "Inspection On Go is garment and fabric inspection software for apparel exporters. Inspectors work online or offline on the factory floor, run AQL-based inline, pre-final and final checks, and buyers get clear PDF reports without waiting for paperwork.",
+      "TARGET Inspection On Go is garment inspection software by ASK Technology. It streamlines inspection from buyer order to final quality check, with AQL-based inline, pre-final and final inspections, offline inspections that sync when back online, web and mobile access, and real-time reporting through Target MIS.",
     keywords: ["garment inspection software", "fabric inspection software", "AQL inspection app", "garment QC software", "offline inspection app", "4-point fabric inspection"],
     seo: {
       title: "Garment and Fabric Inspection Software | Inspection On Go",
       description:
-        "AQL garment and fabric inspection app that works offline. Inline, pre-final and final checks, 4-point fabric scoring and PDF reports. Book a demo.",
+        "TARGET Inspection On Go: garment inspection software with AQL inline, pre-final and final checks, offline mode with sync, web and mobile apps and real-time MIS reports.",
     },
   },
   "garment-erp-brands": {
     answer:
-      "TARGET 360 for Brands is sampling and PLM software for retail and local fashion brands. It tracks every sample from request, acknowledgement and approval through tech pack and style to order, with sample costing, purchasing, barcode material tracking and a material reconciliation report.",
+      "TARGET Garments Sampling is sampling and fashion PLM software by ASK Technology. It automates the sampling process from sampling costing and sample order entry through purchase, barcode inventory, production and delivery to material reconciliation, so sample specifications stay aligned with bulk orders.",
     keywords: ["fashion PLM software", "apparel PLM software", "garment sampling software", "sample tracking software", "PLM for fashion brands", "tech pack management software"],
     seo: {
       title: "Sampling and PLM Software for Fashion Brands | TARGET 360",
       description:
-        "Sampling and PLM for retail and local fashion brands: track samples, tech packs and approvals, then turn approved styles into orders. Book a demo.",
+        "TARGET Garments Sampling and fashion PLM: sampling costing, sample orders, purchase, barcode inventory, production, delivery and material reconciliation.",
     },
   },
   "operation-bulletin-quick-ob": {
     answer:
-      "Quick OB is operation bulletin and production tracking software for garment factories. Industrial engineers build the OB and get SMV from digital time studies, line writers enter hourly output on any device, and supervisors and managers see planned vs actual output live, with a skill matrix for every operator.",
+      "Quick OB is a cloud-based operation bulletin application for garment manufacturers by ASK Technology. It simplifies SMV calculation with a digital time study, operation bulletin planning, hourly and daily production entry, production tracking, style-wise analysis, planned vs actual monitoring and a skill matrix tracker.",
     keywords: ["operation bulletin software", "SMV calculation software", "line balancing software", "garment production tracking", "skill matrix software"],
     seo: {
       title: "Operation Bulletin and SMV Software | Quick OB",
       description:
-        "Build operation bulletins, calculate SMV from time studies, balance lines and track hourly output against target. Cloud app for garment factories.",
+        "Quick OB: cloud operation bulletin software for garment factories with time study and SMV, hourly production, planned vs actual tracking and skill matrix.",
     },
   },
   "target-360-hrms": {
     answer:
-      "TARGET 360 HRMS is HR and payroll software for garment and textile businesses. It keeps employee records, attendance, shifts, overtime and leave in one place, calculates monthly payroll from attendance, and produces payslips and HR reports on the same platform as your production data.",
+      "Target HRMS is HR and payroll software by ASK Technology for manufacturing and compliance-focused factories. It covers employee management with self-service, time and attendance with biometric integration, payroll processing, benefits administration, performance management and compliance management, with mobile-responsive dashboards.",
     keywords: ["HRMS for garment industry", "payroll software for garment factory", "attendance software for factories", "garment factory HR software"],
     seo: {
       title: "HRMS and Payroll Software for Garment Factories",
       description:
-        "Attendance, shifts, overtime, leave and payroll for garment and textile workforces, on the same platform as TARGET 360. Book a demo.",
+        "Target HRMS: HR and payroll software for factories with employee self-service, biometric attendance, payroll, benefits, performance and compliance management.",
     },
   },
 };
@@ -419,23 +419,30 @@ const legacy: Record<string, { flow?: string; features: string[]; benefits: stri
   },
   "buying-house-management": {
     flow: `${L}/flow/bms.webp`,
+    brochureUrl: "/docs/target-bms-brochure.pdf",
     features: ["buyerc", "factory", "time", "audit", "commercial", "receipt", "vendor", "evaluation", "log", "dashboardd"].map((x) => `${L}/erp/${x}.webp`),
     benefits: ["dashboard", "costs", "alert", "auction", "expiry", "payment-system"].map((x) => `${L}/erp/${x}.webp`),
   },
   "garment-inspection-software": {
     flow: `${L}/flow/iog.webp`,
+    brochureUrl: "/docs/inspection-on-go-brochure.pdf",
     features: [1, 2, 3, 4, 5, 6, 7].map((x) => `${L}/iog/${x}.webp`),
     benefits: ["time-management", "vision", "eye-care", "satisfaction"].map((x) => `${L}/erp/${x}.webp`),
   },
   "garment-erp-brands": {
+    // The old site had no separate sampling brochure; the TARGET ERP brochure covers it.
+    brochureUrl: "/docs/target-erp-brochure.pdf",
     features: [1, 2, 3, 4, 5, 6, 7].map((x) => `${L}/sampling/${x}.webp`),
     benefits: ["collaboration", "costs", "satisfaction", "statistics", "inventory-management", "quality-assurance"].map((x) => `${L}/erp/${x}.webp`),
   },
   "operation-bulletin-quick-ob": {
+    brochureUrl: "/docs/quick-ob-brochure.pdf",
     features: [1, 2, 3, 4, 9, 100, 7].map((x) => `${L}/ob/${x}.webp`),
     benefits: [],
   },
   "target-360-hrms": {
+    // The old site had no HRMS brochure; the TARGET ERP brochure includes HR & Payroll.
+    brochureUrl: "/docs/target-erp-brochure.pdf",
     features: ["em", "ta", "pp", "ba", "pm"].map((x) => `${L}/hrms/${x}.webp`),
     benefits: ["/erp/statistics", "/hrms/target", "/erp/satisfaction", "/erp/approval", "/erp/costs", "/hrms/insight"].map((x) => `${L}${x}.webp`),
     keyFeatures: ["perform", "process", "fiscal", "manager", "employee", "compliance"].map((x) => `${L}/hrms/${x}.webp`),

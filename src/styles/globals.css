@@ -1353,16 +1353,46 @@ html, body { overflow-x: clip; }
 @keyframes d-fade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .drawer, .drawer-backdrop { animation: none; } }
 
-/* Product functional areas: text beside the old site's picture, alternating sides. */
-.report.area { grid-template-columns: 1fr 1fr; }
-.report.area.flip { grid-template-columns: 1fr 1fr; }
-.area-img { display: flex; justify-content: center; }
-.area-img img { width: 100%; max-width: 520px; height: auto; }
+/* Product functional areas: numbered cards, text beside the old site's picture, alternating sides. */
+.area-head { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
+.area-head::before, .area-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.area-pill { margin: 0; padding: 10px 26px; border-radius: 999px; background: var(--grad); color: #fff; font-size: clamp(17px, 1.6vw, 20px); font-weight: 700; letter-spacing: .01em; box-shadow: 0 10px 24px -12px rgba(44, 62, 158, .6); white-space: nowrap; }
+.area-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 980px; margin: 0 auto 56px; }
+.area-nav a { padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; transition: border-color .2s, color .2s, box-shadow .2s; }
+.area-nav a:hover, .area-nav a:focus-visible { border-color: var(--sky); color: var(--indigo); box-shadow: var(--shadow-sm); }
+.area-list { display: flex; flex-direction: column; gap: 28px; }
+.area-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 56px); padding: clamp(20px, 3vw, 40px); background: #fff; border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow-sm); scroll-margin-top: 110px; }
+.area-row.flip .area-text { order: 2; }
+.area-row > * { min-width: 0; }
+.area-title, .area-body { overflow-wrap: anywhere; }
+.area-text { display: flex; flex-direction: column; align-items: flex-start; }
+.area-n { display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 14px; background: var(--grad); color: #fff; font-weight: 800; font-size: 15px; margin-bottom: 18px; }
+.area-title { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; color: var(--ink); }
+.area-title::after { content: ""; display: block; width: 56px; height: 3px; border-radius: 3px; background: var(--grad); margin-top: 14px; }
+.area-body { margin-top: 16px; font-size: 16.5px; line-height: 1.75; color: var(--muted); }
+.area-img { --pad: clamp(12px, 2vw, 24px); position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 18px; background: linear-gradient(160deg, #f3f6ff, #eef7fd); overflow: hidden; }
+.area-img img { position: absolute; inset: var(--pad); width: calc(100% - 2 * var(--pad)); height: calc(100% - 2 * var(--pad)); object-fit: contain; }
 .area-img .ico { width: 96px; height: 96px; border-radius: 24px; }
+.area-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 48px; }
+.btn svg { flex: none; }
 .card.benefit img, .key-feats img { width: 56px; height: 56px; object-fit: contain; margin-bottom: 14px; }
 .key-feats .card { align-items: center; text-align: center; }
 .key-feats .h3 { font-size: 18px; }
 @media (max-width: 900px) {
-  .report.area, .report.area.flip { grid-template-columns: 1fr; }
-  .area-img img { max-width: 360px; }
+  .area-row, .area-row.flip { grid-template-columns: minmax(0, 1fr); }
+  .area-row.flip .area-text { order: 0; }
+  .area-img { aspect-ratio: 16 / 11; }
+  .area-nav { margin-bottom: 36px; }
+}
+@media (max-width: 640px) {
+  .area-head { gap: 10px; }
+  .area-pill { padding: 9px 18px; }
+  .area-nav { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 28px; padding: 2px 16px 8px; scrollbar-width: none; }
+  .area-nav::-webkit-scrollbar { display: none; }
+  .area-nav a { flex: none; font-size: 13px; }
+  .area-list { gap: 18px; }
+  .area-row { border-radius: 18px; }
+  .area-n { min-width: 38px; height: 38px; border-radius: 12px; margin-bottom: 14px; }
+  .area-body { font-size: 15.5px; line-height: 1.7; }
+  .area-cta .btn { flex: 1 1 100%; justify-content: center; }
 }

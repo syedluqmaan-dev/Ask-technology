@@ -119,8 +119,41 @@ export function softwareApp(s: Settings, p: Product) {
     publisher: { "@id": orgId(s) },
     provider: { "@id": orgId(s) },
     areaServed: AREAS,
+    subjectOf: p.brochureUrl
+      ? { "@type": "DigitalDocument", name: `${p.brand} brochure`, url: `${s.url}${p.brochureUrl}`, encodingFormat: "application/pdf" }
+      : undefined,
   };
 }
+
+/**
+ * The product page itself, for search and answer engines: the page is about the product, the heading and intro
+ * are the parts to read aloud (speakable), and each functional area is listed with its description.
+ */
+export function productPage(s: Settings, p: Product) {
+  const url = `${s.url}/products/${p.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: p.seo.title || p.heroTitle || p.name,
+    description: p.seo.description || p.answer,
+    inLanguage: "en",
+    isPartOf: { "@id": `${s.url}/#website` },
+    about: { "@id": `${url}#software` },
+    mainEntity: { "@id": `${url}#software` },
+    primaryImageOfPage: p.image ? { "@type": "ImageObject", url: p.image.startsWith("http") ? p.image : `${s.url}${p.image}` } : undefined,
+    speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".product-intro"] },
+    hasPart: {
+      "@type": "ItemList",
+      name: `${p.brand} functional areas`,
+      itemListElement: p.features.map((f, i) => ({ "@type": "ListItem", position: i + 1, name: f.title, description: f.text, url: `${url}#${areaId(f.title)}` })),
+    },
+  };
+}
+
+/** Anchor id for a functional area on a product page. */
+export const areaId = (title: string) => "area-" + title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export function service(s: Settings, opts: { name: string; description: string; path: string; area?: unknown; serviceType: string }) {
   return {
