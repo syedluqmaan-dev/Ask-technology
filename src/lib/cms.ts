@@ -32,6 +32,28 @@ async function isDraft() {
 
 type Doc = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
+/**
+ * Runs a CMS query, retrying once after a short pause. The database pooler (Supabase) closes idle connections,
+ * so the first query after a quiet spell can fail on a dead connection; the retry gets a fresh one.
+ */
+async function withRetry<T>(label: string, run: () => Promise<T>): Promise<T | null> {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      return await run();
+    } catch (e) {
+      if (attempt === 2) {
+        const err = e as Error & { cause?: { message?: string; code?: string } };
+        // Drizzle puts the real database reason in `cause`; the message is just the SQL.
+        const reason = err.cause?.message ? `${err.cause.code ?? ""} ${err.cause.message}`.trim() : err.message.slice(0, 300);
+        console.error(`[cms] ${label}: ${reason}`);
+        return null;
+      }
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  return null;
+}
+
 async function find(collection: string, opts: { where?: Where; sort?: string; limit?: number; versioned?: boolean } = {}): Promise<Doc[] | null> {
   const p = await client();
   if (!p) return null;
@@ -39,8 +61,8 @@ async function find(collection: string, opts: { where?: Where; sort?: string; li
   const versioned = opts.versioned !== false;
   const where: Where | undefined =
     versioned && !draft ? (opts.where ? { and: [opts.where, { _status: { equals: "published" } }] } : { _status: { equals: "published" } }) : opts.where;
-  try {
-    const res = await p.find({
+  const res = await withRetry(collection, () =>
+    p.find({
       collection: collection as never,
       where,
       sort: opts.sort,
@@ -49,26 +71,19 @@ async function find(collection: string, opts: { where?: Where; sort?: string; li
       depth: 1,
       draft: versioned ? draft : undefined,
       overrideAccess: true,
-    });
-    return res.docs as Doc[];
-  } catch (e) {
-    console.error(`[cms] ${collection}:`, (e as Error).message);
-    return null;
-  }
+    }),
+  );
+  return res ? (res.docs as Doc[]) : null;
 }
 
 async function global(slug: string): Promise<Doc | null> {
   const p = await client();
   if (!p) return null;
   const draft = await isDraft();
-  try {
-    const doc = (await p.findGlobal({ slug: slug as never, depth: 1, draft, overrideAccess: true })) as Doc;
-    if (!draft && doc?._status === "draft") return null; // never published yet
-    return doc;
-  } catch (e) {
-    console.error(`[cms] global ${slug}:`, (e as Error).message);
-    return null;
-  }
+  const doc = (await withRetry(`global ${slug}`, () => p.findGlobal({ slug: slug as never, depth: 1, draft, overrideAccess: true }))) as Doc | null;
+  if (!doc) return null;
+  if (!draft && doc._status === "draft") return null; // never published yet
+  return doc;
 }
 
 /* ───────────────────────── Mappers ───────────────────────── */
