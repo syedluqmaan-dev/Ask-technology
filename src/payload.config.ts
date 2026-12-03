@@ -30,6 +30,18 @@ const vercelHosts = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, proc
 const origins = Array.from(
   new Set([serverURL, serverURL.replace("://www.", "://"), "https://www.asktek.net", "https://asktek.net", ...vercelHosts, "http://localhost:3000"]),
 );
+/**
+ * Every Netlify deploy has its own address (https://<deploy-id>--<site>.netlify.app), and Netlify does not always
+ * pass it to the server at runtime. Accept this Netlify site's own addresses so editors can save from any deploy link.
+ * Only this Netlify site can serve these addresses.
+ */
+const netlifySite = (process.env.SITE_NAME || "asktek").toLowerCase();
+const netlifyOrigin = new RegExp(`^https://([a-z0-9-]+--)?${netlifySite.replace(/[^a-z0-9-]/g, "")}\\.netlify\\.app$`);
+const csrf = Object.assign([...origins], {
+  includes(this: string[], origin: string) {
+    return Array.prototype.includes.call(this, origin) || netlifyOrigin.test(origin);
+  },
+});
 
 if (process.env.NODE_ENV === "production" && !process.env.PAYLOAD_SECRET) {
   throw new Error("PAYLOAD_SECRET is not set. Add it in Vercel → Settings → Environment Variables.");
@@ -58,7 +70,7 @@ export default buildConfig({
   telemetry: false,
   graphQL: { disable: true },
   cors: origins,
-  csrf: origins,
+  csrf,
   admin: {
     user: Users.slug,
     theme: "light",
