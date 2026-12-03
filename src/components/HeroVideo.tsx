@@ -101,12 +101,12 @@ export function HeroVideo() {
       </div>
       <div className="float f2 proof" aria-hidden="true">
         <span className="proof-k">Fabric consumption <span className="browser-live">Live</span></span>
-        <span className="proof-v">−8.2%<small>this season</small></span>
+        <span className="proof-v">+8.2%<small>this season</small></span>
         <svg className="proof-spark" viewBox="0 0 200 40" preserveAspectRatio="none">
           <defs>
             <linearGradient id="spk" x1="0" x2="1"><stop offset="0" stopColor="#4560d0" /><stop offset="1" stopColor="#1c97dd" /></linearGradient>
           </defs>
-          <path d="M0 8 L28 12 L56 9 L84 17 L112 15 L140 24 L168 27 L200 33" fill="none" stroke="url(#spk)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          <path d="M0 32 L28 28 L56 31 L84 23 L112 25 L140 16 L168 13 L200 7" fill="none" stroke="url(#spk)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
         </svg>
       </div>
     </>
