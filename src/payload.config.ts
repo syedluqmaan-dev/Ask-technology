@@ -36,8 +36,19 @@ if (process.env.NODE_ENV === "production" && !process.env.PAYLOAD_SECRET) {
 }
 
 const previewSecret = process.env.PREVIEW_SECRET || "";
-const previewUrl = (p: string | null) =>
-  `${serverURL}/next/preview?path=${encodeURIComponent(p || "/")}&secret=${encodeURIComponent(previewSecret)}`;
+/**
+ * Live preview opens on the same address the editor is using (the Netlify preview, localhost or the live
+ * domain). The site only allows itself in a frame, and before go-live serverURL can point at the old website.
+ */
+const originOf = (req?: { headers?: Headers }) => {
+  const h = req?.headers;
+  const host = h?.get("x-forwarded-host")?.split(",")[0].trim() || h?.get("host");
+  if (!host || !/^[a-z0-9.-]+(:\d+)?$/i.test(host)) return serverURL;
+  const proto = h?.get("x-forwarded-proto")?.split(",")[0].trim() || (/^(localhost|127\.0\.0\.1)(:|$)/.test(host) ? "http" : "https");
+  return `${proto}://${host}`;
+};
+const previewUrl = (p: string | null, req?: { headers?: Headers }) =>
+  `${originOf(req)}/next/preview?path=${encodeURIComponent(p || "/")}&secret=${encodeURIComponent(previewSecret)}`;
 
 const draftCollections = ["testimonials", "products", "solutions", "industries", "countries", "cities", "case-studies", "posts", "glossary", "jobs", "legal"];
 
@@ -68,8 +79,8 @@ export default buildConfig({
       logout: { Button: "/cms/admin/NavExtras#SignOut" },
     },
     livePreview: {
-      url: ({ data, collectionConfig, globalConfig }) =>
-        previewUrl(collectionConfig ? pathFor(collectionConfig.slug, data as Record<string, unknown>) : globalConfig ? globalPaths[globalConfig.slug] ?? "/" : "/"),
+      url: ({ data, collectionConfig, globalConfig, req }) =>
+        previewUrl(collectionConfig ? pathFor(collectionConfig.slug, data as Record<string, unknown>) : globalConfig ? globalPaths[globalConfig.slug] ?? "/" : "/", req),
       collections: draftCollections,
       globals: Object.keys(globalPaths),
       breakpoints: [
