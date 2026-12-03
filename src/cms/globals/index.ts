@@ -39,6 +39,15 @@ export const HomePage = page("home-page", "Home page", [
           link("heroSecondary", "Second button"),
           { name: "heroNote", type: "text", label: "Text before the phone number", admin: { description: "Optional, e.g. “Prefer to talk? Call”. Shown under the hero buttons followed by the phone number from Site settings. Leave empty to hide." } },
           { name: "clientsTitle", type: "text" },
+          {
+            type: "collapsible",
+            label: "Hero video",
+            admin: { initCollapsed: true },
+            fields: [
+              { name: "heroVideo", type: "upload", relationTo: "media", label: "Video (MP4)", admin: { description: "Optional. An MP4 up to 5 MB, 16:9. Leave empty to keep the current video." } },
+              { name: "heroPoster", type: "upload", relationTo: "media", label: "Cover image", admin: { description: "Shown before the video plays. 16:9, same first frame as the video." } },
+            ],
+          },
         ],
       },
       {
@@ -173,6 +182,7 @@ export const DemoPage = page("demo-page", "Book a demo page", [
   { name: "accent", type: "text", label: "Gradient words in the heading", admin: { description: "Copy the exact words from the heading that should show in blue. Leave empty for none." } },
   { name: "lead", type: "textarea" },
   linesField("points", "What to expect"),
+  { name: "productFormImage", type: "upload", relationTo: "media", label: "Picture beside the demo form on product pages", admin: { description: "Optional. Leave empty to keep the current illustration." } },
   seoGroup(),
 ]);
 
@@ -268,6 +278,7 @@ export const Navigation: GlobalConfig = {
   hooks: { afterChange: [globalRefresh()] },
   fields: [
     link("headerCta", "Header button"),
+    { name: "menuImage", type: "upload", relationTo: "media", label: "Picture in the Products menu", admin: { description: "Optional. Shown in the Products drop-down next to “AI-Powered Fashion ERP”. Wide image, about 2:1." } },
     {
       name: "footerColumns",
       type: "array",

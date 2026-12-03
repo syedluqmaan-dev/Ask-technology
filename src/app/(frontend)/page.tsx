@@ -59,7 +59,7 @@ export default async function HomePage() {
             )}
           </div>
           <div className="hero-visual">
-            <HeroVideo />
+            <HeroVideo src={h.heroVideo} poster={h.heroPoster} />
           </div>
         </div>
         {/* The seam: one stitched thread through every stage of an order. */}

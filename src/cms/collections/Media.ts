@@ -7,7 +7,7 @@ export const Media: CollectionConfig = {
   admin: { group: "Settings", defaultColumns: ["filename", "alt", "updatedAt"], description: "Every image on the website. Always fill in the description for Google and screen readers." },
   access: { read: anyone, create: loggedIn, update: loggedIn, delete: adminOnly },
   upload: {
-    mimeTypes: ["image/png", "image/jpeg", "image/webp", "image/avif", "image/gif"],
+    mimeTypes: ["image/png", "image/jpeg", "image/webp", "image/avif", "image/gif", "video/mp4"],
     focalPoint: true,
     imageSizes: [
       { name: "thumb", width: 400, formatOptions: { format: "webp", options: { quality: 80 } } },

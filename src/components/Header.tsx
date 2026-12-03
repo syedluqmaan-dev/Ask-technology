@@ -21,6 +21,7 @@ type Props = {
   products: P[];
   stories: { slug: string; client: string; productLabel: string }[];
   storyCount: number;
+  menuImage?: string;
 };
 
 /** Routes that use the focused layout (no header or footer). */
@@ -156,7 +157,7 @@ export function Header(props: Props) {
   );
 }
 
-function Mega({ id, products, stories, storyCount, address }: { id: Exclude<MenuKey, null> } & Props) {
+function Mega({ id, products, stories, storyCount, address, menuImage }: { id: Exclude<MenuKey, null> } & Props) {
   if (id === "products") {
     return (
       <div className="mega" id="mega-products">
@@ -171,7 +172,7 @@ function Mega({ id, products, stories, storyCount, address }: { id: Exclude<Menu
           </div>
           <Link className="mega-feature" href="/ai-solution">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/target-360-dashboard.png" alt="" width={1358} height={629} loading="lazy" />
+            <img src={menuImage || "/images/target-360-dashboard.png"} alt="" width={1358} height={629} loading="lazy" />
             <b style={{ fontSize: 16 }}>AI-Powered Fashion ERP</b>
             <span className="small">Smart search, techpack data conversion, smarter sales and intelligent planning.</span>
             <span className="link">Explore AI Solution <Arrow /></span>

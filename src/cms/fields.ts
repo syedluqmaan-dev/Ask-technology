@@ -57,7 +57,7 @@ export const faqsField = (name = "faqs", label = "Questions and answers"): Field
   ],
 });
 
-export const featuresField = (name: string, label: string): Field => ({
+export const featuresField = (name: string, label: string, opts: { image?: string } = {}): Field => ({
   name,
   label,
   type: "array",
@@ -71,6 +71,9 @@ export const featuresField = (name: string, label: string): Field => ({
       ],
     },
     { name: "text", type: "textarea", required: true },
+    ...(opts.image
+      ? [{ name: "image", type: "upload", relationTo: "media", label: "Picture", admin: { description: opts.image } } as Field]
+      : []),
   ],
 });
 

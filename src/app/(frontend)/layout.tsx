@@ -110,6 +110,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           products={products.map((p) => ({ slug: p.slug, name: p.name, shortName: p.shortName, tagline: p.tagline, audience: p.audience }))}
           stories={(featured.length ? featured : cases).slice(0, 4).map((c) => ({ slug: c.slug, client: c.client, productLabel: c.productLabel }))}
           storyCount={cases.length}
+          menuImage={nav.menuImage}
         />
         <main id="main">{children}</main>
         <Footer s={s} columns={columns} />

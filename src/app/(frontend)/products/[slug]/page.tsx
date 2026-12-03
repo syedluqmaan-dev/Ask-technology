@@ -10,7 +10,7 @@ const Download = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
 );
 import { JsonLd } from "@/components/JsonLd";
-import { getProduct, getProducts, getSettings } from "@/lib/cms";
+import { getDemoPage, getProduct, getProducts, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { areaId, productPage, softwareApp } from "@/lib/schema";
 import { products as builtIn } from "@/content/products";
@@ -45,21 +45,22 @@ export async function generateMetadata({ params }: Props) {
  */
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
-  const [s, cms, all] = await Promise.all([getSettings(), getProduct(slug), getProducts()]);
+  const [s, cms, all, demo] = await Promise.all([getSettings(), getProduct(slug), getProducts(), getDemoPage()]);
   if (!cms) notFound();
 
-  // The CMS holds the text; the old site's pictures live with the built-in product data.
+  // A picture or brochure uploaded in the CMS wins; otherwise the old site's picture from the built-in product data is used
+  // (matched by title, then by position).
   const local = builtIn.find((x) => x.slug === slug);
   const pick = <T extends { title: string; image?: string }>(list: T[] | undefined, own: T[] | undefined) =>
     list?.map((x, i) => ({ ...x, image: x.image || own?.find((o) => o.title === x.title)?.image || own?.[i]?.image }));
   const p = {
     ...cms,
-    stepsImage: local?.stepsImage || cms.stepsImage,
-    stepsImageAlt: local?.stepsImageAlt || cms.stepsImageAlt,
+    stepsImage: cms.stepsImage || local?.stepsImage,
+    stepsImageAlt: cms.stepsImage ? cms.stepsImageAlt : local?.stepsImageAlt,
     features: pick(cms.features, local?.features) ?? [],
     benefits: pick(cms.benefits, local?.benefits),
-    keyFeatures: local?.keyFeatures,
-    brochureUrl: local?.brochureUrl,
+    keyFeatures: cms.keyFeatures || local?.keyFeatures,
+    brochureUrl: cms.brochureUrl || local?.brochureUrl,
   };
   const heading = p.heroTitle || p.name;
 
@@ -202,7 +203,7 @@ export default async function ProductPage({ params }: Props) {
             <h2 className="h2">Request a Demo Today</h2>
             <p className="sub" style={{ margin: "18px 0 24px" }}>Experience Our Garment Solutions</p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/legacy/erp/Demo-amico.webp" alt="" loading="lazy" style={{ maxWidth: 420, width: "100%" }} />
+            <img src={demo.productFormImage || "/images/legacy/erp/Demo-amico.webp"} alt="" loading="lazy" style={{ maxWidth: 420, width: "100%" }} />
           </Reveal>
           <LeadForm type="product" products={all.map((x) => ({ slug: x.slug, name: x.name }))} defaultProduct={p.name} phone={s.phone} email={s.email} />
         </div>

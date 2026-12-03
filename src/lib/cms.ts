@@ -106,7 +106,7 @@ const slugOf = (v: unknown) => (v && typeof v === "object" ? str((v as { slug?: 
 const slugs = (v: unknown) => (Array.isArray(v) ? v.map(slugOf).filter(Boolean) : []);
 const faqs = (v: unknown): Faq[] => (Array.isArray(v) ? v.map((x) => ({ q: str(x?.q), a: str(x?.a) })).filter((x) => x.q && x.a) : []);
 const feats = (v: unknown): Feature[] =>
-  Array.isArray(v) ? v.map((x) => ({ title: str(x?.title), text: str(x?.text), icon: (str(x?.icon) || undefined) as IconName | undefined })).filter((x) => x.title) : [];
+  Array.isArray(v) ? v.map((x) => ({ title: str(x?.title), text: str(x?.text), icon: (str(x?.icon) || undefined) as IconName | undefined, image: media(x?.image) || undefined })).filter((x) => x.title) : [];
 const seo = (v: unknown): Seo => {
   const s = (v || {}) as Doc;
   return { title: str(s.title) || undefined, description: str(s.description) || undefined, image: media(s.image) || undefined, noindex: Boolean(s.noindex) };
@@ -136,7 +136,7 @@ const mapProduct = (d: Doc): Product => ({
   highlights: lines(d.highlights),
   features: feats(d.features),
   roles: Array.isArray(d.roles) ? d.roles.map((r: Doc) => ({ title: str(r.title), points: lines(r.points) })) : undefined,
-  benefits: Array.isArray(d.benefits) ? d.benefits.map((b: Doc) => ({ title: str(b.title), text: str(b.text) })) : undefined,
+  benefits: Array.isArray(d.benefits) ? d.benefits.map((b: Doc) => ({ title: str(b.title), text: str(b.text), image: media(b.image) || undefined })) : undefined,
   steps: lines(d.steps),
   faqs: faqs(d.faqs),
   fit: { manufacturers: !!d.fit?.manufacturers, buyingHouses: !!d.fit?.buyingHouses, exporters: !!d.fit?.exporters, brands: !!d.fit?.brands },
@@ -152,6 +152,10 @@ function productSections(d: Doc): Partial<Product> {
   const tags = lines(d.tags);
   if (tags.length) out.tags = tags;
   if (str(d.heroTitle)) out.heroTitle = str(d.heroTitle);
+  const keyFeatures = Array.isArray(d.keyFeatures) ? d.keyFeatures.map((k: Doc) => ({ title: str(k.title), image: media(k.image) })).filter((k: { title: string; image: string }) => k.title && k.image) : [];
+  if (keyFeatures.length) out.keyFeatures = keyFeatures;
+  const brochure = rel((d.brochure && typeof d.brochure === "object" ? str(d.brochure.url) : "") || str(d.brochureUrl));
+  if (brochure) out.brochureUrl = brochure;
   if (str(d.heroText)) out.heroText = str(d.heroText);
   const flow = Array.isArray(d.heroFlow) ? d.heroFlow.map((x: Doc) => ({ title: str(x.title), text: str(x.text), highlight: !!x.highlight })).filter((x: { title: string }) => x.title) : [];
   if (flow.length) out.heroFlow = flow;
@@ -307,6 +311,7 @@ export const getNavigation = cache(async () => {
   const d = await global("navigation");
   return {
     headerCta: { label: str(d?.headerCta?.label, "Book a demo"), href: str(d?.headerCta?.href, "/book-a-demo") },
+    menuImage: media(d?.menuImage) || undefined,
     footerColumns: Array.isArray(d?.footerColumns)
       ? (d!.footerColumns as Doc[]).map((c) => ({ title: str(c.title), links: Array.isArray(c.links) ? c.links.map((l: Doc) => ({ label: str(l.label), href: str(l.href) })) : [] }))
       : [],
@@ -401,7 +406,7 @@ export const getRedirect = async (from: string) => {
 
 const P = D.pages;
 
-export const getHome = cache(async (): Promise<HomeContent & { showcaseImage?: string; seoImage?: string; noindex?: boolean }> => {
+export const getHome = cache(async (): Promise<HomeContent & { showcaseImage?: string; seoImage?: string; noindex?: boolean; heroVideo?: string; heroPoster?: string }> => {
   const d = await global("home-page");
   const h = P.home;
   if (!d) return h;
@@ -428,6 +433,8 @@ export const getHome = cache(async (): Promise<HomeContent & { showcaseImage?: s
     showcaseTitle: str(d.showcaseTitle, h.showcaseTitle),
     showcaseLead: str(d.showcaseLead, h.showcaseLead),
     showcaseImage: media(d.showcaseImage) || undefined,
+    heroVideo: d.heroVideo && typeof d.heroVideo === "object" ? rel(str(d.heroVideo.url)) || undefined : undefined,
+    heroPoster: media(d.heroPoster) || undefined,
     solutionsTitle: str(d.solutionsTitle, h.solutionsTitle),
     solutionsLead: str(d.solutionsLead, h.solutionsLead),
     aiTitle: str(d.aiTitle, h.aiTitle),
@@ -493,7 +500,7 @@ const simple = <T extends { title: string; accent: string; lead: string; seo: { 
 export const getCareersPage = simple("careers-page", P.careers, (d) => ({ why: pick(lines(d.why), P.careers.why) }));
 export const getPartnerPage = simple("partner-page", P.partner, (d) => ({ why: pick(Array.isArray(d.why) ? d.why.map((w: Doc) => ({ title: str(w.title), text: str(w.text) })) : [], P.partner.why) }));
 export const getContactPage = simple("contact-page", P.contact);
-export const getDemoPage = simple("demo-page", P.bookDemo, (d) => ({ points: pick(lines(d.points), P.bookDemo.points) }));
+export const getDemoPage = simple("demo-page", P.bookDemo as typeof P.bookDemo & { productFormImage?: string }, (d) => ({ points: pick(lines(d.points), P.bookDemo.points), productFormImage: media(d.productFormImage) || undefined }));
 
 /* ───────────────────────── Sitemap support ───────────────────────── */
 

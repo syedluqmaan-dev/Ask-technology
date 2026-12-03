@@ -236,6 +236,14 @@ export interface Product {
    */
   imagePath?: string | null;
   /**
+   * Upload a PDF up to 5 MB. For a bigger file, put it online (for example Google Drive, shared with anyone with the link) and paste its link below.
+   */
+  brochure?: (number | null) | Document;
+  /**
+   * Used only if no PDF is uploaded above. Leave both empty to keep the current brochure.
+   */
+  brochureUrl?: string | null;
+  /**
    * One item per line.
    */
   highlights?: string | null;
@@ -274,6 +282,10 @@ export interface Product {
           | null;
         title: string;
         text: string;
+        /**
+         * Optional. Upload to replace the picture shown beside this area. Leave empty to keep the current picture.
+         */
+        image?: (number | null) | Media;
         id?: string | null;
       }[]
     | null;
@@ -300,6 +312,20 @@ export interface Product {
     | {
         title: string;
         text?: string | null;
+        /**
+         * Optional. A small square icon (PNG or WebP, transparent background). Leave empty to keep the current icon.
+         */
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional row of icons with a short label, shown under the intro (used on Target 360 HRMS). Leave empty to keep the current row.
+   */
+  keyFeatures?:
+    | {
+        title: string;
+        image: number | Media;
         id?: string | null;
       }[]
     | null;
@@ -309,7 +335,7 @@ export interface Product {
   stepsTitle?: string | null;
   stepsLead?: string | null;
   /**
-   * Optional image shown above the steps. Write every step in the image description so Google and screen readers can read it.
+   * Upload to replace the flow chart on the page. Write every step in the image description so Google and screen readers can read it.
    */
   stepsImage?: (number | null) | Media;
   /**
@@ -525,6 +551,29 @@ export interface Media {
       filename?: string | null;
     };
   };
+}
+/**
+ * PDFs visitors can download, for example the product brochure. Choose it in Site settings → Brochure.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: number;
+  title: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * One page per job, for example garment costing or SMV calculation.
@@ -1351,29 +1400,6 @@ export interface Resume {
   focalY?: number | null;
 }
 /**
- * PDFs visitors can download, for example the product brochure. Choose it in Site settings → Brochure.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "documents".
- */
-export interface Document {
-  id: number;
-  title: string;
-  prefix?: string | null;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
  * Send an old address to a new one so visitors and Google rankings are not lost.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1613,6 +1639,8 @@ export interface ProductsSelect<T extends boolean = true> {
   intro?: T;
   image?: T;
   imagePath?: T;
+  brochure?: T;
+  brochureUrl?: T;
   highlights?: T;
   featuresTitle?: T;
   featuresLead?: T;
@@ -1622,6 +1650,7 @@ export interface ProductsSelect<T extends boolean = true> {
         icon?: T;
         title?: T;
         text?: T;
+        image?: T;
         id?: T;
       };
   rolesTitle?: T;
@@ -1639,6 +1668,14 @@ export interface ProductsSelect<T extends boolean = true> {
     | {
         title?: T;
         text?: T;
+        image?: T;
+        id?: T;
+      };
+  keyFeatures?:
+    | T
+    | {
+        title?: T;
+        image?: T;
         id?: T;
       };
   stepsTitle?: T;
@@ -2366,6 +2403,14 @@ export interface HomePage {
    */
   heroNote?: string | null;
   clientsTitle?: string | null;
+  /**
+   * Optional. An MP4 up to 5 MB, 16:9. Leave empty to keep the current video.
+   */
+  heroVideo?: (number | null) | Media;
+  /**
+   * Shown before the video plays. 16:9, same first frame as the video.
+   */
+  heroPoster?: (number | null) | Media;
   problemTitle?: string | null;
   problemLead?: string | null;
   problemStages?:
@@ -2981,6 +3026,10 @@ export interface DemoPage {
    */
   points?: string | null;
   /**
+   * Optional. Leave empty to keep the current illustration.
+   */
+  productFormImage?: (number | null) | Media;
+  /**
    * Shown in Google results and when the page is shared. Leave blank to use the page's own title and summary.
    */
   seo?: {
@@ -3123,6 +3172,10 @@ export interface Navigation {
     href: string;
   };
   /**
+   * Optional. Shown in the Products drop-down next to “AI-Powered Fashion ERP”. Wide image, about 2:1.
+   */
+  menuImage?: (number | null) | Media;
+  /**
    * Leave empty to use the automatic footer.
    */
   footerColumns?:
@@ -3170,6 +3223,8 @@ export interface HomePageSelect<T extends boolean = true> {
       };
   heroNote?: T;
   clientsTitle?: T;
+  heroVideo?: T;
+  heroPoster?: T;
   problemTitle?: T;
   problemLead?: T;
   problemStages?:
@@ -3443,6 +3498,7 @@ export interface DemoPageSelect<T extends boolean = true> {
   accent?: T;
   lead?: T;
   points?: T;
+  productFormImage?: T;
   seo?:
     | T
     | {
@@ -3553,6 +3609,7 @@ export interface NavigationSelect<T extends boolean = true> {
         label?: T;
         href?: T;
       };
+  menuImage?: T;
   footerColumns?:
     | T
     | {

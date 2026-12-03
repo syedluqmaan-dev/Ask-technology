@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
  * PLACEHOLDER FIGURES: the PO number, piece count and fabric saving in the proof cards
  * are illustrative. Replace them with figures ASK Technology has approved before launch.
  */
-export function HeroVideo() {
+export function HeroVideo({ src = "/videos/ask-ad-web.mp4", poster = "/videos/ask-ad-poster.jpg" }: { src?: string; poster?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
 
@@ -60,8 +60,8 @@ export function HeroVideo() {
         <div className="browser-body">
           <video
             ref={ref}
-            src="/videos/ask-ad-web.mp4"
-            poster="/videos/ask-ad-poster.jpg"
+            src={src}
+            poster={poster}
             muted
             loop
             playsInline
