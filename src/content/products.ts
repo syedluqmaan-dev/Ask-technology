@@ -144,28 +144,6 @@ const base = [
       { icon: "shield" as IconName, title: "Inspection On-Go for QA", text: "Explore the unique product-tailored inspections through the Target Inspection On Go module. Effortlessly configure a variety of quality check types to ensure each item is properly checked for defects. Web and Mobile Integrated Solution." },
       { icon: "mobile" as IconName, title: "Offline Functionality & Sync Feature", text: "Our app supports offline inspections and data recording. Once online, the sync feature updates all information seamlessly, ensuring no data loss and keeping records up-to-date on both web and mobile platforms." },
     ],
-    // Functional areas shown beside a screenshot (zigzag). Text is the same as in `features`.
-    reports: {
-      title: "Functional Areas",
-      items: [
-        {
-          title: "Real-Time Reporting with Target MIS",
-          text: "Target MIS serves as a real-time reporting assistant, offering end-to-end traceability from Buyer Order to Factory Order and Inspection Status. It caters to various management levels by providing information in both summarized and detailed formats.",
-          stats: [],
-          points: [],
-          image: "/images/products/inspection-on-go/garment-report.webp",
-          imageAlt: "Inspection On Go garment inspection report with inspection summary, overall pass rate and defect summary by category",
-        },
-        {
-          title: "Inspection On-Go for QA",
-          text: "Explore the unique product-tailored inspections through the Target Inspection On Go module. Effortlessly configure a variety of quality check types to ensure each item is properly checked for defects. Web and Mobile Integrated Solution.",
-          stats: [],
-          points: [],
-          image: "/images/products/inspection-on-go/fabric-report.webp",
-          imageAlt: "Inspection On Go fabric inspection report with overall pass rate, rolls inspected and pass rate by quality dimension",
-        },
-      ],
-    },
     benefits: [
       { title: "Data-Driven Decision Making", text: "Make informed decisions based on real-time data and historical trends, leading to better quality control and optimized production." },
       { title: "Predictive Quality Control", text: "Use trends and patterns to predict potential quality issues and take preventative action before they impact production." },
@@ -262,28 +240,6 @@ const base = [
       { icon: "bell" as IconName, title: "Planned vs. Actual Monitoring", text: "Quick OB empowers manufacturers to monitor and analyze the gap between planned and actual production outputs. This feature drives continuous improvement by providing insights into production efficiency and potential areas of improvement." },
       { icon: "users" as IconName, title: "Skill Matrix Tracker", text: "Quick OB allows you to track and analyze employee skills with ease. This feature grades employees based on their operation performance, helping identify multi-skilled operators and top performers. It's an invaluable tool for tracking planned versus actual performance at an employee level." },
     ],
-    // Functional areas shown beside a screenshot (zigzag). Text is the same as in `features`.
-    reports: {
-      title: "Functional Areas",
-      items: [
-        {
-          title: "Production Tracker",
-          text: "Stay on top of production progress with real-time tracking. Compare planned vs. actual production, identify delays, and monitor the efficiency of each line. The system provides valuable insights into cost efficiency and bottleneck identification.",
-          stats: [],
-          points: [],
-          image: "/images/products/quick-ob/process-dashboard.webp",
-          imageAlt: "Quick OB process dashboard with year-to-date quantity by process, process-wise quantity and value, overheads and month-wise overall cost",
-        },
-        {
-          title: "Planned vs. Actual Monitoring",
-          text: "Quick OB empowers manufacturers to monitor and analyze the gap between planned and actual production outputs. This feature drives continuous improvement by providing insights into production efficiency and potential areas of improvement.",
-          stats: [],
-          points: [],
-          image: "/images/products/quick-ob/process-dashboard-earlier.webp",
-          imageAlt: "Quick OB process dashboard on an earlier date, with lower year-to-date quantities by process",
-        },
-      ],
-    },
     // The old site lists the business benefits by role.
     rolesTitle: "Unlocking Business Advantages",
     roles: [
@@ -449,4 +405,53 @@ const extra: Record<string, Pick<Product, "answer" | "keywords" | "seo">> = {
   },
 };
 
-export const products: Product[] = base.map((p) => ({ ...p, ...extra[p.slug] }));
+/**
+ * Pictures from the old asktek.net product pages, in page order: the functional flow chart,
+ * one picture per functional area and one icon per business benefit.
+ */
+const L = "/images/legacy";
+const legacy: Record<string, { flow?: string; features: string[]; benefits: string[]; keyFeatures?: string[]; brochureUrl?: string }> = {
+  "garment-erp-knit-woven": {
+    flow: `${L}/flow/erp.webp`,
+    features: ["orderpp", "ssm", "im", "Manufacturing", "ppp", "finance", "ci"].map((x) => `${L}/erp/${x}.webp`),
+    benefits: ["time-management", "vision", "costs", "satisfaction", "approval", "maximize"].map((x) => `${L}/erp/${x}.webp`),
+    brochureUrl: "/docs/target-erp-brochure.pdf",
+  },
+  "buying-house-management": {
+    flow: `${L}/flow/bms.webp`,
+    features: ["buyerc", "factory", "time", "audit", "commercial", "receipt", "vendor", "evaluation", "log", "dashboardd"].map((x) => `${L}/erp/${x}.webp`),
+    benefits: ["dashboard", "costs", "alert", "auction", "expiry", "payment-system"].map((x) => `${L}/erp/${x}.webp`),
+  },
+  "garment-inspection-software": {
+    flow: `${L}/flow/iog.webp`,
+    features: [1, 2, 3, 4, 5, 6, 7].map((x) => `${L}/iog/${x}.webp`),
+    benefits: ["time-management", "vision", "eye-care", "satisfaction"].map((x) => `${L}/erp/${x}.webp`),
+  },
+  "garment-erp-brands": {
+    features: [1, 2, 3, 4, 5, 6, 7].map((x) => `${L}/sampling/${x}.webp`),
+    benefits: ["collaboration", "costs", "satisfaction", "statistics", "inventory-management", "quality-assurance"].map((x) => `${L}/erp/${x}.webp`),
+  },
+  "operation-bulletin-quick-ob": {
+    features: [1, 2, 3, 4, 9, 100, 7].map((x) => `${L}/ob/${x}.webp`),
+    benefits: [],
+  },
+  "target-360-hrms": {
+    features: ["em", "ta", "pp", "ba", "pm"].map((x) => `${L}/hrms/${x}.webp`),
+    benefits: ["/erp/statistics", "/hrms/target", "/erp/satisfaction", "/erp/approval", "/erp/costs", "/hrms/insight"].map((x) => `${L}${x}.webp`),
+    keyFeatures: ["perform", "process", "fiscal", "manager", "employee", "compliance"].map((x) => `${L}/hrms/${x}.webp`),
+  },
+};
+
+export const products: Product[] = base.map((b) => {
+  const p: Product = { ...b, ...extra[b.slug] };
+  const g = legacy[p.slug];
+  if (!g) return p;
+  return {
+    ...p,
+    ...(g.flow ? { stepsImage: g.flow, stepsImageAlt: `${p.stepsTitle}: ${(p.steps || []).join(", ")}` } : {}),
+    features: p.features.map((f, i) => ({ ...f, image: g.features[i] })),
+    benefits: p.benefits?.map((x, i) => ({ ...x, image: g.benefits[i] })),
+    keyFeatures: g.keyFeatures && p.tags?.map((t, i) => ({ title: t, image: g.keyFeatures![i] })),
+    brochureUrl: g.brochureUrl,
+  };
+});

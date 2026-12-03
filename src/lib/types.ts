@@ -5,7 +5,7 @@ export type IconName =
   | "chart" | "users" | "lock" | "clock" | "target" | "truck" | "tag" | "swatch" | "layers" | "mobile" | "bell" | "store";
 
 export type Faq = { q: string; a: string };
-export type Feature = { title: string; text: string; icon?: IconName };
+export type Feature = { title: string; text: string; icon?: IconName; /** Picture shown beside the text (product functional areas). */ image?: string };
 export type Seo = { title?: string; description?: string; image?: string; noindex?: boolean };
 
 /** Rich content: Lexical JSON from the CMS, or HTML from the built-in defaults. */
@@ -29,7 +29,7 @@ export type Product = {
   highlights: string[];
   features: Feature[];
   roles?: { title: string; points: string[] }[];
-  benefits?: { title: string; text: string }[];
+  benefits?: { title: string; text: string; image?: string }[];
   steps?: string[];
   faqs: Faq[];
   fit: { manufacturers: boolean; buyingHouses: boolean; exporters: boolean; brands: boolean };
@@ -38,6 +38,10 @@ export type Product = {
   seo: Seo;
 
   /* Optional page sections. Each one shows only when it has content. */
+  /** Key features shown as icon tiles (HRMS). */
+  keyFeatures?: { title: string; image: string }[];
+  /** Product brochure (PDF). */
+  brochureUrl?: string;
   /** Short tags above the heading, e.g. "Online", "Offline". */
   tags?: string[];
   /** Page heading and text under it, when they should differ from the product name and headline. */
