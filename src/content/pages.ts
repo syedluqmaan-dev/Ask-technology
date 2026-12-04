@@ -13,6 +13,8 @@ export type HomeContent = {
   heroSecondary: { label: string; href: string };
   heroNote: string;
   clientsTitle: string;
+  /** Numbers under the client logos. Empty means Site settings → Headline numbers. */
+  stats: { value: string; label: string }[];
   /** Chapter 01 of the home page story: where an order loses money without one system. */
   problemTitle?: string;
   problemLead?: string;
@@ -23,7 +25,8 @@ export type HomeContent = {
   /** Home page product flow. `stage` is the product name shown on its button; `headline` is the short promise. */
   route: { stage: string; headline?: string; tag?: string; text: string; product: string; icon: IconName }[];
   routeEyebrow: string;
-  across: { title: string; text: string; href: string; icon: IconName }[];
+  /** More product cards, shown after the flow in the same style. */
+  across: { title: string; text: string; href: string; icon: IconName; headline?: string; tag?: string }[];
   showcaseTitle: string;
   showcaseLead: string;
   solutionsTitle: string;
@@ -35,6 +38,9 @@ export type HomeContent = {
   proofClient: string;
   proofCase: string;
   storiesTitle: string;
+  testimonialsTitle: string;
+  /** Link beside the testimonials to the customer videos. Empty URL means the YouTube link in Site settings. */
+  testimonialsLink: { label: string; url: string };
   whyTitle: string;
   /** Short intro beside the reasons. */
   whyLead?: string;
@@ -61,6 +67,7 @@ export const home: HomeContent = {
   heroSecondary: { label: "Explore products", href: "/products" },
   heroNote: "",
   clientsTitle: "",
+  stats: [],
   problemTitle: "One order passes through six teams. Every hand-off is a chance to lose money.",
   problemLead: "Most garment businesses still run the order on spreadsheets, email and WhatsApp. These are the moments where time and margin quietly disappear.",
   problemStages: [
@@ -85,7 +92,7 @@ export const home: HomeContent = {
     { stage: "Quick OB", headline: "Plan the line. Track every hour.", text: "Plan operation bulletins, calculate SMV, and track production live.", tag: "Production", product: "operation-bulletin-quick-ob", icon: "clock" },
   ],
   across: [
-    { title: "TARGET 360 HRMS", text: "Handle attendance, payroll and staff records with less effort.", href: "/products/target-360-hrms", icon: "users" },
+    { title: "TARGET 360 HRMS", headline: "People and payroll. One record.", tag: "Workforce", text: "Handle attendance, payroll and staff records with less effort.", href: "/products/target-360-hrms", icon: "users" },
   ],
   // Removed from the home page at the client's request. Write a heading in the CMS to show the section again.
   showcaseTitle: "",
@@ -104,6 +111,8 @@ export const home: HomeContent = {
   proofClient: "",
   proofCase: "",
   storiesTitle: "Garment businesses running on TARGET 360",
+  testimonialsTitle: "Hear from our customers",
+  testimonialsLink: { label: "Watch customer videos on YouTube", url: "" },
   whyTitle: "Why Choose ASK Technology",
   whyLead:
     "At ASK Technology, we understand that the right technology partner can make all the difference. Here's why we stand out in the crowded tech landscape.",

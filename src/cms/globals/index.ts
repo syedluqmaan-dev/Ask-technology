@@ -40,6 +40,14 @@ export const HomePage = page("home-page", "Home page", [
           { name: "heroNote", type: "text", label: "Text before the phone number", admin: { description: "Optional, e.g. “Prefer to talk? Call”. Shown under the hero buttons followed by the phone number from Site settings. Leave empty to hide." } },
           { name: "clientsTitle", type: "text" },
           {
+            name: "stats",
+            type: "array",
+            label: "Numbers under the client logos",
+            maxRows: 4,
+            admin: { description: "e.g. 20+ / Years of IT solutions. 3 or 4 items. Leave empty to use Site settings → Company → Headline numbers." },
+            fields: [{ type: "row", fields: [{ name: "value", type: "text", required: true, label: "Number", admin: { description: "e.g. 50+" } }, { name: "label", type: "text", required: true, label: "Text under it" }] }],
+          },
+          {
             type: "collapsible",
             label: "Hero video",
             admin: { initCollapsed: true },
@@ -87,7 +95,17 @@ export const HomePage = page("home-page", "Home page", [
               { name: "product", type: "relationship", relationTo: "products", required: true },
             ],
           },
-          { name: "across", type: "array", label: "Across every stage", fields: [{ type: "row", fields: [{ name: "title", type: "text", required: true }, { name: "href", type: "text", required: true }, { name: "icon", type: "text" }] }, { name: "text", type: "textarea" }] },
+          {
+            name: "across",
+            type: "array",
+            label: "More product cards",
+            admin: { description: "Shown after the product flow, in the same card style. The card shows the logo of the product its link points to (Products → Product logo)." },
+            fields: [
+              { type: "row", fields: [{ name: "title", type: "text", required: true, label: "Product name on the button" }, { name: "href", type: "text", required: true, label: "Link", admin: { description: "e.g. /products/target-360-hrms" } }, { name: "icon", type: "text", admin: { description: "Used when the product has no logo" } }] },
+              { type: "row", fields: [{ name: "headline", type: "text", label: "Short promise" }, { name: "tag", type: "text", label: "Stage label", admin: { description: "e.g. Workforce" } }] },
+              { name: "text", type: "textarea", label: "One line" },
+            ],
+          },
           // Not shown in the current home page design. Kept (hidden) so no saved content is lost.
           { name: "showcaseTitle", type: "text", admin: { hidden: true } },
           { name: "showcaseLead", type: "textarea", admin: { hidden: true } },
@@ -107,6 +125,21 @@ export const HomePage = page("home-page", "Home page", [
           { name: "proofClient", type: "text", admin: { hidden: true } },
           { name: "proofCase", type: "relationship", relationTo: "case-studies", admin: { hidden: true } },
           { name: "storiesTitle", type: "text", label: "Customer stories heading" },
+          {
+            type: "collapsible",
+            label: "Testimonials (Hear from our customers)",
+            admin: { description: "The quotes themselves are in Customers → Testimonials, each with an optional YouTube video link." },
+            fields: [
+              { name: "testimonialsTitle", type: "text", label: "Heading", admin: { description: "Leave empty for “Hear from our customers”." } },
+              {
+                type: "row",
+                fields: [
+                  { name: "testimonialsLinkLabel", type: "text", label: "Video link text", admin: { description: "e.g. Watch customer videos on YouTube" } },
+                  { name: "testimonialsLinkUrl", type: "text", label: "Video link", admin: { description: "Your YouTube channel or playlist of customer videos. Leave empty to use the YouTube link in Site settings." } },
+                ],
+              },
+            ],
+          },
           { name: "whyTitle", type: "text" },
           { name: "whyLead", type: "textarea", label: "Why ASK intro", admin: { description: "Two sentences beside the reasons. The rollout steps under it come from About page → How we implement." } },
           featuresField("why", "Why ASK Technology"),
@@ -204,7 +237,7 @@ export const SiteSettings: GlobalConfig = {
             { name: "description", type: "textarea", admin: { description: "Default description for search engines and AI assistants." } },
             { name: "footerAbout", type: "textarea" },
             { name: "company", type: "group", label: "Registration details (used in legal pages)", fields: [{ name: "registeredName", type: "text" }, { type: "row", fields: [{ name: "cin", type: "text", label: "CIN / LLPIN" }, { name: "gstin", type: "text", label: "GSTIN" }] }] },
-            { name: "stats", type: "array", label: "Headline numbers", maxRows: 4, fields: [{ type: "row", fields: [{ name: "value", type: "text", required: true }, { name: "label", type: "text", required: true }] }] },
+            { name: "stats", type: "array", label: "Headline numbers", maxRows: 4, admin: { description: "Used on the About page, and on the home page when Home page → Hero → Numbers under the client logos is empty." }, fields: [{ type: "row", fields: [{ name: "value", type: "text", required: true }, { name: "label", type: "text", required: true }] }] },
           ],
         },
         {
@@ -251,6 +284,16 @@ export const SiteSettings: GlobalConfig = {
                 { name: "text", type: "textarea" },
                 { name: "file", type: "upload", relationTo: "documents", label: "PDF" },
                 { name: "fileUrl", type: "text", admin: { description: "Used only if no PDF is chosen above, e.g. /brochures/target-suite.pdf" } },
+              ],
+            },
+            {
+              name: "productBrochure",
+              type: "group",
+              label: "Product page brochure",
+              admin: { description: "The PDF behind the Download brochure buttons on every product page. A product that has its own brochure (Products → Brochure) uses that instead. Leave both empty to keep the ASK Technology corporate profile." },
+              fields: [
+                { name: "file", type: "upload", relationTo: "documents", label: "PDF", admin: { description: "Upload a PDF up to 5 MB." } },
+                { name: "fileUrl", type: "text", label: "Or link", admin: { description: "Used only if no PDF is chosen above, e.g. a Google Drive link shared with anyone who has it." } },
               ],
             },
           ],

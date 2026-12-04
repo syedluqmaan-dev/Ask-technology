@@ -908,7 +908,11 @@ html, body { overflow-x: clip; }
 .industry-card b { font-size: 17px; }
 /* Testimonials */
 .t-nav { display: flex; gap: 10px; }
+.t-nav { align-items: center; flex-wrap: wrap; }
 .t-nav .btn { width: 48px; padding: 0; justify-content: center; }
+.t-nav .btn.t-yt { width: auto; padding: 0 18px; gap: 8px; }
+.t-video { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+.t-video:hover { border-color: var(--line-2); box-shadow: var(--shadow-sm); color: var(--ink); }
 .t-track { list-style: none; margin: 0 -2px; padding: 4px 2px 12px; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .t-track::-webkit-scrollbar { display: none; }
 .t-card { scroll-snap-align: start; display: flex; flex-direction: column; gap: 16px; min-height: 280px; padding: 24px 26px; border-radius: 20px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: box-shadow .25s ease, border-color .25s ease; }
@@ -972,7 +976,7 @@ html, body { overflow-x: clip; }
 .suite-go svg { transition: transform .2s; }
 
 /* Flagship: Target 360 spans two rows, gradient, with its screen */
-.suite-card.flagship { grid-row: span 2; }
+.suite-card.flagship { grid-row: span var(--rows, 2); }
 .suite-card.flagship > a { padding: 34px; border: 0; background: radial-gradient(600px 320px at 100% 0%, rgba(255,255,255,.18) 0%, transparent 60%), linear-gradient(150deg, var(--deep) 0%, var(--indigo) 55%, var(--sky) 100%); color: #fff; box-shadow: var(--shadow-lg); }
 .suite-card.flagship > a::after { display: none; }
 .suite-card.flagship > a:hover { color: #fff; }
@@ -989,30 +993,24 @@ html, body { overflow-x: clip; }
 .suite-card.flagship > a:hover .suite-shot { transform: rotate(0deg) translateY(-2px); }
 .suite-shot img { display: block; width: 100%; height: auto; }
 
-/* Strip under the grid: HRMS and AI */
-.suite-strip { display: grid; grid-template-columns: auto repeat(auto-fit, minmax(260px, 1fr)); align-items: center; gap: 16px; margin-top: 20px; padding: 14px 14px 14px 26px; border-radius: 18px; background: var(--navy); }
-.suite-strip-label { font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #9fd3f5; white-space: nowrap; }
-.suite-strip-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.06); color: #fff; text-decoration: none; transition: background .2s; }
-.suite-strip-item:hover { background: rgba(255,255,255,.12); color: #fff; }
-.suite-strip-item .ico { width: 40px; height: 40px; border-radius: 10px; flex: none; background: rgba(255,255,255,.12); color: #fff; }
-.suite-strip-item b { display: block; font-size: 15.5px; }
-.suite-strip-item > span:nth-child(2) { flex: 1; }
-.suite-strip-item > span:nth-child(2) > span { display: block; margin-top: 2px; font-size: 13.5px; color: rgba(255,255,255,.72); line-height: 1.45; }
-.suite-strip-item > svg { flex: none; opacity: .7; }
+/* Product logo in place of the icon (CMS → Products → Product logo) */
+.suite-logo { height: 44px; max-width: 150px; padding: 7px 12px; border-radius: 12px; display: flex; align-items: center; background: #fff; border: 1px solid var(--line); flex: none; }
+.suite-logo img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+.flagship .suite-logo { height: 52px; max-width: 170px; border: 0; }
+/* An odd card out at the end spans both columns */
+.suite-card.wide { grid-column: span 2; }
 
 @media (max-width: 1100px) {
   .suite { grid-template-columns: 1fr 1fr; }
   .suite-card.flagship { grid-column: 1 / -1; grid-row: auto; }
   .suite-shot { max-width: 560px; }
-  .suite-strip { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); padding: 14px; }
-  .suite-strip-label { grid-column: 1 / -1; padding: 6px 4px 0; }
 }
 @media (max-width: 640px) {
   .suite { grid-template-columns: 1fr; gap: 14px; }
+  .suite-card.wide { grid-column: auto; }
   .suite-card > a, .suite-card.flagship > a { padding: 24px 22px; border-radius: 18px; }
   .suite-head { font-size: 20px; }
   .suite-shot { margin: 22px 0 0; transform: none; }
-  .suite-strip { grid-template-columns: 1fr; }
 }
 /* Tablet: flagship card puts text and screen side by side instead of leaving space on the right */
 @media (min-width: 641px) and (max-width: 1100px) {
@@ -1138,14 +1136,6 @@ html, body { overflow-x: clip; }
 .bridge a { background: var(--grad); color: #fff; }
 .bridge a:hover { color: #fff; }
 @media (max-width: 640px) { .breaks li:not(:last-child)::before { border-left-color: var(--line-2); } }
-
-/* "Across every stage" strip, light */
-.suite-strip { background: var(--tint); border: 1px solid var(--line); }
-.suite-strip-label { color: var(--deep); }
-.suite-strip-item { background: #fff; border: 1px solid var(--line); color: var(--ink); }
-.suite-strip-item:hover { background: #fff; border-color: var(--line-2); color: var(--ink); }
-.suite-strip-item .ico { background: var(--tint-2); color: var(--deep); }
-.suite-strip-item > span:nth-child(2) > span { color: var(--muted); }
 
 /* ============ Responsive fixes (audit 2026-11-25) ============ */
 /* Article and legal pages: the text column may shrink to the screen; wide tables scroll inside the article. */
@@ -1461,3 +1451,20 @@ html, body { overflow-x: clip; }
   .overview-card .eyebrow { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .lb, .zoomable img, .zoom-pill { animation: none; transition: none; } }
+
+/* ---------- Pop-ups (brochure form, customer video) ---------- */
+.modal { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 22px; background: #fff; color: var(--ink); box-shadow: var(--shadow-lg); overflow: auto; }
+.modal::backdrop { background: rgba(9, 13, 30, .62); backdrop-filter: blur(3px); }
+.modal[open] { animation: modal-in .2s ease; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.modal-box { position: relative; padding: 32px; }
+.modal-box .h3 { padding-right: 36px; }
+.modal-x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 24px; line-height: 1; color: var(--ink); cursor: pointer; }
+.modal-x:hover { border-color: var(--line-2); }
+.modal-form .brochure-form { margin-top: 4px; }
+.video-modal { width: min(960px, calc(100vw - 32px)); background: #000; }
+.video-modal .modal-box { padding: 0; }
+.video-modal .modal-x { z-index: 1; background: rgba(255,255,255,.92); }
+.video-frame { aspect-ratio: 16 / 9; }
+.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 640px) { .modal-box { padding: 26px 20px; } .video-modal .modal-box { padding: 0; } }

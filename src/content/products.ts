@@ -410,47 +410,46 @@ const extra: Record<string, Pick<Product, "answer" | "keywords" | "seo">> = {
  * one picture per functional area and one icon per business benefit.
  */
 const L = "/images/legacy";
-const legacy: Record<string, { flow?: string; features: string[]; benefits: string[]; keyFeatures?: string[]; brochureUrl?: string }> = {
+const legacy: Record<string, { flow?: string; features: string[]; benefits: string[]; keyFeatures?: string[] }> = {
   "garment-erp-knit-woven": {
     flow: `${L}/flow/erp.webp`,
     features: ["orderpp", "ssm", "im", "Manufacturing", "ppp", "finance", "ci"].map((x) => `${L}/erp/${x}.webp`),
     benefits: ["time-management", "vision", "costs", "satisfaction", "approval", "maximize"].map((x) => `${L}/erp/${x}.webp`),
-    brochureUrl: "/docs/target-erp-brochure.pdf",
   },
   "buying-house-management": {
     flow: `${L}/flow/bms.webp`,
-    brochureUrl: "/docs/target-bms-brochure.pdf",
     features: ["buyerc", "factory", "time", "audit", "commercial", "receipt", "vendor", "evaluation", "log", "dashboardd"].map((x) => `${L}/erp/${x}.webp`),
     benefits: ["dashboard", "costs", "alert", "auction", "expiry", "payment-system"].map((x) => `${L}/erp/${x}.webp`),
   },
   "garment-inspection-software": {
     flow: `${L}/flow/iog.webp`,
-    brochureUrl: "/docs/inspection-on-go-brochure.pdf",
     features: [1, 2, 3, 4, 5, 6, 7].map((x) => `${L}/iog/${x}.webp`),
     benefits: ["time-management", "vision", "eye-care", "satisfaction"].map((x) => `${L}/erp/${x}.webp`),
   },
   "garment-erp-brands": {
-    // The old site had no separate sampling brochure; the TARGET ERP brochure covers it.
-    brochureUrl: "/docs/target-erp-brochure.pdf",
     features: [1, 2, 3, 4, 5, 6, 7].map((x) => `${L}/sampling/${x}.webp`),
     benefits: ["collaboration", "costs", "satisfaction", "statistics", "inventory-management", "quality-assurance"].map((x) => `${L}/erp/${x}.webp`),
   },
   "operation-bulletin-quick-ob": {
-    brochureUrl: "/docs/quick-ob-brochure.pdf",
     features: [1, 2, 3, 4, 9, 100, 7].map((x) => `${L}/ob/${x}.webp`),
     benefits: [],
   },
   "target-360-hrms": {
-    // The old site had no HRMS brochure; the TARGET ERP brochure includes HR & Payroll.
-    brochureUrl: "/docs/target-erp-brochure.pdf",
     features: ["em", "ta", "pp", "ba", "pm"].map((x) => `${L}/hrms/${x}.webp`),
     benefits: ["/erp/statistics", "/hrms/target", "/erp/satisfaction", "/erp/approval", "/erp/costs", "/hrms/insight"].map((x) => `${L}${x}.webp`),
     keyFeatures: ["perform", "process", "fiscal", "manager", "employee", "compliance"].map((x) => `${L}/hrms/${x}.webp`),
   },
 };
 
+/** Product logos shown on the home page product cards. Products without one show their icon until a logo is uploaded in the CMS. */
+const logos: Record<string, string> = {
+  "garment-erp-knit-woven": "/images/target-360-logo.png",
+  "garment-erp-brands": "/images/target-360-logo.png",
+  "target-360-hrms": "/images/target-360-logo.png",
+};
+
 export const products: Product[] = base.map((b) => {
-  const p: Product = { ...b, ...extra[b.slug] };
+  const p: Product = { ...b, ...extra[b.slug], ...(logos[b.slug] ? { logo: logos[b.slug] } : {}) };
   const g = legacy[p.slug];
   if (!g) return p;
   return {
@@ -459,6 +458,5 @@ export const products: Product[] = base.map((b) => {
     features: p.features.map((f, i) => ({ ...f, image: g.features[i] })),
     benefits: p.benefits?.map((x, i) => ({ ...x, image: g.benefits[i] })),
     keyFeatures: g.keyFeatures && p.tags?.map((t, i) => ({ title: t, image: g.keyFeatures![i] })),
-    brochureUrl: g.brochureUrl,
   };
 });

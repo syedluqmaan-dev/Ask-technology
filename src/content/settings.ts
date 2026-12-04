@@ -70,4 +70,5 @@ export const settings: Settings = {
   // Filled in from the CMS once ASK confirms what it holds. Nothing is shown while empty.
   trust: [],
   brochure: undefined,
+  productBrochure: "/brochures/ask-technology-corporate-profile.pdf",
 };

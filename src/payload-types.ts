@@ -236,11 +236,15 @@ export interface Product {
    */
   imagePath?: string | null;
   /**
+   * Shown on this product's card on the home page. A wide PNG, SVG or WebP with a transparent or white background. Leave empty to show the card's icon instead.
+   */
+  logo?: (number | null) | Media;
+  /**
    * Upload a PDF up to 5 MB. For a bigger file, put it online (for example Google Drive, shared with anyone with the link) and paste its link below.
    */
   brochure?: (number | null) | Document;
   /**
-   * Used only if no PDF is uploaded above. Leave both empty to keep the current brochure.
+   * Used only if no PDF is uploaded above. Leave both empty to use the brochure shared by every product page (Site settings → Trust and brochure → Product page brochure).
    */
   brochureUrl?: string | null;
   /**
@@ -1060,6 +1064,10 @@ export interface Testimonial {
    */
   photo?: (number | null) | Media;
   /**
+   * Optional. Paste the YouTube link of this customer's video, e.g. https://www.youtube.com/watch?v=… or https://youtu.be/…. A Watch video button appears on the quote and plays it on the page.
+   */
+  videoUrl?: string | null;
+  /**
    * Show this quote on these product pages. Leave empty for a general quote.
    */
   products?: (number | Product)[] | null;
@@ -1639,6 +1647,7 @@ export interface ProductsSelect<T extends boolean = true> {
   intro?: T;
   image?: T;
   imagePath?: T;
+  logo?: T;
   brochure?: T;
   brochureUrl?: T;
   highlights?: T;
@@ -2004,6 +2013,7 @@ export interface TestimonialsSelect<T extends boolean = true> {
   role?: T;
   company?: T;
   photo?: T;
+  videoUrl?: T;
   products?: T;
   showOnHome?: T;
   order?: T;
@@ -2404,6 +2414,19 @@ export interface HomePage {
   heroNote?: string | null;
   clientsTitle?: string | null;
   /**
+   * e.g. 20+ / Years of IT solutions. 3 or 4 items. Leave empty to use Site settings → Company → Headline numbers.
+   */
+  stats?:
+    | {
+        /**
+         * e.g. 50+
+         */
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Optional. An MP4 up to 5 MB, 16:9. Leave empty to keep the current video.
    */
   heroVideo?: (number | null) | Media;
@@ -2479,11 +2502,25 @@ export interface HomePage {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Shown after the product flow, in the same card style. The card shows the logo of the product its link points to (Products → Product logo).
+   */
   across?:
     | {
         title: string;
+        /**
+         * e.g. /products/target-360-hrms
+         */
         href: string;
+        /**
+         * Used when the product has no logo
+         */
         icon?: string | null;
+        headline?: string | null;
+        /**
+         * e.g. Workforce
+         */
+        tag?: string | null;
         text?: string | null;
         id?: string | null;
       }[]
@@ -2532,6 +2569,18 @@ export interface HomePage {
   proofClient?: string | null;
   proofCase?: (number | null) | CaseStudy;
   storiesTitle?: string | null;
+  /**
+   * Leave empty for “Hear from our customers”.
+   */
+  testimonialsTitle?: string | null;
+  /**
+   * e.g. Watch customer videos on YouTube
+   */
+  testimonialsLinkLabel?: string | null;
+  /**
+   * Your YouTube channel or playlist of customer videos. Leave empty to use the YouTube link in Site settings.
+   */
+  testimonialsLinkUrl?: string | null;
   whyTitle?: string | null;
   /**
    * Two sentences beside the reasons. The rollout steps under it come from About page → How we implement.
@@ -3073,6 +3122,9 @@ export interface SiteSetting {
     cin?: string | null;
     gstin?: string | null;
   };
+  /**
+   * Used on the About page, and on the home page when Home page → Hero → Numbers under the client logos is empty.
+   */
   stats?:
     | {
         value: string;
@@ -3142,6 +3194,19 @@ export interface SiteSetting {
     file?: (number | null) | Document;
     /**
      * Used only if no PDF is chosen above, e.g. /brochures/target-suite.pdf
+     */
+    fileUrl?: string | null;
+  };
+  /**
+   * The PDF behind the Download brochure buttons on every product page. A product that has its own brochure (Products → Brochure) uses that instead. Leave both empty to keep the ASK Technology corporate profile.
+   */
+  productBrochure?: {
+    /**
+     * Upload a PDF up to 5 MB.
+     */
+    file?: (number | null) | Document;
+    /**
+     * Used only if no PDF is chosen above, e.g. a Google Drive link shared with anyone who has it.
      */
     fileUrl?: string | null;
   };
@@ -3223,6 +3288,13 @@ export interface HomePageSelect<T extends boolean = true> {
       };
   heroNote?: T;
   clientsTitle?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
   heroVideo?: T;
   heroPoster?: T;
   problemTitle?: T;
@@ -3256,6 +3328,8 @@ export interface HomePageSelect<T extends boolean = true> {
         title?: T;
         href?: T;
         icon?: T;
+        headline?: T;
+        tag?: T;
         text?: T;
         id?: T;
       };
@@ -3278,6 +3352,9 @@ export interface HomePageSelect<T extends boolean = true> {
   proofClient?: T;
   proofCase?: T;
   storiesTitle?: T;
+  testimonialsTitle?: T;
+  testimonialsLinkLabel?: T;
+  testimonialsLinkUrl?: T;
   whyTitle?: T;
   whyLead?: T;
   why?:
@@ -3586,6 +3663,12 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         title?: T;
         text?: T;
+        file?: T;
+        fileUrl?: T;
+      };
+  productBrochure?:
+    | T
+    | {
         file?: T;
         fileUrl?: T;
       };

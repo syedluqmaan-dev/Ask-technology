@@ -19,7 +19,7 @@ const csp = [
   "font-src 'self' data:",
   "media-src 'self' https:",
   "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://googleads.g.doubleclick.net https://app.cal.com https://api.cal.com https://px.ads.linkedin.com https://challenges.cloudflare.com",
-  "frame-src 'self' https://app.cal.com https://cal.com https://challenges.cloudflare.com https://www.googletagmanager.com https://td.doubleclick.net https://www.google.com",
+  "frame-src 'self' https://www.youtube-nocookie.com https://app.cal.com https://cal.com https://challenges.cloudflare.com https://www.googletagmanager.com https://td.doubleclick.net https://www.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

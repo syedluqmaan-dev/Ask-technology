@@ -63,13 +63,14 @@ export const Products = content("products", "products", {
             { name: "intro", type: "textarea", required: true },
             { name: "image", type: "upload", relationTo: "media", label: "Product screen" },
             { name: "imagePath", type: "text", admin: { description: "Used only if no image is uploaded above." } },
+            { name: "logo", type: "upload", relationTo: "media", label: "Product logo", admin: { description: "Shown on this product's card on the home page. A wide PNG, SVG or WebP with a transparent or white background. Leave empty to show the card's icon instead." } },
             {
               type: "collapsible",
               label: "Brochure (Download brochure button)",
               admin: { initCollapsed: true },
               fields: [
                 { name: "brochure", type: "upload", relationTo: "documents", label: "Brochure PDF", admin: { description: "Upload a PDF up to 5 MB. For a bigger file, put it online (for example Google Drive, shared with anyone with the link) and paste its link below." } },
-                { name: "brochureUrl", type: "text", label: "Or brochure link", admin: { description: "Used only if no PDF is uploaded above. Leave both empty to keep the current brochure." } },
+                { name: "brochureUrl", type: "text", label: "Or brochure link", admin: { description: "Used only if no PDF is uploaded above. Leave both empty to use the brochure shared by every product page (Site settings → Trust and brochure → Product page brochure)." } },
               ],
             },
             linesField("highlights", "Highlights"),
@@ -491,6 +492,7 @@ export const Testimonials = content("testimonials", "customers", {
     { name: "quote", type: "textarea", required: true, admin: { description: "The customer's own words. Keep it under 50 words." } },
     { type: "row", fields: [{ name: "name", type: "text", required: true }, { name: "role", type: "text", admin: { description: "e.g. Managing Director" } }, { name: "company", type: "text" }] },
     { name: "photo", type: "upload", relationTo: "media", admin: { description: "Optional. A square headshot or the company logo." } },
+    { name: "videoUrl", type: "text", label: "YouTube video link", admin: { description: "Optional. Paste the YouTube link of this customer's video, e.g. https://www.youtube.com/watch?v=… or https://youtu.be/…. A Watch video button appears on the quote and plays it on the page." } },
     { name: "products", type: "relationship", relationTo: "products", hasMany: true, admin: { description: "Show this quote on these product pages. Leave empty for a general quote." } },
     { name: "showOnHome", type: "checkbox", defaultValue: true, label: "Show on home page", admin: { position: "sidebar" } },
     sortField(),

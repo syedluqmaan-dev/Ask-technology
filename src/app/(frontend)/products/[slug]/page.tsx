@@ -5,11 +5,8 @@ import { Reveal } from "@/components/Reveal";
 import { Crumbs, FaqSection } from "@/components/ui";
 import { Arrow, Check, Icon } from "@/components/Icon";
 
-/** Small download arrow for the brochure buttons. */
-const Download = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
-);
 import { JsonLd } from "@/components/JsonLd";
+import { BrochureButton } from "@/components/BrochureButton";
 import { getDemoPage, getProduct, getProducts, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { areaId, productPage, softwareApp } from "@/lib/schema";
@@ -48,8 +45,9 @@ export default async function ProductPage({ params }: Props) {
   const [s, cms, all, demo] = await Promise.all([getSettings(), getProduct(slug), getProducts(), getDemoPage()]);
   if (!cms) notFound();
 
-  // A picture or brochure uploaded in the CMS wins; otherwise the old site's picture from the built-in product data is used
-  // (matched by title, then by position).
+  // A picture uploaded in the CMS wins; otherwise the old site's picture from the built-in product data is used
+  // (matched by title, then by position). The brochure is the one shared by every product page (Site settings →
+  // Product page brochure) unless this product has its own in the CMS.
   const local = builtIn.find((x) => x.slug === slug);
   const pick = <T extends { title: string; image?: string }>(list: T[] | undefined, own: T[] | undefined) =>
     list?.map((x, i) => ({ ...x, image: x.image || own?.find((o) => o.title === x.title)?.image || own?.[i]?.image }));
@@ -60,7 +58,7 @@ export default async function ProductPage({ params }: Props) {
     features: pick(cms.features, local?.features) ?? [],
     benefits: pick(cms.benefits, local?.benefits),
     keyFeatures: cms.keyFeatures || local?.keyFeatures,
-    brochureUrl: cms.brochureUrl || local?.brochureUrl,
+    brochureUrl: cms.brochureUrl || s.productBrochure,
   };
   const heading = p.heroTitle || p.name;
 
@@ -76,7 +74,7 @@ export default async function ProductPage({ params }: Props) {
               {p.heroText && <p className="lead" style={{ marginTop: 18 }}>{p.heroText}</p>}
               <div className="btn-row" style={{ marginTop: 30 }}>
                 <Link className="btn btn-primary" href={`/book-a-demo?product=${p.slug}`}>Book demo <Arrow /></Link>
-                {p.brochureUrl && <a className="btn btn-ghost" href={p.brochureUrl} target="_blank" rel="noopener" download>Download brochure <Download /></a>}
+                {p.brochureUrl && <BrochureButton url={p.brochureUrl} product={p.brand} />}
               </div>
             </div>
             <div className="hero-shot">
@@ -150,7 +148,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
           {p.brochureUrl && (
             <div className="area-cta">
-              <a className="btn btn-primary" href={p.brochureUrl} target="_blank" rel="noopener" download>Download brochure <Download /></a>
+              <BrochureButton url={p.brochureUrl} product={p.brand} className="btn btn-primary" />
               <Link className="btn btn-ghost" href={`/book-a-demo?product=${p.slug}`}>Book demo <Arrow /></Link>
             </div>
           )}

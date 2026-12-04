@@ -40,8 +40,10 @@ export type Product = {
   /* Optional page sections. Each one shows only when it has content. */
   /** Key features shown as icon tiles (HRMS). */
   keyFeatures?: { title: string; image: string }[];
-  /** Product brochure (PDF). */
+  /** Product brochure (PDF). Only when this product has its own; otherwise Site settings → Product brochure is used. */
   brochureUrl?: string;
+  /** Product logo, shown on the home page product cards in place of the icon. */
+  logo?: string;
   /** Short tags above the heading, e.g. "Online", "Offline". */
   tags?: string[];
   /** Page heading and text under it, when they should differ from the product name and headline. */
@@ -246,6 +248,8 @@ export type Settings = {
   trust: { label: string; text?: string; image?: string }[];
   /** Downloadable brochure. The download block is hidden until a file is set. */
   brochure?: { title: string; text: string; url: string };
+  /** Brochure behind the Download brochure buttons on every product page (unless a product has its own). */
+  productBrochure: string;
 };
 
 export type Testimonial = {
@@ -254,6 +258,8 @@ export type Testimonial = {
   role?: string;
   company?: string;
   photo?: string;
+  /** YouTube link of the customer's video. */
+  videoUrl?: string;
   /** Product slugs this quote is about. Empty means it is a general quote. */
   products: string[];
   home: boolean;

@@ -129,6 +129,7 @@ const mapProduct = (d: Doc): Product => ({
   audience: d.audience === "buyingHouses" ? "buyingHouses" : "manufacturers",
   audienceLabel: str(d.audienceLabel),
   image: media(d.image, str(d.imagePath)),
+  logo: (d.logo && typeof d.logo === "object" ? rel(str(d.logo.url)) : "") || D.products.find((x) => x.slug === d.slug)?.logo || undefined,
   headline: str(d.headline),
   tagline: str(d.tagline),
   answer: str(d.answer),
@@ -304,6 +305,7 @@ export const getSettings = cache(async (): Promise<Settings> => {
       const url = rel((d.brochure?.file && typeof d.brochure.file === "object" ? str(d.brochure.file.url) : "") || str(d.brochure?.fileUrl));
       return url ? { title: str(d.brochure?.title, "Download the TARGET Suite brochure"), text: str(d.brochure?.text), url } : undefined;
     })(),
+    productBrochure: rel((d.productBrochure?.file && typeof d.productBrochure.file === "object" ? str(d.productBrochure.file.url) : "") || str(d.productBrochure?.fileUrl)) || s.productBrochure,
   };
 });
 
@@ -422,6 +424,7 @@ export const getHome = cache(async (): Promise<HomeContent & { showcaseImage?: s
     heroSecondary: { label: str(d.heroSecondary?.label, h.heroSecondary.label), href: str(d.heroSecondary?.href, h.heroSecondary.href) },
     heroNote: opt(d.heroNote, h.heroNote),
     clientsTitle: opt(d.clientsTitle, h.clientsTitle),
+    stats: pick(Array.isArray(d.stats) ? d.stats.map((x: Doc) => ({ value: str(x.value), label: str(x.label) })).filter((x: { value: string }) => x.value) : [], h.stats),
     problemTitle: opt(d.problemTitle, h.problemTitle || ""),
     problemLead: opt(d.problemLead, h.problemLead || ""),
     problemStages: pick(Array.isArray(d.problemStages) ? d.problemStages.map((x: Doc) => ({ stage: str(x.stage), pain: str(x.pain), icon: (str(x.icon) || "layers") as IconName })).filter((x: { stage: string }) => x.stage) : [], h.problemStages || []),
@@ -429,7 +432,11 @@ export const getHome = cache(async (): Promise<HomeContent & { showcaseImage?: s
     routeTitle: str(d.routeTitle, h.routeTitle),
     routeLead: opt(d.routeLead, h.routeLead),
     route: pick(Array.isArray(d.route) ? d.route.map((r: Doc) => ({ stage: str(r.stage), headline: str(r.headline) || undefined, tag: str(r.tag) || undefined, text: str(r.text), product: slugOf(r.product), icon: (str(r.icon) || "layers") as IconName })).filter((r: { product: string }) => r.product) : [], h.route),
-    across: pick(Array.isArray(d.across) ? d.across.map((a: Doc) => ({ title: str(a.title), text: str(a.text), href: str(a.href), icon: (str(a.icon) || "spark") as IconName })) : [], h.across),
+    // Cards saved before the promise and stage label fields existed take them from the built-in card with the same link.
+    across: pick(Array.isArray(d.across) ? d.across.map((a: Doc) => {
+      const fb = h.across.find((x) => x.href === str(a.href));
+      return { title: str(a.title), text: str(a.text), href: str(a.href), icon: (str(a.icon) || fb?.icon || "spark") as IconName, headline: str(a.headline) || fb?.headline, tag: str(a.tag) || fb?.tag };
+    }) : [], h.across),
     showcaseTitle: str(d.showcaseTitle, h.showcaseTitle),
     showcaseLead: str(d.showcaseLead, h.showcaseLead),
     showcaseImage: media(d.showcaseImage) || undefined,
@@ -444,6 +451,8 @@ export const getHome = cache(async (): Promise<HomeContent & { showcaseImage?: s
     proofClient: str(d.proofClient, h.proofClient),
     proofCase: str(slugOf(d.proofCase), h.proofCase),
     storiesTitle: str(d.storiesTitle, h.storiesTitle),
+    testimonialsTitle: str(d.testimonialsTitle, h.testimonialsTitle),
+    testimonialsLink: { label: str(d.testimonialsLinkLabel, h.testimonialsLink.label), url: str(d.testimonialsLinkUrl, h.testimonialsLink.url) },
     whyTitle: str(d.whyTitle, h.whyTitle),
     whyLead: opt(d.whyLead, h.whyLead || ""),
     why: pick(feats(d.why), h.why),
@@ -541,6 +550,7 @@ export const getTestimonials = cache(async (): Promise<Testimonial[]> => {
       role: str(d.role) || undefined,
       company: str(d.company) || undefined,
       photo: media(d.photo) || undefined,
+      videoUrl: str(d.videoUrl) || undefined,
       products: slugs(d.products),
       home: d.showOnHome !== false,
     }))

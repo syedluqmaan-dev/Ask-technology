@@ -2,17 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Testimonial } from "@/lib/types";
+import { VideoDialog, youtubeId } from "./VideoDialog";
 
 const INTERVAL = 3000;
 
 /**
  * Customer quotes in a row of equal-size cards. Auto-advances one card every 3 seconds and loops,
  * pausing while the visitor hovers, touches, focuses or uses the arrows. No auto-play with reduced motion.
- * Renders nothing until real quotes exist in the CMS.
+ * A quote with a YouTube link gets a Watch video button that plays it in a pop-up; the link beside the heading goes to
+ * the customer videos on YouTube. Renders nothing until real quotes exist in the CMS.
  */
-export function Testimonials({ items, title = "Hear from our customers" }: { items: Testimonial[]; title?: string }) {
+export function Testimonials({ items, title = "Hear from our customers", link }: { items: Testimonial[]; title?: string; link?: { label: string; url: string } }) {
   const track = useRef<HTMLUListElement>(null);
   const [paused, setPaused] = useState(false);
+  const [video, setVideo] = useState<{ id: string; title: string } | null>(null);
   const resumeAt = useRef(0);
 
   const step = (dir: 1 | -1) => {
@@ -37,13 +40,13 @@ export function Testimonials({ items, title = "Hear from our customers" }: { ite
     if (items.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
-      if (paused || document.hidden || Date.now() < resumeAt.current) return;
+      if (paused || video || document.hidden || Date.now() < resumeAt.current) return;
       const el = track.current;
       if (!el || el.scrollWidth <= el.clientWidth + 4) return;
       step(1);
     }, INTERVAL);
     return () => window.clearInterval(id);
-  }, [paused, items.length]);
+  }, [paused, video, items.length]);
 
   if (!items.length) return null;
 
@@ -55,12 +58,19 @@ export function Testimonials({ items, title = "Hear from our customers" }: { ite
             <p className="eyebrow">Testimonials</p>
             <h2 className="h2" id="testimonials-h">{title}</h2>
           </div>
-          {items.length > 2 && (
-            <div className="t-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => manual(-1)} aria-label="Previous testimonials">←</button>
-              <button type="button" className="btn btn-ghost" onClick={() => manual(1)} aria-label="Next testimonials">→</button>
-            </div>
-          )}
+          <div className="t-nav">
+            {link?.url && (
+              <a className="btn btn-ghost t-yt" href={link.url} target="_blank" rel="noopener noreferrer">
+                <Play /> {link.label || "Watch customer videos"}
+              </a>
+            )}
+            {items.length > 2 && (
+              <>
+                <button type="button" className="btn btn-ghost" onClick={() => manual(-1)} aria-label="Previous testimonials">←</button>
+                <button type="button" className="btn btn-ghost" onClick={() => manual(1)} aria-label="Next testimonials">→</button>
+              </>
+            )}
+          </div>
         </div>
         <ul
           className="t-track"
@@ -82,6 +92,13 @@ export function Testimonials({ items, title = "Hear from our customers" }: { ite
                 <span className="t-mark" aria-hidden="true">“</span>
               </div>
               <blockquote>{t.quote}</blockquote>
+              {t.videoUrl && (() => {
+                const id = youtubeId(t.videoUrl);
+                const label = `Watch ${t.name}'s video`;
+                return id
+                  ? <button type="button" className="t-video" onClick={() => setVideo({ id, title: `${t.name}${t.company ? `, ${t.company}` : ""}` })} aria-label={label}><Play /> Watch video</button>
+                  : <a className="t-video" href={t.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={label}><Play /> Watch video</a>;
+              })()}
               <div className="t-who">
                 <b>{t.name}</b>
                 <span>{[t.role, t.company].filter(Boolean).join(" · ")}</span>
@@ -90,6 +107,11 @@ export function Testimonials({ items, title = "Hear from our customers" }: { ite
           ))}
         </ul>
       </div>
+      {video && <VideoDialog id={video.id} title={video.title} onClose={() => setVideo(null)} />}
     </section>
   );
 }
+
+const Play = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#FF0000" /><path d="M10 8.5v7l6-3.5z" fill="#fff" /></svg>
+);

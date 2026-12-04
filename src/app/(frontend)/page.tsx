@@ -38,6 +38,9 @@ export default async function HomePage() {
   // The timeline under the hero shows the hero ticks (CMS → Home page → Ticks under the buttons), in order.
   const stages = h.heroPoints.length >= 2 ? h.heroPoints.slice(0, 6) : LIFECYCLE;
   const logo = logoLookup(clients);
+  // Numbers under the client logos: Home page in the CMS, else Site settings → Headline numbers.
+  const stats = h.stats.length ? h.stats : s.stats;
+  const youtube = h.testimonialsLink.url || s.social.find((x) => x.label === "YouTube")?.url || "";
   const featured = cases.filter((c) => c.featured).slice(0, 3);
   const stories = featured.length >= 3 ? featured : cases.slice(0, 3);
 
@@ -81,11 +84,11 @@ export default async function HomePage() {
       {/* 2. Trust at a glance: who uses it, and the numbers. */}
       <ClientLogos clients={clients} title={h.clientsTitle || undefined} />
 
-      {s.stats.length > 0 && (
+      {stats.length > 0 && (
         <section className="section sm">
           <div className="wrap">
-            <Reveal className={`stats${s.stats.length === 3 ? " r3" : ""}`}>
-              {s.stats.map((x) => <div key={x.label}><strong className="grad-text">{x.value}</strong><span>{x.label}</span></div>)}
+            <Reveal className={`stats${stats.length === 3 ? " r3" : ""}`}>
+              {stats.map((x) => <div key={x.label}><strong className="grad-text">{x.value}</strong><span>{x.label}</span></div>)}
             </Reveal>
           </div>
         </section>
@@ -99,47 +102,52 @@ export default async function HomePage() {
             <h2 className="h2">{h.routeTitle}</h2>
             {h.routeLead && <p className="sub">{h.routeLead}</p>}
           </Reveal>
-          {/* Target Suite bento: the first product is the flagship (large gradient card with its screen), the rest sit in a grid beside it. */}
-          <ol className="suite">
-            {h.route.map((j, i) => {
-              const p = productBy(j.product);
-              const href = p ? `/products/${p.slug}` : "/products";
-              const flagship = i === 0;
-              return (
-                <Reveal as="li" key={j.stage} delay={i * 70} className={`suite-card${flagship ? " flagship" : ""}`}>
-                  <Link href={href} aria-label={`${j.stage}: ${j.headline || p?.tagline || ""}`}>
-                    <span className="suite-top">
-                      <span className="suite-ico"><Icon name={j.icon} size={flagship ? 24 : 20} /></span>
-                      {j.tag && <span className="suite-tag">{j.tag}</span>}
-                      <span className="suite-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                    </span>
-                    <span className="suite-name">{j.stage}</span>
-                    <span className="suite-head">{j.headline || p?.tagline}</span>
-                    <span className="suite-text">{j.text}</span>
-                    {flagship && p?.image && (
-                      <span className="suite-shot">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={p.image} alt="" loading="lazy" />
-                      </span>
-                    )}
-                    <span className="suite-go">Explore {j.stage} <Arrow /></span>
-                  </Link>
-                </Reveal>
-              );
-            })}
-          </ol>
-          {h.across.length > 0 && (
-            <div className="suite-strip">
-              <span className="suite-strip-label">Across every stage</span>
-              {h.across.map((x) => (
-                <Link key={x.title} className="suite-strip-item" href={x.href}>
-                  <span className="ico"><Icon name={x.icon} size={20} /></span>
-                  <span><b>{x.title}</b><span>{x.text}</span></span>
-                  <Arrow />
-                </Link>
-              ))}
-            </div>
-          )}
+          {/* Target Suite bento: the first product is the flagship (large gradient card with its screen), the rest sit in a grid beside it.
+              The "More product cards" from the CMS follow the flow in the same card style. Each card shows its product's logo when one is set. */}
+          {(() => {
+            const cards = [
+              ...h.route.map((j) => ({ ...j, href: "", p: productBy(j.product) })),
+              ...h.across.map((x) => ({ stage: x.title, headline: x.headline, tag: x.tag, text: x.text, icon: x.icon, href: x.href, p: productBy(x.href.replace(/^\/products\//, "").replace(/\/$/, "")) })),
+            ];
+            const rest = cards.length - 1;
+            return (
+              <ol className="suite" style={{ "--rows": Math.max(1, Math.ceil(rest / 2)) } as React.CSSProperties}>
+                {cards.map((j, i) => {
+                  const p = j.p;
+                  const href = j.href || (p ? `/products/${p.slug}` : "/products");
+                  const flagship = i === 0;
+                  // An odd card out at the end spans both columns so the grid has no gap.
+                  const wide = !flagship && rest % 2 === 1 && i === cards.length - 1;
+                  return (
+                    <Reveal as="li" key={j.stage} delay={i * 70} className={`suite-card${flagship ? " flagship" : ""}${wide ? " wide" : ""}`}>
+                      <Link href={href} aria-label={`${j.stage}: ${j.headline || p?.tagline || ""}`}>
+                        <span className="suite-top">
+                          {p?.logo ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <span className="suite-logo"><img src={p.logo} alt={`${j.stage} logo`} loading="lazy" /></span>
+                          ) : (
+                            <span className="suite-ico"><Icon name={j.icon} size={flagship ? 24 : 20} /></span>
+                          )}
+                          {j.tag && <span className="suite-tag">{j.tag}</span>}
+                          <span className="suite-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                        </span>
+                        <span className="suite-name">{j.stage}</span>
+                        <span className="suite-head">{j.headline || p?.tagline}</span>
+                        <span className="suite-text">{j.text}</span>
+                        {flagship && p?.image && (
+                          <span className="suite-shot">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={p.image} alt="" loading="lazy" />
+                          </span>
+                        )}
+                        <span className="suite-go">Explore {j.stage} <Arrow /></span>
+                      </Link>
+                    </Reveal>
+                  );
+                })}
+              </ol>
+            );
+          })()}
         </div>
       </section>
 
@@ -235,7 +243,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <Testimonials items={testimonials.filter((t) => t.home)} />
+      <Testimonials items={testimonials.filter((t) => t.home)} title={h.testimonialsTitle} link={{ label: h.testimonialsLink.label, url: youtube }} />
 
       {/* 8. Brochure (hidden until a PDF is set). */}
       {s.brochure && <Brochure {...s.brochure} />}
