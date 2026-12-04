@@ -9,8 +9,8 @@ const INTERVAL = 3000;
 /**
  * Customer quotes in a row of equal-size cards. Auto-advances one card every 3 seconds and loops,
  * pausing while the visitor hovers, touches, focuses or uses the arrows. No auto-play with reduced motion.
- * A quote with a YouTube link gets a Watch video button that plays it in a pop-up; the link beside the heading goes to
- * the customer videos on YouTube. Renders nothing until real quotes exist in the CMS.
+ * Every quote has a Watch video button: it plays the quote's own YouTube video in a pop-up when one is set, otherwise
+ * it opens the customer videos on YouTube, like the link beside the heading. Renders nothing until real quotes exist in the CMS.
  */
 export function Testimonials({ items, title = "Hear from our customers", link }: { items: Testimonial[]; title?: string; link?: { label: string; url: string } }) {
   const track = useRef<HTMLUListElement>(null);
@@ -92,12 +92,14 @@ export function Testimonials({ items, title = "Hear from our customers", link }:
                 <span className="t-mark" aria-hidden="true">“</span>
               </div>
               <blockquote>{t.quote}</blockquote>
-              {t.videoUrl && (() => {
-                const id = youtubeId(t.videoUrl);
-                const label = `Watch ${t.name}'s video`;
+              {/* Every quote has a video button: its own YouTube video when one is set in the CMS, otherwise the customer videos on YouTube. */}
+              {(t.videoUrl || link?.url) && (() => {
+                const href = (t.videoUrl || link?.url)!;
+                const id = t.videoUrl ? youtubeId(t.videoUrl) : null;
+                const label = t.videoUrl ? `Watch ${t.name}'s video` : "Watch customer videos on YouTube";
                 return id
                   ? <button type="button" className="t-video" onClick={() => setVideo({ id, title: `${t.name}${t.company ? `, ${t.company}` : ""}` })} aria-label={label}><Play /> Watch video</button>
-                  : <a className="t-video" href={t.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={label}><Play /> Watch video</a>;
+                  : <a className="t-video" href={href} target="_blank" rel="noopener noreferrer" aria-label={label}><Play /> Watch video</a>;
               })()}
               <div className="t-who">
                 <b>{t.name}</b>

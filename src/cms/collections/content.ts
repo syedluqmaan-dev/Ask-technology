@@ -492,7 +492,7 @@ export const Testimonials = content("testimonials", "customers", {
     { name: "quote", type: "textarea", required: true, admin: { description: "The customer's own words. Keep it under 50 words." } },
     { type: "row", fields: [{ name: "name", type: "text", required: true }, { name: "role", type: "text", admin: { description: "e.g. Managing Director" } }, { name: "company", type: "text" }] },
     { name: "photo", type: "upload", relationTo: "media", admin: { description: "Optional. A square headshot or the company logo." } },
-    { name: "videoUrl", type: "text", label: "YouTube video link", admin: { description: "Optional. Paste the YouTube link of this customer's video, e.g. https://www.youtube.com/watch?v=… or https://youtu.be/…. A Watch video button appears on the quote and plays it on the page." } },
+    { name: "videoUrl", type: "text", label: "YouTube video link", admin: { description: "Optional. Paste the YouTube link of this customer's video, e.g. https://www.youtube.com/watch?v=… or https://youtu.be/…. The Watch video button on this quote then plays it on the page. Left empty, the button opens the YouTube link from Home page → Proof → Testimonials." } },
     { name: "products", type: "relationship", relationTo: "products", hasMany: true, admin: { description: "Show this quote on these product pages. Leave empty for a general quote." } },
     { name: "showOnHome", type: "checkbox", defaultValue: true, label: "Show on home page", admin: { position: "sidebar" } },
     sortField(),

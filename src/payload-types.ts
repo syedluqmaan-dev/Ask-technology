@@ -1064,7 +1064,7 @@ export interface Testimonial {
    */
   photo?: (number | null) | Media;
   /**
-   * Optional. Paste the YouTube link of this customer's video, e.g. https://www.youtube.com/watch?v=… or https://youtu.be/…. A Watch video button appears on the quote and plays it on the page.
+   * Optional. Paste the YouTube link of this customer's video, e.g. https://www.youtube.com/watch?v=… or https://youtu.be/…. The Watch video button on this quote then plays it on the page. Left empty, the button opens the YouTube link from Home page → Proof → Testimonials.
    */
   videoUrl?: string | null;
   /**
