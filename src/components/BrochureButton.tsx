@@ -34,6 +34,7 @@ export function BrochureButton({ url, product, className = "btn btn-ghost" }: { 
     if ((data.name || "").trim().length < 2) return setError("Enter your name.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email || "")) return setError("Enter a valid work email.");
     if (!/^[+\d][\d\s()-]{6,19}$/.test((data.phone || "").trim())) return setError("Enter a valid phone number.");
+    if ((data.company || "").trim().length < 2) return setError("Enter your company name.");
     if (!data.consent) return setError("Tick the box so we can send you the brochure.");
     setError("");
     setState("sending");
@@ -81,7 +82,7 @@ export function BrochureButton({ url, product, className = "btn btn-ghost" }: { 
                   <label className="fld"><span>Name <span className="req" aria-hidden="true">*</span></span><input name="name" autoComplete="name" required /></label>
                   <label className="fld"><span>Work email <span className="req" aria-hidden="true">*</span></span><input name="email" type="email" autoComplete="email" required /></label>
                   <label className="fld"><span>Phone <span className="req" aria-hidden="true">*</span></span><input name="phone" type="tel" autoComplete="tel" required /></label>
-                  <label className="fld"><span>Company <span className="opt">(optional)</span></span><input name="company" autoComplete="organization" /></label>
+                  <label className="fld"><span>Company <span className="req" aria-hidden="true">*</span></span><input name="company" autoComplete="organization" required /></label>
                   <div className="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
                   <label className="fld-check full">
                     <input type="checkbox" name="consent" value="yes" />

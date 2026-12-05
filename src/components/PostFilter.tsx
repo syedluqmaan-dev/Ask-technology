@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import type { Post } from "@/lib/types";
-import { PostCard } from "./ui";
+import { PostCard, type PostSummary } from "./ui";
 
 const PAGE = 12;
 
 /** Article list with topic tabs and "load more". All articles are also linked from category pages and the sitemap. */
-export function PostFilter({ posts }: { posts: Post[] }) {
+export function PostFilter({ posts }: { posts: PostSummary[] }) {
   const cats = ["All", ...Array.from(new Set(posts.map((p) => p.category)))];
   const [cat, setCat] = useState("All");
   const [shown, setShown] = useState(PAGE);

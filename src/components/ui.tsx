@@ -170,7 +170,7 @@ export function CaseCard({ c, logo }: { c: CaseStudy; logo?: string }) {
       {/* Branded placeholder (client name on a soft gradient) sits under the photo, so a missing image never leaves an empty box. */}
       <div className="cover" data-client={c.client}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {c.image && <img src={c.image} alt="" loading="lazy" />}
+        {(c.cardImage || c.image) && <img src={c.cardImage || c.image} alt="" loading="lazy" decoding="async" />}
       </div>
       <div className="body-pad">
         <div className="meta"><span className="badge">{c.productLabel}</span>{c.location && <span className="small">{c.location}</span>}</div>
@@ -190,17 +190,26 @@ export function CaseCard({ c, logo }: { c: CaseStudy; logo?: string }) {
   );
 }
 
-export function PostCard({ p }: { p: Post }) {
+/** The few fields an article card needs. Lists pass only these, never the article text, so the page stays small. */
+export type PostSummary = Pick<Post, "slug" | "title" | "category" | "date" | "image" | "cardImage">;
+export const postSummary = ({ slug, title, category, date, image, cardImage }: Post): PostSummary => ({ slug, title, category, date, image, cardImage });
+
+/** Article card with its cover picture, like the case study cards. Without a picture, the topic shows on a soft gradient. */
+export function PostCard({ p }: { p: PostSummary }) {
   return (
-    <Link className="card post" href={`/insights/${p.slug}`}>
-      <div>
-        <div className="meta" style={{ display: "flex", gap: 10, alignItems: "center" }}>
+    <Link className="card case post-card" href={`/insights/${p.slug}`}>
+      <div className="cover" data-client={p.category}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {(p.cardImage || p.image) && <img src={p.cardImage || p.image} alt="" loading="lazy" decoding="async" />}
+      </div>
+      <div className="body-pad">
+        <div className="meta">
           <span className="badge">{p.category}</span>
           <time className="small" dateTime={p.date}>{fmtDate(p.date)}</time>
         </div>
         <h3>{p.title}</h3>
+        <span className="link">Read article <Arrow /></span>
       </div>
-      <span className="link">Read article <Arrow /></span>
     </Link>
   );
 }
@@ -234,6 +243,14 @@ export function Nowrap({ text }: { text: string }): React.ReactNode {
     }
   }
   return text;
+}
+
+/** "Name – sentence" headings: the part before the first spaced dash and the rest, or null when there is no dash. */
+export function splitHeading(text: string): [string, string] | null {
+  const m = text.match(/\s+[–—-]\s+/);
+  if (!m || !m.index) return null;
+  const rest = text.slice(m.index + m[0].length);
+  return rest ? [text.slice(0, m.index), rest] : null;
 }
 
 export function Accent({ text, accent }: { text: string; accent?: string }) {

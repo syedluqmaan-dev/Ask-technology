@@ -53,6 +53,7 @@ export async function POST(req: Request) {
   if (lead.name.length < 2) return json({ error: "Enter your name." }, 400);
   if (!isEmail(lead.email)) return json({ error: "Enter a valid email address." }, 400);
   if (!isPhone(lead.phone || "")) return json({ error: "Enter a valid phone number." }, 400);
+  if (lead.type === "brochure" && (lead.company || "").length < 2) return json({ error: "Enter your company name." }, 400);
   if (body.consent !== "yes") return json({ error: "Please tick the consent box so we can reply." }, 400);
 
   let cmsUrl: string | undefined;

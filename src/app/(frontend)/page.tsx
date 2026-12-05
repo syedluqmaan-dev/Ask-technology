@@ -3,7 +3,7 @@ import { ClientLogos } from "@/components/ClientLogos";
 import { DemoBand } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { HeroVideo } from "@/components/HeroVideo";
-import { Accent, CaseCard, FaqSection, logoLookup } from "@/components/ui";
+import { Accent, CaseCard, FaqSection, logoLookup, splitHeading } from "@/components/ui";
 import { Arrow, Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { Testimonials } from "@/components/Testimonials";
@@ -39,8 +39,7 @@ export default async function HomePage() {
   const stages = h.heroPoints.length >= 2 ? h.heroPoints.slice(0, 6) : LIFECYCLE;
   const logo = logoLookup(clients);
   // A dash between the product name and the sentence splits the hero heading into two lines.
-  const dash = h.heroTitle.match(/\s+[–—-]\s+/);
-  const heroLines = dash && dash.index ? [h.heroTitle.slice(0, dash.index), h.heroTitle.slice(dash.index + dash[0].length)] as const : null;
+  const heroLines = splitHeading(h.heroTitle);
   // Numbers under the client logos: Home page in the CMS, else Site settings → Headline numbers.
   const stats = h.stats.length ? h.stats : s.stats;
   const youtube = h.testimonialsLink.url || s.social.find((x) => x.label === "YouTube")?.url || "";

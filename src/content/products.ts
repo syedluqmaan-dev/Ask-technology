@@ -18,7 +18,8 @@ const base = [
     image: "/images/products/manufacturers/enquiry-dashboard.webp",
     headline: "ERP for garment manufacturers and exporters",
     tagline: "Costing, sampling, orders and shipments in one system.",
-    heroTitle: "TARGET - ERP for Textile & Garment Industries",
+    heroTitle: "Target 360 ERP – ERP for Textile & Garment Industries",
+    heroAccent: "Textile & Garment Industries",
     heroText: "Unleashing Excellence in Textile & Garment Manufacturing",
     intro:
       "Elevate your textile and garment manufacturing with TARGET, our comprehensive ERP solution. Tailored for manufacturers and exporters, TARGET streamlines production processes, optimizes inventory management, and simplifies export documentation. Experience efficiency like never before, and watch your operations seamlessly align with global standards.",
@@ -70,7 +71,8 @@ const base = [
     image: "/images/products/bms/po-amendment-report.webp",
     headline: "Buying house software for apparel sourcing agents",
     tagline: "Keep buyer, factory and margin in one view.",
-    heroTitle: "Target - Buying House Management Solutions",
+    heroTitle: "Target BMS – Buying House Management Solutions",
+    heroAccent: "Buying House Management",
     heroText: "Enhance Communication and Simplify Vendor Collaboration with Target BMS",
     intro:
       "TARGET - BMS is a comprehensive business management solution designed to streamline operations and enhance efficiency across various aspects of your business. Our product comprises several modules tailored to address specific needs within your organization. Each module offers powerful functionalities to optimize processes and drive growth. From managing orders to tracking finances, TARGET - BMS empowers you to take control and achieve success in today's competitive landscape.",
@@ -124,7 +126,8 @@ const base = [
     image: "/images/products/inspection-on-go/garment-report-hero.webp",
     headline: "Inspect anywhere",
     tagline: "Report the moment you finish.",
-    heroTitle: "TARGET - Inspection On Go",
+    heroTitle: "Target Inspection On Go – Quality Checks That Move With You",
+    heroAccent: "Move With You",
     heroText: "Tailored for Garment Industry Quality",
     intro:
       "Inspection On Go is a robust solution designed to streamline garment inspection processes from order creation to quality checks, optimizing workflow and ensuring transparency at every stage. It integrates real-time monitoring, offline capabilities, and mobile accessibility to help manufacturers and quality assurance teams maintain high standards, even in remote or disconnected environments.",
@@ -173,7 +176,8 @@ const base = [
     image: "/images/products/brands/sampling-dashboard-hero.webp",
     headline: "Sampling and PLM for retail and local brands",
     tagline: "Run samples, tech packs, approvals and orders in one place.",
-    heroTitle: "TARGET - Garments Sampling",
+    heroTitle: "Target 360 Brands – Garment Sampling, from Sample Brief to Buyer Delivery",
+    heroAccent: "Garment Sampling",
     heroText: "Streamlining the Sampling Process in the Apparel Industry",
     intro:
       "Managing samples manually in the apparel industry often leads to inefficiencies, miscommunication, and costly errors. Our integrated software automates and optimizes the entire sampling process, providing a seamless connection with purchasing, inventory, production, and delivery. This ensures accurate tracking and communication between departments, minimizing errors and aligning sample specifications with bulk orders.",
@@ -222,7 +226,8 @@ const base = [
     image: "/images/products/quick-ob/process-dashboard-hero.webp",
     headline: "Operation bulletin and production tracking",
     tagline: "Build the OB, calculate SMV and track every hour.",
-    heroTitle: "Quick OB - Revolutionizing Operation Bulletin",
+    heroTitle: "Quick OB – Revolutionizing Operation Bulletin",
+    heroAccent: "Operation Bulletin",
     heroText: "Planning for Garment Manufacturers",
     intro:
       "Quick OB is a user-friendly, cloud-based application designed to help garment manufacturers streamline their operation bulletin planning. It simplifies key tasks like SMV (Standard Minute Value) calculation, production planning, and performance tracking, saving industrial engineers valuable time. By digitizing manual processes, Quick OB improves accuracy, allows easy reuse of data for repeat styles, and optimizes resource allocation. With real-time monitoring and customizable reports, it supports line writers, engineers, supervisors, and management in running a more efficient and transparent production process.",
@@ -306,7 +311,8 @@ const base = [
     image: "/images/hrms-mockup.png",
     headline: "Attendance, payroll and staff records, made simple",
     tagline: "Handle attendance, payroll and staff records with less effort.",
-    heroTitle: "Target HRMS - HR & Payroll Solutions",
+    heroTitle: "Target 360 HRMS – HR & Payroll Solutions",
+    heroAccent: "HR & Payroll",
     heroText: "Empowering Your Workforce, Streamlining Payroll",
     intro:
       "Say goodbye to HR and payroll complexities with Target HRMS. Tailored for diverse industries, especially manufacturing and compliance-focused factories, our solution provides a complete HR and payroll package. Experience the ease of mobile-responsive dashboards, ensuring that your workforce management is as dynamic as your business.",

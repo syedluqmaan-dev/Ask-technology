@@ -381,6 +381,8 @@ a.case:hover .cover img { transform: scale(1.04); }
 /* ============ Posts ============ */
 .post { justify-content: space-between; min-height: 230px; }
 .post h3 { font-size: 18px; font-weight: 700; line-height: 1.4; margin: 14px 0 18px; }
+.post-card .link { margin-top: auto; padding-top: 6px; }
+.post-card .cover::before { font-size: 18px; }
 
 /* ============ CTA band ============ */
 .band { position: relative; border-radius: 28px; padding: 72px 64px; background: linear-gradient(120deg, var(--indigo), var(--sky)); color: #fff; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; }
@@ -763,12 +765,15 @@ html, body { overflow-x: clip; }
 .hero .h1.xlong { font-size: clamp(30px, 3.3vw, 44px); line-height: 1.1; }
 /* Smallest phones: keep “Knit & Woven Apparel” on one line inside the screen. */
 /* Two-line hero heading: product name big, the sentence smaller under it (same font, the accent words keep the gradient). */
-.hero .h1-split { font-size: clamp(40px, 4.4vw, 62px); line-height: 1.04; }
+.h1.h1-split { font-size: clamp(40px, 4.4vw, 62px); line-height: 1.04; }
 .h1-brand, .h1-sub { display: block; }
-.h1-brand { white-space: nowrap; }
+.h1-brand { text-wrap: balance; }
 .h1-sub { max-width: 21em; margin-top: 16px; font-size: clamp(22px, 2.35vw, 32px); font-weight: 600; line-height: 1.22; letter-spacing: -0.018em; color: var(--ink); }
-@media (max-width: 640px) { .hero .h1-split { font-size: 40px; } .h1-sub { margin-top: 12px; font-size: 21px; } }
-@media (max-width: 360px) { .hero .h1-split { font-size: 34px; } .h1-sub { font-size: 19px; } }
+/* Product pages: narrower text column beside the screenshot, so the name is a step smaller. */
+.product-hero .h1.h1-split { font-size: clamp(34px, 3.3vw, 48px); }
+.product-hero .h1-sub { font-size: clamp(20px, 1.9vw, 27px); margin-top: 12px; }
+@media (max-width: 640px) { .h1.h1-split { font-size: 40px; } .h1-sub { margin-top: 12px; font-size: 21px; } }
+@media (max-width: 360px) { .h1.h1-split { font-size: 34px; } .h1-sub { font-size: 19px; } }
 @media (max-width: 359px) { .hero .h1.xlong { font-size: 26px; } .seam li { grid-template-rows: 40px var(--node) 40px; } .seam-line { top: calc(40px + 8px + var(--node) / 2 - 1px); } .seam-label { font-size: 10.5px; width: 190%; max-width: 108px; } }
 @media (max-width: 640px) {
   .foot-countries { font-size: 11.5px; letter-spacing: .03em; }
@@ -1378,7 +1383,7 @@ html, body { overflow-x: clip; }
 .area-title::after { content: ""; display: block; width: 56px; height: 3px; border-radius: 3px; background: var(--grad); margin-top: 14px; }
 .area-body { margin-top: 16px; font-size: 16.5px; line-height: 1.75; color: var(--muted); }
 .area-img { --pad: clamp(12px, 2vw, 24px); position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 18px; background: linear-gradient(160deg, #f3f6ff, #eef7fd); overflow: hidden; }
-.area-img > .zoomable { position: absolute; inset: var(--pad); }
+.area-img > .zoomable { position: absolute; inset: var(--pad); width: auto; } /* width auto: the inset sets the size, so the Preview pill stays inside the box */
 .area-img > .zoomable img { width: 100%; height: 100%; object-fit: contain; }
 .area-img .ico { width: 96px; height: 96px; border-radius: 24px; }
 .area-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 48px; }
@@ -1428,7 +1433,7 @@ html, body { overflow-x: clip; }
 .zoomable { position: relative; display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; border-radius: inherit; font: inherit; color: inherit; }
 .zoomable img { display: block; max-width: 100%; transition: transform .35s ease; }
 .zoomable:hover img { transform: scale(1.015); }
-.zoom-pill { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: rgba(17, 24, 52, .82); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .01em; backdrop-filter: blur(6px); box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .45); opacity: 0; translate: 0 6px; transition: opacity .2s, translate .2s, background .2s; pointer-events: none; }
+.zoom-pill { position: absolute; right: clamp(8px, 1.5vw, 12px); bottom: clamp(8px, 1.5vw, 12px); max-width: calc(100% - 16px); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: rgba(17, 24, 52, .82); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .01em; backdrop-filter: blur(6px); box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .45); opacity: 0; translate: 0 6px; transition: opacity .2s, translate .2s, background .2s; pointer-events: none; }
 .zoomable:hover .zoom-pill, .zoomable:focus-visible .zoom-pill { opacity: 1; translate: 0 0; }
 .zoomable:focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
 @media (hover: none) { .zoom-pill { opacity: 1; translate: 0 0; padding: 7px 12px; font-size: 12.5px; } }
@@ -1485,3 +1490,9 @@ html, body { overflow-x: clip; }
 .video-frame { aspect-ratio: 16 / 9; }
 .video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 @media (max-width: 640px) { .modal-box { padding: 26px 20px; } .video-modal .modal-box { padding: 0; } }
+
+/* ---------- Page loading (between pages) ---------- */
+.page-loading { min-height: 70vh; }
+.page-loading-bar { position: fixed; top: 0; left: 0; z-index: 2000; height: 3px; width: 100%; background: var(--grad); transform-origin: left; animation: page-load 1.6s ease-out infinite; }
+@keyframes page-load { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(.85); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .page-loading-bar { animation: none; transform: scaleX(.6); } }

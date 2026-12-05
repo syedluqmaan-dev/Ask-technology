@@ -39,7 +39,8 @@ export const Products = content("products", "products", {
             { name: "audienceLabel", type: "text", required: true },
             { name: "headline", type: "text", required: true, label: "Short headline", admin: { description: "Shown on product cards on the home page." } },
             { name: "tagline", type: "text", required: true, label: "One-line summary", admin: { description: "Shown in menus and product lists." } },
-            { name: "heroTitle", type: "text", label: "Page heading (H1)", admin: { description: "Optional. Leave empty to use the product name as the heading." } },
+            { name: "heroTitle", type: "text", label: "Page heading (H1)", admin: { description: "Optional. Leave empty to use the product name as the heading. Put a dash with spaces ( – ) after the name to show the name on its own big line and the rest as a smaller line under it, e.g. Target 360 HRMS – HR & Payroll Solutions." } },
+            { name: "heroAccent", type: "text", label: "Gradient words in the heading", admin: { description: "Optional. Copy the exact words from the heading that should show in the blue gradient, e.g. HR & Payroll." } },
             { name: "heroText", type: "textarea", label: "Text under the heading", admin: { description: "Optional. Leave empty to show the short headline and one-line summary." } },
             {
               name: "heroFlow",

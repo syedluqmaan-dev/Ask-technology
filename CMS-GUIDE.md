@@ -92,3 +92,14 @@ Open the page, go to its **SEO** tab, tick **Hide from Google** and publish.
 - **All other pages:** "Gradient words in the heading", same as the home hero.
 - **Leads:** now also store City and Preferred demo time (from the Book a demo picker).
 - **Book a demo:** if a Cal.com link is set in Site settings → Integrations, the live Cal.com calendar shows. If it is empty, the date-and-time picker shows and each request arrives as a lead.
+
+## New in December 2026
+
+- **Help button and tour:** every CMS screen has a **Help** button (bottom right) with step-by-step answers. A short guided tour starts the first time someone opens the dashboard, and can be replayed from Help.
+- **Product page brochure:** Site settings → Trust and brochure → **Product page brochure**. One PDF (or link) for every product page's Download brochure button; a product's own brochure (Products → Brochure) wins. Visitors fill in a short form first and each download arrives in Leads.
+- **Product logo:** Products → **Product logo** replaces the icon on that product's home page card.
+- **Two-line headings:** write a heading as `Name – sentence` (a dash with spaces). The name shows big and the sentence smaller under it. Works for the home hero and every product page (Products → Page heading). **Gradient words in the heading** picks the blue words.
+- **Home page numbers:** Home page → Hero → **Numbers under the client logos**.
+- **More product cards:** Home page → Products → More product cards (e.g. TARGET 360 HRMS), shown in the same style as the product flow.
+- **Customer videos:** Testimonials → **YouTube video link** plays the customer's video from their quote. Home page → Proof → Testimonials sets the channel link and heading.
+- **Article cards** on Insights show each article's cover image.

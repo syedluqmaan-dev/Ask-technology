@@ -200,9 +200,13 @@ export interface Product {
    */
   tagline: string;
   /**
-   * Optional. Leave empty to use the product name as the heading.
+   * Optional. Leave empty to use the product name as the heading. Put a dash with spaces ( – ) after the name to show the name on its own big line and the rest as a smaller line under it, e.g. Target 360 HRMS – HR & Payroll Solutions.
    */
   heroTitle?: string | null;
+  /**
+   * Optional. Copy the exact words from the heading that should show in the blue gradient, e.g. HR & Payroll.
+   */
+  heroAccent?: string | null;
   /**
    * Optional. Leave empty to show the short headline and one-line summary.
    */
@@ -1628,6 +1632,7 @@ export interface ProductsSelect<T extends boolean = true> {
   headline?: T;
   tagline?: T;
   heroTitle?: T;
+  heroAccent?: T;
   heroText?: T;
   heroFlow?:
     | T

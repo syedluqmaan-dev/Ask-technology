@@ -447,3 +447,55 @@ body { padding-bottom: 32px; }
   a { color: var(--ask-deep); font-weight: 700; text-decoration: none; }
   a:hover { text-decoration: underline; }
 }
+
+/* ---------- Help button, help panel and guided tour ---------- */
+.ask-help-btn {
+  position: fixed; right: 18px; bottom: 44px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 8px;
+  border: 0; border-radius: 999px; background: var(--ask-grad); color: #fff; cursor: pointer;
+  font: 700 14px/1 var(--font-body); box-shadow: 0 10px 24px -10px rgba(44, 62, 158, .7);
+}
+.ask-help-btn > span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, .22); font-size: 16px; }
+.ask-help-btn:hover { filter: brightness(1.06); }
+.ask-help-btn:focus-visible { outline: 3px solid var(--ask-sky); outline-offset: 3px; }
+
+.ask-help-panel {
+  position: fixed; right: 18px; bottom: 98px; z-index: 61; width: min(420px, calc(100vw - 24px)); max-height: min(640px, calc(100dvh - 130px));
+  display: flex; flex-direction: column; overflow: auto; padding: 18px; border-radius: 18px; background: #fff; color: var(--ask-ink);
+  border: 1px solid var(--ask-line); box-shadow: 0 30px 60px -20px rgba(15, 23, 42, .35); outline: none;
+}
+.ask-help-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.ask-help-head b { display: block; font-size: 17px; }
+.ask-help-head small { display: block; margin-top: 3px; color: var(--ask-muted); font-size: 13px; }
+.ask-help-x { flex: none; width: 34px; height: 34px; border: 1px solid var(--ask-line); border-radius: 10px; background: #fff; font-size: 22px; line-height: 1; cursor: pointer; color: var(--ask-ink); }
+.ask-help-tour { margin: 14px 0 10px; padding: 10px 14px; border: 1px solid var(--ask-active); border-radius: 12px; background: #f3f6ff; color: var(--ask-deep); font: 700 14px/1.2 var(--font-body); text-align: left; cursor: pointer; }
+.ask-help-tour:hover { background: var(--ask-active); }
+.ask-help-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ask-help-list > li { border: 1px solid var(--ask-line); border-radius: 12px; overflow: hidden; }
+.ask-help-list > li.open { border-color: #c9d6f5; }
+.ask-help-list > li > button { width: 100%; display: flex; justify-content: space-between; gap: 10px; padding: 11px 14px; border: 0; background: #fff; color: var(--ask-ink); font: 600 14px/1.35 var(--font-body); text-align: left; cursor: pointer; }
+.ask-help-list > li > button:hover { background: #f8faff; }
+.ask-help-body { padding: 0 14px 12px; font-size: 13.5px; line-height: 1.55; color: var(--ask-text); }
+.ask-help-body ol { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 4px; }
+.ask-help-go { font-weight: 700; color: var(--ask-blue); text-decoration: none; }
+.ask-help-foot { margin: 14px 0 0; font-size: 12.5px; color: var(--ask-muted); }
+.ask-help-foot a { color: var(--ask-blue); }
+
+.ask-tour { position: fixed; inset: 0; z-index: 1000; }
+.ask-tour-dim { position: absolute; inset: 0; background: rgba(15, 23, 42, .55); }
+.ask-tour-spot { position: fixed; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(15, 23, 42, .55), 0 0 0 3px #fff, 0 0 0 6px rgba(28, 151, 221, .7); transition: all .25s ease; pointer-events: none; }
+.ask-tour-card { position: fixed; width: min(340px, calc(100vw - 32px)); padding: 18px 18px 14px; border-radius: 16px; background: #fff; color: var(--ask-ink); box-shadow: 0 30px 60px -20px rgba(15, 23, 42, .5); }
+.ask-tour-count { display: block; margin-bottom: 6px; font: 700 11.5px/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--ask-sky); }
+.ask-tour-card b { display: block; font-size: 17px; line-height: 1.3; }
+.ask-tour-card p { margin: 8px 0 14px; font-size: 14px; line-height: 1.55; color: var(--ask-text); }
+.ask-tour-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ask-tour-actions > span { display: flex; gap: 8px; }
+.ask-tour-actions button { height: 36px; padding: 0 14px; border-radius: 10px; font: 700 13.5px/1 var(--font-body); cursor: pointer; }
+.ask-tour-skip { border: 0; background: none; color: var(--ask-muted); padding: 0 4px !important; }
+.ask-tour-back { border: 1px solid var(--ask-line); background: #fff; color: var(--ask-ink); }
+.ask-tour-next { border: 0; background: var(--ask-grad); color: #fff; }
+@media (max-width: 640px) {
+  .ask-help-btn { right: 12px; bottom: 40px; height: 40px; }
+  .ask-help-panel { right: 12px; bottom: 88px; }
+}
+@media (prefers-reduced-motion: reduce) { .ask-tour-spot { transition: none; } }

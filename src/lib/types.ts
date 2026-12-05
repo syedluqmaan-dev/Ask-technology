@@ -48,6 +48,8 @@ export type Product = {
   tags?: string[];
   /** Page heading and text under it, when they should differ from the product name and headline. */
   heroTitle?: string;
+  /** Words of the heading shown in the blue gradient. */
+  heroAccent?: string;
   heroText?: string;
   /**
    * Each problem has a short text, a "without a system" / "with TARGET 360" contrast, or both.
@@ -160,6 +162,8 @@ export type CaseStudy = {
   category: string;
   date: string;
   image: string;
+  /** Smaller copy of the image for list cards. */
+  cardImage?: string;
   location?: string;
   about: string;
   challenges: string[];
@@ -180,6 +184,8 @@ export type Post = {
   updated?: string;
   author: string;
   image?: string;
+  /** Smaller copy of the image for list cards. */
+  cardImage?: string;
   imageAlt?: string;
   body: Rich;
   faqs?: Faq[];

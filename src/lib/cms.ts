@@ -101,6 +101,14 @@ const media = (v: unknown, fb = ""): string => {
   }
   return fb;
 };
+/** The 900px "card" size of an uploaded image, for list cards. Falls back to the full image. */
+const mediaCard = (v: unknown): string | undefined => {
+  if (v && typeof v === "object") {
+    const u = (v as { sizes?: { card?: { url?: string } } }).sizes?.card?.url;
+    if (u) return rel(u);
+  }
+  return undefined;
+};
 const mediaAlt = (v: unknown, fb = "") => (v && typeof v === "object" ? str((v as { alt?: string }).alt, fb) : fb);
 const slugOf = (v: unknown) => (v && typeof v === "object" ? str((v as { slug?: string }).slug) : "");
 const slugs = (v: unknown) => (Array.isArray(v) ? v.map(slugOf).filter(Boolean) : []);
@@ -153,6 +161,7 @@ function productSections(d: Doc): Partial<Product> {
   const tags = lines(d.tags);
   if (tags.length) out.tags = tags;
   if (str(d.heroTitle)) out.heroTitle = str(d.heroTitle);
+  if (str(d.heroAccent)) out.heroAccent = str(d.heroAccent);
   const keyFeatures = Array.isArray(d.keyFeatures) ? d.keyFeatures.map((k: Doc) => ({ title: str(k.title), image: media(k.image) })).filter((k: { title: string; image: string }) => k.title && k.image) : [];
   if (keyFeatures.length) out.keyFeatures = keyFeatures;
   const brochure = rel((d.brochure && typeof d.brochure === "object" ? str(d.brochure.url) : "") || str(d.brochureUrl));
@@ -228,7 +237,7 @@ const mapCity = (d: Doc): City => ({
 
 const mapCase = (d: Doc): CaseStudy => ({
   slug: d.slug, legacyId: d.legacyId ?? undefined, client: str(d.client), title: str(d.title), product: slugOf(d.product), productLabel: str(d.productLabel),
-  category: str(d.category), date: date(d.date), image: media(d.image, str(d.imagePath)), location: str(d.location) || undefined, about: str(d.about),
+  category: str(d.category), date: date(d.date), image: media(d.image, str(d.imagePath)), cardImage: mediaCard(d.image), location: str(d.location) || undefined, about: str(d.about),
   challenges: lines(d.challenges), impact: lines(d.impact),
   results: Array.isArray(d.results) && d.results.length ? d.results.map((r: Doc) => ({ value: str(r.value), label: str(r.label) })) : undefined,
   featured: !!d.featured, seo: seo(d.seo),
@@ -239,7 +248,7 @@ const mapPost = (d: Doc): Post => {
   return {
     slug: d.slug, legacyId: d.legacyId ?? undefined, title: str(d.title), excerpt: str(d.excerpt), category: str(cat?.name, "Articles"), categorySlug: str(cat?.slug, ""),
     date: date(d.date), updated: date(d.updated) || undefined, author: str(d.author, "ASK Technology"),
-    image: media(d.image) || undefined, imageAlt: mediaAlt(d.image), body: { lexical: d.body },
+    image: media(d.image) || undefined, cardImage: mediaCard(d.image), imageAlt: mediaAlt(d.image), body: { lexical: d.body },
     faqs: faqs(d.faqs), readMinutes: readMinutes(d.body), seo: seo(d.seo),
   };
 };

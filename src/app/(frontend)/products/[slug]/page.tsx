@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LeadForm } from "@/components/LeadForm";
 import { Reveal } from "@/components/Reveal";
-import { Crumbs, FaqSection } from "@/components/ui";
+import { Accent, Crumbs, FaqSection, splitHeading } from "@/components/ui";
 import { Arrow, Check, Icon } from "@/components/Icon";
 
 import { JsonLd } from "@/components/JsonLd";
@@ -61,6 +61,8 @@ export default async function ProductPage({ params }: Props) {
     brochureUrl: cms.brochureUrl || s.productBrochure,
   };
   const heading = p.heroTitle || p.name;
+  // "Name – sentence": the name on its own big line, the sentence smaller under it (same as the home page).
+  const lines = splitHeading(heading);
 
   return (
     <>
@@ -70,7 +72,15 @@ export default async function ProductPage({ params }: Props) {
           <div className="split wide-r">
             <div>
               <p className="eyebrow">{p.brand}</p>
-              <h1 className="h1" style={{ fontSize: heading.length > 40 ? "clamp(30px,3.4vw,46px)" : "clamp(34px,4.4vw,56px)" }}>{heading}</h1>
+              {lines ? (
+                <h1 className="h1 h1-split">
+                  <span className="h1-brand"><Accent text={lines[0]} accent={p.heroAccent} /></span>
+                  <span className="sr-only"> – </span>
+                  <span className="h1-sub"><Accent text={lines[1]} accent={p.heroAccent} /></span>
+                </h1>
+              ) : (
+                <h1 className="h1" style={{ fontSize: heading.length > 40 ? "clamp(30px,3.4vw,46px)" : "clamp(34px,4.4vw,56px)" }}><Accent text={heading} accent={p.heroAccent} /></h1>
+              )}
               {p.heroText && <p className="lead" style={{ marginTop: 18 }}>{p.heroText}</p>}
               <div className="btn-row" style={{ marginTop: 30 }}>
                 <Link className="btn btn-primary" href={`/book-a-demo?product=${p.slug}`}>Book demo <Arrow /></Link>

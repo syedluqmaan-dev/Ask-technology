@@ -16,6 +16,7 @@ export function Brochure({ title, text, url }: { title: string; text: string; ur
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
     if (!data.name?.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email || "")) return setError("Enter your name and a valid work email.");
+    if ((data.company || "").trim().length < 2) return setError("Enter your company name.");
     if (!data.consent) return setError("Tick the box so we can send you the brochure.");
     setError("");
     setState("sending");
@@ -53,6 +54,7 @@ export function Brochure({ title, text, url }: { title: string; text: string; ur
             <form className="brochure-form" onSubmit={submit} noValidate>
               <label className="fld"><span>Name <span className="req" aria-hidden="true">*</span></span><input name="name" autoComplete="name" required /></label>
               <label className="fld"><span>Work email <span className="req" aria-hidden="true">*</span></span><input name="email" type="email" autoComplete="email" required /></label>
+              <label className="fld full"><span>Company <span className="req" aria-hidden="true">*</span></span><input name="company" autoComplete="organization" required /></label>
               <div className="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
               <label className="fld-check full">
                 <input type="checkbox" name="consent" value="yes" />
