@@ -2388,7 +2388,7 @@ export interface HomePage {
     href: string;
   };
   /**
-   * Keep the main keyword, “garment ERP software”, in this heading.
+   * Keep the main keyword, “garment ERP software”, in this heading. Put a dash with spaces ( – ) after the product name to show the name on its own big line and the rest as a smaller sentence under it, e.g. Target 360° ERP – A Complete AI-Powered ERP Solution for Apparel Manufacturers.
    */
   heroTitle: string;
   /**

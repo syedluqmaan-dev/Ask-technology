@@ -31,7 +31,7 @@ export const HomePage = page("home-page", "Home page", [
         label: "Hero",
         fields: [
           link("heroPill", "Announcement pill"),
-          { name: "heroTitle", type: "text", required: true, label: "Main heading (H1)", admin: { description: "Keep the main keyword, “garment ERP software”, in this heading." } },
+          { name: "heroTitle", type: "text", required: true, label: "Main heading (H1)", admin: { description: "Keep the main keyword, “garment ERP software”, in this heading. Put a dash with spaces ( – ) after the product name to show the name on its own big line and the rest as a smaller sentence under it, e.g. Target 360° ERP – A Complete AI-Powered ERP Solution for Apparel Manufacturers." } },
           { name: "heroAccent", type: "text", label: "Gradient words in the heading", admin: { description: "Copy the exact words from the heading that should show in blue, e.g. “from enquiry to shipment”." } },
           { name: "heroLead", type: "textarea", required: true },
           linesField("heroPoints", "Timeline under the hero (one per line)", "Shown as the animated timeline below the hero, in order. 2 to 6 short items."),

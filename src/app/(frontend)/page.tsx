@@ -38,6 +38,9 @@ export default async function HomePage() {
   // The timeline under the hero shows the hero ticks (CMS → Home page → Ticks under the buttons), in order.
   const stages = h.heroPoints.length >= 2 ? h.heroPoints.slice(0, 6) : LIFECYCLE;
   const logo = logoLookup(clients);
+  // A dash between the product name and the sentence splits the hero heading into two lines.
+  const dash = h.heroTitle.match(/\s+[–—-]\s+/);
+  const heroLines = dash && dash.index ? [h.heroTitle.slice(0, dash.index), h.heroTitle.slice(dash.index + dash[0].length)] as const : null;
   // Numbers under the client logos: Home page in the CMS, else Site settings → Headline numbers.
   const stats = h.stats.length ? h.stats : s.stats;
   const youtube = h.testimonialsLink.url || s.social.find((x) => x.label === "YouTube")?.url || "";
@@ -51,7 +54,16 @@ export default async function HomePage() {
         <div className="wrap hero-grid">
           <div>
             <Link className="pill" href={h.heroPill.href}><span>New</span>{h.heroPill.label} <Arrow /></Link>
-            <h1 className={`h1${h.heroTitle.length > 80 ? " long xlong" : h.heroTitle.length > 48 ? " long" : ""}`}><Accent text={h.heroTitle} accent={h.heroAccent} /></h1>
+            {/* "Product name – sentence": the name on its own big line, the sentence on a smaller line under it, both in the H1. */}
+            {heroLines ? (
+              <h1 className="h1 h1-split">
+                <span className="h1-brand"><Accent text={heroLines[0]} accent={h.heroAccent} /></span>
+                <span className="sr-only"> – </span>
+                <span className="h1-sub"><Accent text={heroLines[1]} accent={h.heroAccent} /></span>
+              </h1>
+            ) : (
+              <h1 className={`h1${h.heroTitle.length > 80 ? " long xlong" : h.heroTitle.length > 48 ? " long" : ""}`}><Accent text={h.heroTitle} accent={h.heroAccent} /></h1>
+            )}
             <p className="lead">{h.heroLead}</p>
             <div className="btn-row" style={{ marginTop: 36 }}>
               <Link className="btn btn-primary" href={h.heroPrimary.href}>{h.heroPrimary.label} <Arrow /></Link>
