@@ -112,6 +112,17 @@ export default buildConfig({
   ],
   globals: [HomePage, AboutPage, AIPage, CareersPage, PartnerPage, ContactPage, DemoPage, SiteSettings, Navigation],
   editor: lexicalEditor(),
+  // Scheduled publishing (Articles, Customer stories). The schedule is kept in the database; netlify/functions/run-scheduled.mts
+  // calls /api/payload-jobs/run every 5 minutes with CRON_SECRET, and a signed-in editor may also run it.
+  jobs: {
+    access: {
+      run: ({ req }) => {
+        const secret = process.env.CRON_SECRET;
+        if (secret && req.headers.get("authorization") === `Bearer ${secret}`) return true;
+        return Boolean(req.user);
+      },
+    },
+  },
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URI || "", max: Number(process.env.DATABASE_POOL_MAX || 5) },
     // Schema changes only through reviewed migrations (npm run migrate:create, npm run migrate).

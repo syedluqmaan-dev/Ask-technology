@@ -5,12 +5,17 @@ import { afterChangeRefresh, afterDeleteRefresh } from "../hooks";
 import { pathFor } from "../paths";
 
 const drafts = { drafts: { autosave: { interval: 1500 } }, maxPerDoc: 25 } as const;
+/**
+ * Drafts plus "Schedule publish" beside the Publish button: pick a date and time and the CMS publishes
+ * (or unpublishes) by itself. The queued job is run every few minutes by netlify/functions/run-scheduled.mts.
+ */
+const scheduledDrafts = { drafts: { autosave: { interval: 1500 }, schedulePublish: true }, maxPerDoc: 25 } as const;
 
 /** Shared settings for a publishable content collection. */
-function content(slug: string, mod: Module, rest: Omit<CollectionConfig, "slug">): CollectionConfig {
+function content(slug: string, mod: Module, rest: Omit<CollectionConfig, "slug">, opts: { schedule?: boolean } = {}): CollectionConfig {
   return {
     slug,
-    versions: drafts,
+    versions: opts.schedule ? scheduledDrafts : drafts,
     access: { read: publishedOrEditor(mod), create: canEdit(mod), update: canEdit(mod), delete: canEdit(mod) },
     hooks: { afterChange: [afterChangeRefresh((d) => pathFor(slug, d))], afterDelete: [afterDeleteRefresh] },
     ...rest,
@@ -356,7 +361,7 @@ export const CaseStudies = content("case-studies", "customers", {
     { type: "row", fields: [{ name: "client", type: "text", required: true }, { name: "location", type: "text" }, { name: "date", type: "date", required: true }] },
     { name: "title", type: "text", required: true },
     { type: "row", fields: [{ name: "product", type: "relationship", relationTo: "products" }, { name: "productLabel", type: "text", label: "Product name as shown" }, { name: "category", type: "text" }] },
-    { name: "image", type: "upload", relationTo: "media" },
+    { name: "image", type: "upload", relationTo: "media", label: "Card and cover image", admin: { description: "Shown on the customer story cards (home page and Customer stories) and at the top of the story. Any shape works: the whole picture is shown on the cards, never cropped. Best: a wide picture about 1200 × 630 px (JPG, PNG or WebP, under 8 MB)." } },
     { name: "imagePath", type: "text", admin: { description: "Used only if no image is uploaded." } },
     { name: "about", type: "textarea", required: true },
     linesField("challenges", "Challenges"),
@@ -367,7 +372,7 @@ export const CaseStudies = content("case-studies", "customers", {
     seoGroup(),
     slugField("title"),
   ],
-});
+}, { schedule: true });
 
 export const Clients = content("clients", "customers", {
   labels: { singular: "Client logo", plural: "Client logos" },
@@ -405,7 +410,7 @@ export const Posts = content("posts", "blog", {
           fields: [
             { name: "title", type: "text", required: true, label: "Title (H1)" },
             { name: "excerpt", type: "textarea", required: true, admin: { description: "Two sentences shown on article cards and used as the default meta description." } },
-            { name: "image", type: "upload", relationTo: "media", label: "Cover image" },
+            { name: "image", type: "upload", relationTo: "media", label: "Cover image", admin: { description: "Shown on the Insights cards and at the top of the article. Any shape works: the whole picture is shown on the cards, never cropped. Best: a wide picture about 1200 × 630 px (JPG, PNG or WebP, under 8 MB)." } },
             { name: "body", type: "richText", required: true },
             faqsField("faqs", "FAQs at the end of the article"),
           ],
@@ -420,7 +425,7 @@ export const Posts = content("posts", "blog", {
     { name: "author", type: "text", defaultValue: "ASK Technology", admin: { position: "sidebar" } },
     { name: "legacyId", type: "number", index: true, admin: { position: "sidebar", description: "ID on the old asktek.net (/blog-details?id=…)." } },
   ],
-});
+}, { schedule: true });
 
 export const Glossary = content("glossary", "glossary", {
   labels: { singular: "Glossary term", plural: "Glossary" },

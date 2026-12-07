@@ -14,9 +14,10 @@ const legal = [
   { label: "Privacy policy", href: "/privacy-policy" },
   { label: "Terms", href: "/terms" },
   { label: "Cookies", href: "/cookie-policy" },
-  { label: "Disclaimer", href: "/disclaimer" },
-  { label: "Security", href: "/security" },
-  { label: "Accessibility", href: "/accessibility" },
+  // Hidden on phones to keep the footer short. Still linked on tablets and desktops.
+  { label: "Disclaimer", href: "/disclaimer", desktopOnly: true },
+  { label: "Security", href: "/security", desktopOnly: true },
+  { label: "Accessibility", href: "/accessibility", desktopOnly: true },
   { label: "Grievance officer", href: "/grievance-officer" },
 ];
 
@@ -114,7 +115,7 @@ export function Footer({ s, columns }: { s: Settings; columns: Col[] }) {
               <a className="foot-credit" href="https://www.ariartech.com/" target="_blank" rel="noopener">Developed by <b>Ariar Technology</b></a>
             </span>
             <span className="foot-legal">
-              {legal.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+              {legal.map((l) => <Link key={l.href} href={l.href} className={"desktopOnly" in l ? "foot-desk" : undefined}>{l.label}</Link>)}
               <CookieSettingsLink />
             </span>
           </div>

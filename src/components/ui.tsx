@@ -164,14 +164,25 @@ export const logoLookup = (clients: Client[]) => {
   return (name: string) => m.get(name.toLowerCase());
 };
 
+/**
+ * Card picture for customer stories and articles. Uploaded pictures come in any shape (wide banners, 4:3 photos),
+ * so the whole picture is shown, never cropped, and a soft blurred copy of it fills the rest of the box.
+ * Without a picture, the label shows on a soft gradient so the box is never empty.
+ */
+function CardCover({ src, label }: { src?: string; label: string }) {
+  return (
+    <div className={`cover${src ? " has-img" : ""}`} data-client={label} style={src ? ({ "--cover": `url("${src}")` } as React.CSSProperties) : undefined}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {src && <img src={src} alt="" loading="lazy" decoding="async" />}
+    </div>
+  );
+}
+
 export function CaseCard({ c, logo }: { c: CaseStudy; logo?: string }) {
   return (
     <Link className="card case" href={`/case-studies/${c.slug}`}>
       {/* Branded placeholder (client name on a soft gradient) sits under the photo, so a missing image never leaves an empty box. */}
-      <div className="cover" data-client={c.client}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {(c.cardImage || c.image) && <img src={c.cardImage || c.image} alt="" loading="lazy" decoding="async" />}
-      </div>
+      <CardCover src={c.cardImage || c.image} label={c.client} />
       <div className="body-pad">
         <div className="meta"><span className="badge">{c.productLabel}</span>{c.location && <span className="small">{c.location}</span>}</div>
         <h3>{c.title}</h3>
@@ -198,10 +209,7 @@ export const postSummary = ({ slug, title, category, date, image, cardImage }: P
 export function PostCard({ p }: { p: PostSummary }) {
   return (
     <Link className="card case post-card" href={`/insights/${p.slug}`}>
-      <div className="cover" data-client={p.category}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {(p.cardImage || p.image) && <img src={p.cardImage || p.image} alt="" loading="lazy" decoding="async" />}
-      </div>
+      <CardCover src={p.cardImage || p.image} label={p.category} />
       <div className="body-pad">
         <div className="meta">
           <span className="badge">{p.category}</span>

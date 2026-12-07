@@ -882,6 +882,10 @@ html, body { overflow-x: clip; }
 .case .cover { position: relative; background: linear-gradient(135deg, #e7effc 0%, #d6e6fa 55%, #cfe3f7 100%); }
 .case .cover::before { content: attr(data-client); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; font-family: var(--font-head); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--deep); opacity: .75; }
 .case .cover img { position: relative; z-index: 1; display: block; }
+.case .cover.has-img::before { display: none; }
+/* Whole picture, never cropped: the picture fits inside the box and a blurred copy of it fills the space around it. */
+.case .cover.has-img::after { content: ""; position: absolute; inset: -24px; background: var(--cover) center / cover no-repeat; filter: blur(18px) saturate(1.1); opacity: .55; }
+.case .cover.has-img img { object-fit: contain; }
 /* AI section: give the feature list more room than the chat card */
 .split.ai-split { grid-template-columns: 1.05fr .95fr; }
 /* Phone: business-type tabs split the width evenly instead of running off screen */
@@ -1228,6 +1232,34 @@ html, body { overflow-x: clip; }
 .site-footer .foot-credit { display: inline; margin: 0 0 0 10px; padding: 0 0 0 10px; border: 0; border-left: 1px solid var(--line-2); font-size: 12px; letter-spacing: 0; text-align: left; color: var(--muted); opacity: .75; }
 .site-footer .foot-credit:hover { color: var(--deep); opacity: 1; }
 @media (max-width: 640px) { .site-footer .foot-credit { display: block; margin: 6px 0 0; padding: 0; border-left: 0; } }
+
+/* ============ Footer on phones: one left edge, even rhythm, only the links people use ============
+   Hidden on phones only (still in the footer on tablets and desktops):
+   - Leadership and Engagement model: sections of the About page, reached from About us.
+   - Garment glossary: reached from Insights.
+   - Book a demo and Contact us: always on screen in the header and the WhatsApp button.
+   - Disclaimer, Security, Accessibility: marked .foot-desk in Footer.tsx. */
+@media (max-width: 640px) {
+  .site-footer { padding: 44px 0 20px; }
+  .foot-grid.three { gap: 32px 20px; }
+  .foot-grid > div:first-child p { margin: 16px 0 14px !important; max-width: none !important; font-size: 14.5px; line-height: 1.6 !important; }
+  .site-footer address { font-size: 14.5px; line-height: 1.7; }
+  .socials { margin-top: 16px; }
+  .site-footer nav h2 { margin-bottom: 14px; font-size: 12px; }
+  .site-footer nav ul { gap: 11px; }
+  .site-footer nav li a { font-size: 14.5px; }
+  .site-footer nav li:has(> a[href="/about#leadership"]),
+  .site-footer nav li:has(> a[href="/about#engagement"]),
+  .site-footer nav li:has(> a[href="/glossary"]),
+  .site-footer nav li:has(> a[href="/book-a-demo"]),
+  .site-footer nav li:has(> a[href="/contact"]),
+  .foot-legal .foot-desk { display: none; }
+  .foot-countries { margin-top: 32px; }
+  .foot-bottom { padding-top: 18px; gap: 14px; font-size: 13px; }
+  .foot-bottom > * { width: 100%; }
+  .foot-legal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 20px; }
+  .foot-legal a, .foot-legal button { font-size: 13px; text-align: left; }
+}
 
 /* ============ Contact: locations map (light theme, brand blues) ============ */
 .locmap { margin-top: 96px; padding: 56px 48px 40px; border-radius: 28px; background: radial-gradient(800px 360px at 70% 0%, #e3effd 0%, transparent 70%), linear-gradient(180deg, #f6faff 0%, #fff 100%); border: 1px solid var(--line); }
