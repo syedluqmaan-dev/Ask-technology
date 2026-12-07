@@ -235,7 +235,7 @@ export const SiteSettings: GlobalConfig = {
             { type: "row", fields: [{ name: "name", type: "text", required: true }, { name: "legalName", type: "text" }] },
             { name: "tagline", type: "text" },
             { name: "description", type: "textarea", admin: { description: "Default description for search engines and AI assistants." } },
-            { name: "footerAbout", type: "textarea" },
+            { name: "footerAbout", type: "textarea", label: "Footer about", admin: { description: "Shown under the logo in the footer. Each line shows on its own line, and the first line is bold, like the home page hero. For example: Target 360° ERP ⏎ A Complete AI-Powered ERP Solution for Apparel Manufacturers ⏎ one more short sentence." } },
             { name: "company", type: "group", label: "Registration details (used in legal pages)", fields: [{ name: "registeredName", type: "text" }, { type: "row", fields: [{ name: "cin", type: "text", label: "CIN / LLPIN" }, { name: "gstin", type: "text", label: "GSTIN" }] }] },
             { name: "stats", type: "array", label: "Headline numbers", maxRows: 4, admin: { description: "Used on the About page, and on the home page when Home page → Hero → Numbers under the client logos is empty." }, fields: [{ type: "row", fields: [{ name: "value", type: "text", required: true }, { name: "label", type: "text", required: true }] }] },
           ],

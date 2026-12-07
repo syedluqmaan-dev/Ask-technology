@@ -44,6 +44,27 @@ export function DemoBand({
   );
 }
 
+/**
+ * Footer about text from the CMS. Each line shows on its own line and the first line is bold, like the home hero
+ * (Target 360° ERP, then the one-line promise). "AI-powered" never breaks at its hyphen.
+ */
+/** Keeps hyphenated words such as "AI-Powered" on one line. */
+const keepHyphens = (line: string) =>
+  line.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className="nowrap">{part}</span> : part));
+
+function FooterAbout({ text }: { text: string }) {
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (!lines.length) return null;
+  const [title, lead, ...rest] = lines.length > 1 ? lines : ["", ...lines];
+  return (
+    <p className="foot-about">
+      {title && <strong className="foot-about-title">{keepHyphens(title)}</strong>}
+      {lead && <span className="foot-about-lead">{keepHyphens(lead)}</span>}
+      {rest.map((l) => <span key={l}>{keepHyphens(l)}</span>)}
+    </p>
+  );
+}
+
 export function Footer({ s, columns }: { s: Settings; columns: Col[] }) {
   const a = s.address;
   return (
@@ -53,7 +74,7 @@ export function Footer({ s, columns }: { s: Settings; columns: Col[] }) {
           <div className={`foot-grid${columns.length === 3 ? " three" : ""}`} style={columns.length !== 3 ? { gridTemplateColumns: `1.3fr repeat(${columns.length}, 1fr)` } : undefined}>
             <div>
               <Logo id="ft" />
-              <p style={{ margin: "22px 0 20px", maxWidth: 360, lineHeight: 1.65 }}>{s.footerAbout}</p>
+              <FooterAbout text={s.footerAbout} />
               <address>
                 {/* Client asked for city and state only here. The full address stays on the Contact page and in structured data for Google. */}
                 {[a.city, a.region].filter(Boolean).join(", ")}

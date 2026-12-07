@@ -3258,6 +3258,9 @@ export interface SiteSetting {
    * Default description for search engines and AI assistants.
    */
   description?: string | null;
+  /**
+   * Shown under the logo in the footer. Each line shows on its own line, and the first line is bold, like the home page hero. For example: Target 360° ERP ⏎ A Complete AI-Powered ERP Solution for Apparel Manufacturers ⏎ one more short sentence.
+   */
   footerAbout?: string | null;
   company?: {
     registeredName?: string | null;
