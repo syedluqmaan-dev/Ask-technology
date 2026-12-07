@@ -43,7 +43,7 @@ export const settings: Settings = {
     { label: "Instagram", url: "https://www.instagram.com/targetbyasktek" },
   ],
   footerAbout:
-    "Target 360° ERP\nA Complete AI-Powered ERP Solution for Apparel Manufacturers\nFor manufacturers, exporters, buying houses and fashion brands, from enquiry to shipment.",
+    "ASK Technology builds Target 360°,\nthe AI-powered ERP for garment manufacturers, exporters, buying houses and fashion brands. One complete enterprise solution, from enquiry to shipment.",
   footerCountries: [
     { label: "UK", href: "/locations/united-kingdom" },
     { label: "BANGLADESH", href: "/locations/bangladesh" },

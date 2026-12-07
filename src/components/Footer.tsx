@@ -45,21 +45,25 @@ export function DemoBand({
 }
 
 /**
- * Footer about text from the CMS. Each line shows on its own line and the first line is bold, like the home hero
- * (Target 360° ERP, then the one-line promise). "AI-powered" never breaks at its hyphen.
+ * Footer about text from the CMS. The first line is bold, the rest is normal text, each CMS line on its own line.
+ * Text written as one line breaks after its first comma: "ASK Technology builds Target 360°," then
+ * "the AI-powered ERP for …" on the next line. "AI-powered" never breaks at its hyphen.
  */
-/** Keeps hyphenated words such as "AI-Powered" on one line. */
+/** Keeps hyphenated words such as "AI-powered" on one line. */
 const keepHyphens = (line: string) =>
   line.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className="nowrap">{part}</span> : part));
 
 function FooterAbout({ text }: { text: string }) {
-  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  let lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (lines.length === 1) {
+    const i = lines[0].indexOf(", ");
+    if (i > 0) lines = [lines[0].slice(0, i + 1), lines[0].slice(i + 2)];
+  }
   if (!lines.length) return null;
-  const [title, lead, ...rest] = lines.length > 1 ? lines : ["", ...lines];
+  const [title, ...rest] = lines;
   return (
     <p className="foot-about">
-      {title && <strong className="foot-about-title">{keepHyphens(title)}</strong>}
-      {lead && <span className="foot-about-lead">{keepHyphens(lead)}</span>}
+      <strong className="foot-about-title">{keepHyphens(title)}</strong>
       {rest.map((l) => <span key={l}>{keepHyphens(l)}</span>)}
     </p>
   );

@@ -3259,7 +3259,7 @@ export interface SiteSetting {
    */
   description?: string | null;
   /**
-   * Shown under the logo in the footer. Each line shows on its own line, and the first line is bold, like the home page hero. For example: Target 360° ERP ⏎ A Complete AI-Powered ERP Solution for Apparel Manufacturers ⏎ one more short sentence.
+   * Shown under the logo in the footer. The first line is bold and each line shows on its own line. Written as one line, it breaks after the first comma, e.g. “ASK Technology builds Target 360°,” then “the AI-powered ERP for …” on the next line.
    */
   footerAbout?: string | null;
   company?: {
