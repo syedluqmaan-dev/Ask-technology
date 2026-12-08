@@ -189,7 +189,8 @@ export function Lightbox() {
 
   if (!open || !item) return null;
   return (
-    <div className="lb" role="dialog" aria-modal="true" aria-label={`Image preview: ${item.caption}`}>
+    // No download in the preview (client request): no "open full size" link, no right-click "Save image as", no dragging the picture out.
+    <div className="lb" role="dialog" aria-modal="true" aria-label={`Image preview: ${item.caption}`} onContextMenu={(e) => e.preventDefault()}>
       <div className="lb-bar">
         <p className="lb-cap">
           {items.length > 1 && <span className="lb-count">{index + 1} / {items.length}</span>}
@@ -199,7 +200,6 @@ export function Lightbox() {
           <button type="button" onClick={() => zoomTo(scale - 0.5)} disabled={scale <= MIN} aria-label="Zoom out"><Svg d="M5 12h14" /></button>
           <button type="button" className="lb-pct" onClick={reset} aria-label="Fit to screen" title="Fit to screen">{Math.round(scale * 100)}%</button>
           <button type="button" onClick={() => zoomTo(scale + 0.5)} disabled={scale >= MAX} aria-label="Zoom in"><Svg d="M12 5v14M5 12h14" /></button>
-          <a href={item.full} target="_blank" rel="noopener" aria-label="Open full size in a new tab" title="Open full size"><Svg d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></a>
           <button type="button" ref={closeBtn} onClick={close} aria-label="Close preview"><Svg d="M6 6l12 12M18 6 6 18" /></button>
         </div>
       </div>

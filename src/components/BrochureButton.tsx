@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 import { getAttribution, trackLead } from "./Consent";
 import { Turnstile } from "./Turnstile";
+import { CountryCity } from "./CountryCity";
 
 const Download = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
@@ -35,6 +36,8 @@ export function BrochureButton({ url, product, className = "btn btn-ghost" }: { 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email || "")) return setError("Enter a valid work email.");
     if (!/^[+\d][\d\s()-]{6,19}$/.test((data.phone || "").trim())) return setError("Enter a valid phone number.");
     if ((data.company || "").trim().length < 2) return setError("Enter your company name.");
+    if (!data.country?.trim()) return setError("Choose your country.");
+    if ((data.city || "").trim().length < 2) return setError("Choose or type your city.");
     if (!data.consent) return setError("Tick the box so we can send you the brochure.");
     setError("");
     setState("sending");
@@ -83,6 +86,7 @@ export function BrochureButton({ url, product, className = "btn btn-ghost" }: { 
                   <label className="fld"><span>Work email <span className="req" aria-hidden="true">*</span></span><input name="email" type="email" autoComplete="email" required /></label>
                   <label className="fld"><span>Phone <span className="req" aria-hidden="true">*</span></span><input name="phone" type="tel" autoComplete="tel" required /></label>
                   <label className="fld"><span>Company <span className="req" aria-hidden="true">*</span></span><input name="company" autoComplete="organization" required /></label>
+                  <CountryCity />
                   <div className="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
                   <label className="fld-check full">
                     <input type="checkbox" name="consent" value="yes" />

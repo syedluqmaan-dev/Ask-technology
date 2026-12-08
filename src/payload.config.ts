@@ -2,7 +2,9 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { buildConfig } from "payload";
 import { postgresAdapter } from "@payloadcms/db-postgres";
-import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import { FixedToolbarFeature, TextStateFeature, lexicalEditor } from "@payloadcms/richtext-lexical";
+import { TEXT_STATE } from "./lib/textStyles";
+import { withLineBreaks } from "./cms/lineBreaks";
 import { s3Storage } from "@payloadcms/storage-s3";
 import { resendAdapter } from "@payloadcms/email-resend";
 import sharp from "sharp";
@@ -104,14 +106,18 @@ export default buildConfig({
   },
   collections: [
     // Website content
-    Products, Solutions, Industries, Countries, Cities, CaseStudies, Clients, Testimonials, Posts, Categories, Glossary, Jobs, Legal,
+    ...[Products, Solutions, Industries, Countries, Cities, CaseStudies, Clients, Testimonials, Posts, Categories, Glossary, Jobs, Legal].map(withLineBreaks),
     // Leads (private)
     Leads, Bookings, JobApplications, Resumes,
     // Settings
     Media, Documents, Redirects, Users,
   ],
-  globals: [HomePage, AboutPage, AIPage, CareersPage, PartnerPage, ContactPage, DemoPage, SiteSettings, Navigation],
-  editor: lexicalEditor(),
+  globals: [HomePage, AboutPage, AIPage, CareersPage, PartnerPage, ContactPage, DemoPage, SiteSettings, Navigation].map(withLineBreaks),
+  // Rich text (Articles, Legal pages) edits like Word: a toolbar always on top with bold, italic, underline,
+  // headings, lists, links, alignment (left, centre, right, justify), and text size, font and colour.
+  editor: lexicalEditor({
+    features: ({ defaultFeatures }) => [...defaultFeatures, FixedToolbarFeature(), TextStateFeature({ state: TEXT_STATE as never })],
+  }),
   // Scheduled publishing (Articles, Customer stories). The schedule is kept in the database; netlify/functions/run-scheduled.mts
   // calls /api/payload-jobs/run every 5 minutes with CRON_SECRET, and a signed-in editor may also run it.
   jobs: {

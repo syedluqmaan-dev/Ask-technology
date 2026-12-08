@@ -200,15 +200,15 @@ export interface Product {
   audience: 'manufacturers' | 'buyingHouses';
   audienceLabel: string;
   /**
-   * Shown on product cards on the home page.
+   * Shown on product cards on the home page. Press Enter where the line should break on the website.
    */
   headline: string;
   /**
-   * Shown in menus and product lists.
+   * Shown in menus and product lists. Press Enter where the line should break on the website.
    */
   tagline: string;
   /**
-   * Optional. Leave empty to use the product name as the heading. Put a dash with spaces ( – ) after the name to show the name on its own big line and the rest as a smaller line under it, e.g. Target 360 HRMS – HR & Payroll Solutions.
+   * Optional. Leave empty to use the product name as the heading. Put a dash with spaces ( – ) after the name to show the name on its own big line and the rest as a smaller line under it, e.g. Target 360 HRMS – HR & Payroll Solutions. Press Enter where the line should break on the website.
    */
   heroTitle?: string | null;
   /**
@@ -224,8 +224,14 @@ export interface Product {
    */
   heroFlow?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
         title: string;
         highlight?: boolean | null;
+        /**
+         * Press Enter where the line should break on the website.
+         */
         text: string;
         id?: string | null;
       }[]
@@ -264,12 +270,16 @@ export interface Product {
    */
   highlights?: string | null;
   /**
-   * Optional. Default: “Everything <product> covers”.
+   * Optional. Default: “Everything <product> covers”. Press Enter where the line should break on the website.
    */
   featuresTitle?: string | null;
   featuresLead?: string | null;
   features?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
+        title: string;
         icon?:
           | (
               | 'order'
@@ -296,7 +306,6 @@ export interface Product {
               | 'store'
             )
           | null;
-        title: string;
         text: string;
         /**
          * Optional. Upload to replace the picture shown beside this area. Leave empty to keep the current picture.
@@ -306,11 +315,14 @@ export interface Product {
       }[]
     | null;
   /**
-   * Optional. Default: “One app for everyone on the floor”.
+   * Optional. Default: “One app for everyone on the floor”. Press Enter where the line should break on the website.
    */
   rolesTitle?: string | null;
   roles?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
         title: string;
         /**
          * One item per line.
@@ -320,12 +332,15 @@ export interface Product {
       }[]
     | null;
   /**
-   * Optional. When set, the benefits show near the top of the page under this heading.
+   * Optional. When set, the benefits show near the top of the page under this heading. Press Enter where the line should break on the website.
    */
   benefitsTitle?: string | null;
   benefitsLead?: string | null;
   benefits?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
         title: string;
         text?: string | null;
         /**
@@ -340,13 +355,16 @@ export interface Product {
    */
   keyFeatures?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
         title: string;
         image: number | Media;
         id?: string | null;
       }[]
     | null;
   /**
-   * Optional. When set, the steps show as a workflow near the top of the page under this heading.
+   * Optional. When set, the steps show as a workflow near the top of the page under this heading. Press Enter where the line should break on the website.
    */
   stepsTitle?: string | null;
   stepsLead?: string | null;
@@ -380,6 +398,9 @@ export interface Product {
    * One per line, e.g. Online, Offline, PDF reports.
    */
   tags?: string | null;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   problemsTitle?: string | null;
   problemsLead?: string | null;
   /**
@@ -387,30 +408,45 @@ export interface Product {
    */
   problems?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
         title: string;
         text?: string | null;
         without?: string | null;
         with?: string | null;
         /**
-         * Optional, e.g. “Live costing with markup control.” Shown in bold before the “With TARGET 360” text.
+         * Optional, e.g. “Live costing with markup control.” Shown in bold before the “With TARGET 360” text. Press Enter where the line should break on the website.
          */
         withTitle?: string | null;
         id?: string | null;
       }[]
     | null;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   quickStepsTitle?: string | null;
   quickStepsLead?: string | null;
   quickSteps?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
         title: string;
         text: string;
         id?: string | null;
       }[]
     | null;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   modesTitle?: string | null;
   modesLead?: string | null;
   modes?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
         title: string;
         /**
          * One item per line.
@@ -423,10 +459,16 @@ export interface Product {
    * One step per line, e.g. Inspect offline, Auto sync, Report online.
    */
   modesFlow?: string | null;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   reportsTitle?: string | null;
   reportsLead?: string | null;
   reports?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
         title: string;
         text: string;
         stats?:
@@ -449,11 +491,11 @@ export interface Product {
       }[]
     | null;
   /**
-   * For example: Figures shown are from sample data.
+   * For example: Figures shown are from sample data. Press Enter where the line should break on the website.
    */
   reportsNote?: string | null;
   /**
-   * e.g. TARGET 360 vs Excel and WhatsApp
+   * e.g. TARGET 360 vs Excel and WhatsApp Press Enter where the line should break on the website.
    */
   compareTitle?: string | null;
   /**
@@ -469,6 +511,9 @@ export interface Product {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   ctaTitle?: string | null;
   ctaText?: string | null;
   fit?: {
@@ -615,6 +660,10 @@ export interface Solution {
   problems?: string | null;
   capabilities?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
+        title: string;
         icon?:
           | (
               | 'order'
@@ -641,7 +690,6 @@ export interface Solution {
               | 'store'
             )
           | null;
-        title: string;
         text: string;
         id?: string | null;
       }[]
@@ -713,6 +761,10 @@ export interface Industry {
   intro: string;
   pains?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
+        title: string;
         icon?:
           | (
               | 'order'
@@ -739,7 +791,6 @@ export interface Industry {
               | 'store'
             )
           | null;
-        title: string;
         text: string;
         id?: string | null;
       }[]
@@ -812,6 +863,10 @@ export interface Country {
   industry: string;
   points?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
+        title: string;
         icon?:
           | (
               | 'order'
@@ -838,7 +893,6 @@ export interface Country {
               | 'store'
             )
           | null;
-        title: string;
         text: string;
         id?: string | null;
       }[]
@@ -1767,8 +1821,8 @@ export interface ProductsSelect<T extends boolean = true> {
   features?:
     | T
     | {
-        icon?: T;
         title?: T;
+        icon?: T;
         text?: T;
         image?: T;
         id?: T;
@@ -1913,8 +1967,8 @@ export interface SolutionsSelect<T extends boolean = true> {
   capabilities?:
     | T
     | {
-        icon?: T;
         title?: T;
+        icon?: T;
         text?: T;
         id?: T;
       };
@@ -1954,8 +2008,8 @@ export interface IndustriesSelect<T extends boolean = true> {
   pains?:
     | T
     | {
-        icon?: T;
         title?: T;
+        icon?: T;
         text?: T;
         id?: T;
       };
@@ -1997,8 +2051,8 @@ export interface CountriesSelect<T extends boolean = true> {
   points?:
     | T
     | {
-        icon?: T;
         title?: T;
+        icon?: T;
         text?: T;
         id?: T;
       };
@@ -2530,7 +2584,7 @@ export interface HomePage {
     href: string;
   };
   /**
-   * Keep the main keyword, “garment ERP software”, in this heading. Put a dash with spaces ( – ) after the product name to show the name on its own big line and the rest as a smaller sentence under it, e.g. Target 360° ERP – A Complete AI-Powered ERP Solution for Apparel Manufacturers.
+   * Keep the main keyword, “garment ERP software”, in this heading. Put a dash with spaces ( – ) after the product name to show the name on its own big line and the rest as a smaller sentence under it, e.g. Target 360° ERP – A Complete AI-Powered ERP Solution for Apparel Manufacturers. Press Enter where the line should break on the website.
    */
   heroTitle: string;
   /**
@@ -2551,9 +2605,12 @@ export interface HomePage {
     href: string;
   };
   /**
-   * Optional, e.g. “Prefer to talk? Call”. Shown under the hero buttons followed by the phone number from Site settings. Leave empty to hide.
+   * Optional, e.g. “Prefer to talk? Call”. Shown under the hero buttons followed by the phone number from Site settings. Leave empty to hide. Press Enter where the line should break on the website.
    */
   heroNote?: string | null;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   clientsTitle?: string | null;
   /**
    * e.g. 20+ / Years of IT solutions. 3 or 4 items. Leave empty to use Site settings → Company → Headline numbers.
@@ -2576,6 +2633,9 @@ export interface HomePage {
    * Shown before the video plays. 16:9, same first frame as the video.
    */
   heroPoster?: (number | null) | Media;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   problemTitle?: string | null;
   problemLead?: string | null;
   problemStages?:
@@ -2615,10 +2675,16 @@ export interface HomePage {
       }[]
     | null;
   /**
-   * Leads into the Target Suite, e.g. TARGET 360 joins every hand-off into one record.
+   * Leads into the Target Suite, e.g. TARGET 360 joins every hand-off into one record. Press Enter where the line should break on the website.
    */
   problemBridge?: string | null;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   routeEyebrow?: string | null;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   routeTitle: string;
   routeLead?: string | null;
   route?:
@@ -2628,11 +2694,11 @@ export interface HomePage {
          */
         stage: string;
         /**
-         * tag, swatch, factory, clock, shield…
+         * Shown on the card when the product has no logo (Products → Product logo). Click an icon to use it.
          */
         icon?: string | null;
         /**
-         * e.g. Win the order. Keep the margin.
+         * e.g. Win the order. Keep the margin. Press Enter where the line should break on the website.
          */
         headline?: string | null;
         /**
@@ -2649,15 +2715,21 @@ export interface HomePage {
    */
   across?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
         title: string;
         /**
          * e.g. /products/target-360-hrms
          */
         href: string;
         /**
-         * Used when the product has no logo
+         * Shown on the card when the product has no logo (Products → Product logo). Click an icon to use it.
          */
         icon?: string | null;
+        /**
+         * Press Enter where the line should break on the website.
+         */
         headline?: string | null;
         /**
          * e.g. Workforce
@@ -2667,15 +2739,28 @@ export interface HomePage {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   showcaseTitle?: string | null;
   showcaseLead?: string | null;
   showcaseImage?: (number | null) | Media;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   solutionsTitle?: string | null;
   solutionsLead?: string | null;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   aiTitle?: string | null;
   aiLead?: string | null;
   aiPoints?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
+        title: string;
         icon?:
           | (
               | 'order'
@@ -2702,7 +2787,6 @@ export interface HomePage {
               | 'store'
             )
           | null;
-        title: string;
         text: string;
         id?: string | null;
       }[]
@@ -2710,9 +2794,12 @@ export interface HomePage {
   proofQuote?: string | null;
   proofClient?: string | null;
   proofCase?: (number | null) | CaseStudy;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   storiesTitle?: string | null;
   /**
-   * Leave empty for “Hear from our customers”.
+   * Leave empty for “Hear from our customers”. Press Enter where the line should break on the website.
    */
   testimonialsTitle?: string | null;
   /**
@@ -2723,6 +2810,9 @@ export interface HomePage {
    * Your YouTube channel or playlist of customer videos. Leave empty to use the YouTube link in Site settings.
    */
   testimonialsLinkUrl?: string | null;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   whyTitle?: string | null;
   /**
    * Two sentences beside the reasons. The rollout steps under it come from About page → How we implement.
@@ -2730,6 +2820,10 @@ export interface HomePage {
   whyLead?: string | null;
   why?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
+        title: string;
         icon?:
           | (
               | 'order'
@@ -2756,7 +2850,6 @@ export interface HomePage {
               | 'store'
             )
           | null;
-        title: string;
         text: string;
         id?: string | null;
       }[]
@@ -2767,6 +2860,9 @@ export interface HomePage {
    * Leave empty to hide the quote.
    */
   ceoQuote?: string | null;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   faqTitle?: string | null;
   /**
    * Shown as an FAQ on the page and marked up for Google and AI assistants. Write the answer as a complete sentence.
@@ -2778,7 +2874,13 @@ export interface HomePage {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   insightsTitle?: string | null;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   ctaTitle?: string | null;
   ctaText?: string | null;
   /**
@@ -2812,6 +2914,9 @@ export interface HomePage {
  */
 export interface AboutPage {
   id: number;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   title: string;
   /**
    * Copy the exact words from the heading that should show in blue. Leave empty for none.
@@ -2827,6 +2932,10 @@ export interface AboutPage {
   ceoBio?: string | null;
   practices?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
+        title: string;
         icon?:
           | (
               | 'order'
@@ -2853,13 +2962,16 @@ export interface AboutPage {
               | 'store'
             )
           | null;
-        title: string;
         text: string;
         id?: string | null;
       }[]
     | null;
   pillars?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
+        title: string;
         icon?:
           | (
               | 'order'
@@ -2886,7 +2998,6 @@ export interface AboutPage {
               | 'store'
             )
           | null;
-        title: string;
         text: string;
         id?: string | null;
       }[]
@@ -2897,6 +3008,10 @@ export interface AboutPage {
   process?: string | null;
   engagement?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
+        title: string;
         icon?:
           | (
               | 'order'
@@ -2923,7 +3038,6 @@ export interface AboutPage {
               | 'store'
             )
           | null;
-        title: string;
         text: string;
         id?: string | null;
       }[]
@@ -2959,6 +3073,9 @@ export interface AboutPage {
  */
 export interface AiPage {
   id: number;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   title: string;
   /**
    * Copy the exact words from the heading that should show in blue. Leave empty for none.
@@ -2967,8 +3084,11 @@ export interface AiPage {
   lead: string;
   features?:
     | {
-        icon?: string | null;
+        /**
+         * Press Enter where the line should break on the website.
+         */
         title: string;
+        icon?: string | null;
         text?: string | null;
         /**
          * One item per line.
@@ -2979,6 +3099,10 @@ export interface AiPage {
     | null;
   benefits?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
+        title: string;
         icon?:
           | (
               | 'order'
@@ -3005,13 +3129,16 @@ export interface AiPage {
               | 'store'
             )
           | null;
-        title: string;
         text: string;
         id?: string | null;
       }[]
     | null;
   audiences?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
+        title: string;
         icon?:
           | (
               | 'order'
@@ -3038,7 +3165,6 @@ export interface AiPage {
               | 'store'
             )
           | null;
-        title: string;
         text: string;
         id?: string | null;
       }[]
@@ -3084,6 +3210,9 @@ export interface AiPage {
  */
 export interface CareersPage {
   id: number;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   title: string;
   /**
    * Copy the exact words from the heading that should show in blue. Leave empty for none.
@@ -3125,6 +3254,9 @@ export interface CareersPage {
  */
 export interface PartnerPage {
   id: number;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   title: string;
   /**
    * Copy the exact words from the heading that should show in blue. Leave empty for none.
@@ -3133,6 +3265,9 @@ export interface PartnerPage {
   lead?: string | null;
   why?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
         title: string;
         text?: string | null;
         id?: string | null;
@@ -3169,6 +3304,9 @@ export interface PartnerPage {
  */
 export interface ContactPage {
   id: number;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   title: string;
   /**
    * Copy the exact words from the heading that should show in blue. Leave empty for none.
@@ -3206,6 +3344,9 @@ export interface ContactPage {
  */
 export interface DemoPage {
   id: number;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   title: string;
   /**
    * Copy the exact words from the heading that should show in blue. Leave empty for none.
@@ -3253,6 +3394,9 @@ export interface SiteSetting {
   id: number;
   name: string;
   legalName?: string | null;
+  /**
+   * Press Enter where the line should break on the website.
+   */
   tagline?: string | null;
   /**
    * Default description for search engines and AI assistants.
@@ -3323,7 +3467,7 @@ export interface SiteSetting {
     | {
         label: string;
         /**
-         * Optional short line, e.g. Information security
+         * Optional short line, e.g. Information security Press Enter where the line should break on the website.
          */
         text?: string | null;
         image?: (number | null) | Media;
@@ -3334,6 +3478,9 @@ export interface SiteSetting {
    * Visitors leave their name and email to download it, and each download arrives in Leads. Hidden until a file is chosen.
    */
   brochure?: {
+    /**
+     * Press Enter where the line should break on the website.
+     */
     title?: string | null;
     text?: string | null;
     file?: (number | null) | Document;
@@ -3390,6 +3537,9 @@ export interface Navigation {
    */
   footerColumns?:
     | {
+        /**
+         * Press Enter where the line should break on the website.
+         */
         title: string;
         links?:
           | {
@@ -3488,8 +3638,8 @@ export interface HomePageSelect<T extends boolean = true> {
   aiPoints?:
     | T
     | {
-        icon?: T;
         title?: T;
+        icon?: T;
         text?: T;
         id?: T;
       };
@@ -3505,8 +3655,8 @@ export interface HomePageSelect<T extends boolean = true> {
   why?:
     | T
     | {
-        icon?: T;
         title?: T;
+        icon?: T;
         text?: T;
         id?: T;
       };
@@ -3552,16 +3702,16 @@ export interface AboutPageSelect<T extends boolean = true> {
   practices?:
     | T
     | {
-        icon?: T;
         title?: T;
+        icon?: T;
         text?: T;
         id?: T;
       };
   pillars?:
     | T
     | {
-        icon?: T;
         title?: T;
+        icon?: T;
         text?: T;
         id?: T;
       };
@@ -3569,8 +3719,8 @@ export interface AboutPageSelect<T extends boolean = true> {
   engagement?:
     | T
     | {
-        icon?: T;
         title?: T;
+        icon?: T;
         text?: T;
         id?: T;
       };
@@ -3598,8 +3748,8 @@ export interface AiPageSelect<T extends boolean = true> {
   features?:
     | T
     | {
-        icon?: T;
         title?: T;
+        icon?: T;
         text?: T;
         points?: T;
         id?: T;
@@ -3607,16 +3757,16 @@ export interface AiPageSelect<T extends boolean = true> {
   benefits?:
     | T
     | {
-        icon?: T;
         title?: T;
+        icon?: T;
         text?: T;
         id?: T;
       };
   audiences?:
     | T
     | {
-        icon?: T;
         title?: T;
+        icon?: T;
         text?: T;
         id?: T;
       };

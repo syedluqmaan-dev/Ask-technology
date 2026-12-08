@@ -30,6 +30,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; line-height: 1.5; }
+/* Line breaks typed in the CMS (Enter) show on the website, in every section: headings, intros, cards.
+   Spaces still collapse as usual. Articles and legal pages lay out their own paragraphs. */
+body { white-space: pre-line; }
+.article { white-space: normal; }
 img { max-width: 100%; display: block; }
 a { color: var(--deep); }
 a:hover { color: var(--ink); }
@@ -1491,7 +1495,7 @@ html, body { overflow-x: clip; }
 .lb-stage { flex: 1 1 auto; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; cursor: zoom-in; padding: 8px clamp(8px, 6vw, 88px) 40px; }
 .lb-stage.zoomed { cursor: grab; }
 .lb-stage.zoomed:active { cursor: grabbing; }
-.lb-stage img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; flex: none; user-select: none; -webkit-user-drag: none; transition: opacity .2s; will-change: transform; border-radius: 8px; background: #fff; }
+.lb-stage img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; flex: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; transition: opacity .2s; will-change: transform; border-radius: 8px; background: #fff; }
 .lb-spin { position: absolute; width: 40px; height: 40px; border-radius: 50%; border: 3px solid rgba(255,255,255,.2); border-top-color: #fff; animation: lb-spin .8s linear infinite; }
 @keyframes lb-spin { to { transform: rotate(360deg); } }
 .lb-nav { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; width: 48px; height: 48px; border-radius: 50%; }
@@ -1533,3 +1537,7 @@ html, body { overflow-x: clip; }
 .page-loading-bar { position: fixed; top: 0; left: 0; z-index: 2000; height: 3px; width: 100%; background: var(--grad); transform-origin: left; animation: page-load 1.6s ease-out infinite; }
 @keyframes page-load { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(.85); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .page-loading-bar { animation: none; transform: scaleX(.6); } }
+
+/* City box (CountryCity.tsx): a type-to-search dropdown, with the same arrow as the selects */
+.fld input.city-input { padding-right: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2317213f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center; }
+.fld input.city-input::-webkit-calendar-picker-indicator { opacity: 0; cursor: pointer; }

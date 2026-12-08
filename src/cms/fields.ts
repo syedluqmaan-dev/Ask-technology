@@ -1,6 +1,9 @@
 import type { Field, GroupField } from "payload";
 import { slugify } from "@/lib/format";
 
+/** Shows an icon field as a grid of the website's icons (cms/admin/IconPicker.tsx). */
+export const iconPicker = { components: { Field: "/cms/admin/IconPicker#IconPicker" } } as const;
+
 export const ICONS = [
   "order", "chain", "box", "shield", "factory", "wallet", "invoice", "cloud", "offline", "spark",
   "chart", "users", "lock", "clock", "target", "truck", "tag", "swatch", "layers", "mobile", "bell", "store",
@@ -63,13 +66,8 @@ export const featuresField = (name: string, label: string, opts: { image?: strin
   type: "array",
   admin: { initCollapsed: true },
   fields: [
-    {
-      type: "row",
-      fields: [
-        { name: "icon", type: "select", options: ICONS, admin: { width: "30%" } },
-        { name: "title", type: "text", required: true, admin: { width: "70%" } },
-      ],
-    },
+    { name: "title", type: "text", required: true },
+    { name: "icon", type: "select", options: ICONS, admin: { ...iconPicker } },
     { name: "text", type: "textarea", required: true },
     ...(opts.image
       ? [{ name: "image", type: "upload", relationTo: "media", label: "Picture", admin: { description: opts.image } } as Field]

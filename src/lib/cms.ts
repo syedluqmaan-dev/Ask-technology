@@ -88,7 +88,8 @@ async function global(slug: string): Promise<Doc | null> {
 
 /* ───────────────────────── Mappers ───────────────────────── */
 
-const str = (v: unknown, fb = "") => (typeof v === "string" && v.trim() ? v : fb);
+/** CMS text, trimmed so a stray Enter or space at the start or end never shows as an empty line. */
+const str = (v: unknown, fb = "") => (typeof v === "string" && v.trim() ? v.trim() : fb);
 /** For optional fields whose help text says "leave empty to hide": an emptied field stays empty; only a never-set field uses the default. */
 const opt = (v: unknown, fb = "") => (v === null || v === undefined ? fb : typeof v === "string" ? v.trim() : fb);
 /** CMS files are served by this same app. Use a relative URL so images load on every domain (www, non-www, Vercel previews). */

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getAttribution, trackLead } from "./Consent";
 import { Turnstile } from "./Turnstile";
+import { CountryCity } from "./CountryCity";
 import { HEARD_FROM } from "@/lib/heard";
 
 type Props = {
@@ -18,7 +19,7 @@ type Props = {
   email?: string;
 };
 
-type Errors = Partial<Record<"name" | "email" | "phone" | "consent" | "form", string>>;
+type Errors = Partial<Record<"name" | "email" | "phone" | "country" | "city" | "consent" | "form", string>>;
 
 /** Enquiry form used on product, AI, partner and contact pages. Saves to CMS → Leads and emails the team and the visitor. */
 export function LeadForm({ type, button = "Request a call back", products, defaultProduct, extraLabel = "Remarks", partnerType = false, phone = "+91 98408 99559", email = "sales@asktek.net" }: Props) {
@@ -44,6 +45,8 @@ export function LeadForm({ type, button = "Request a call back", products, defau
     if (!data.name?.trim() || data.name.trim().length < 2) errs.name = "Enter your name.";
     if (!/^[+\d][\d\s()-]{6,19}$/.test(data.phone || "")) errs.phone = "Enter a phone number with country code, for example +91 98408 99559.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email || "")) errs.email = "Enter a valid email, for example name@company.com.";
+    if (!data.country?.trim()) errs.country = "Choose your country.";
+    if ((data.city || "").trim().length < 2) errs.city = "Choose or type your city.";
     if (!data.consent) errs.consent = "Tick the box so we can reply to you.";
     setErrors(errs);
     if (Object.keys(errs).length) return;
@@ -92,8 +95,7 @@ export function LeadForm({ type, button = "Request a call back", products, defau
           <input name="email" type="email" autoComplete="email" required aria-invalid={!!errors.email} aria-describedby={errors.email ? f("email-e") : undefined} />
           {err("email", f("email-e"))}
         </label>
-        <label className="fld">City<input name="city" type="text" autoComplete="address-level2" /></label>
-        <label className="fld">Country<input name="country" type="text" autoComplete="country-name" defaultValue="India" /></label>
+        <CountryCity errors={{ country: errors.country, city: errors.city }} />
         {partnerType && (
           <label className="fld full">Partner type
             <select name="partnerType" defaultValue="Reseller">

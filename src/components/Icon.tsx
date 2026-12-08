@@ -32,6 +32,9 @@ const paths: Record<IconName, React.ReactNode> = {
   store: <><path d="M4 9l1.5-5h13L20 9" /><path d="M4 9h16v2a3 3 0 0 1-5 2 3 3 0 0 1-6 0 3 3 0 0 1-5-2V9z" /><path d="M5 13v8h14v-8" /></>,
 };
 
+/** Every icon name, in the order shown in the CMS icon picker. */
+export const ICON_NAMES = Object.keys(paths) as IconName[];
+
 export function Icon({ name, size = 22, color }: { name: IconName; size?: number; color?: string }) {
   return <S size={size} color={color}>{paths[name]}</S>;
 }

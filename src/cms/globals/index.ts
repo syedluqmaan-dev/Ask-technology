@@ -1,6 +1,6 @@
 import type { Field, GlobalConfig } from "payload";
 import { canEdit, hasModule, type Module } from "../access";
-import { ICONS, faqsField, featuresField, linesField, seoGroup } from "../fields";
+import { ICONS, iconPicker, faqsField, featuresField, linesField, seoGroup } from "../fields";
 import { globalRefresh } from "../hooks";
 import { globalPaths } from "../paths";
 
@@ -71,7 +71,7 @@ export const HomePage = page("home-page", "Home page", [
             maxRows: 6,
             admin: { hidden: true },
             fields: [
-              { type: "row", fields: [{ name: "stage", type: "text", required: true }, { name: "icon", type: "select", options: ICONS }] },
+              { type: "row", fields: [{ name: "stage", type: "text", required: true }] }, { name: "icon", type: "select", options: ICONS, admin: { ...iconPicker } },
               { name: "pain", type: "textarea", required: true, label: "What goes wrong", admin: { description: "One sentence, under 20 words." } },
             ],
           },
@@ -89,7 +89,7 @@ export const HomePage = page("home-page", "Home page", [
             type: "array",
             label: "Product flow (in order)",
             fields: [
-              { type: "row", fields: [{ name: "stage", type: "text", required: true, label: "Product name on the button", admin: { description: "e.g. Target 360" } }, { name: "icon", type: "text", admin: { description: "tag, swatch, factory, clock, shield…" } }] },
+              { type: "row", fields: [{ name: "stage", type: "text", required: true, label: "Product name on the button", admin: { description: "e.g. Target 360" } }] }, { name: "icon", type: "text", admin: { ...iconPicker, description: "Shown on the card when the product has no logo (Products → Product logo). Click an icon to use it." } },
               { type: "row", fields: [{ name: "headline", type: "text", label: "Short promise", admin: { description: "e.g. Win the order. Keep the margin." } }, { name: "tag", type: "text", label: "Stage label", admin: { description: "e.g. Sampling, Quality, Production" } }] },
               { name: "text", type: "textarea", label: "One line" },
               { name: "product", type: "relationship", relationTo: "products", required: true },
@@ -101,7 +101,7 @@ export const HomePage = page("home-page", "Home page", [
             label: "More product cards",
             admin: { description: "Shown after the product flow, in the same card style. The card shows the logo of the product its link points to (Products → Product logo)." },
             fields: [
-              { type: "row", fields: [{ name: "title", type: "text", required: true, label: "Product name on the button" }, { name: "href", type: "text", required: true, label: "Link", admin: { description: "e.g. /products/target-360-hrms" } }, { name: "icon", type: "text", admin: { description: "Used when the product has no logo" } }] },
+              { type: "row", fields: [{ name: "title", type: "text", required: true, label: "Product name on the button" }, { name: "href", type: "text", required: true, label: "Link", admin: { description: "e.g. /products/target-360-hrms" } }] }, { name: "icon", type: "text", admin: { ...iconPicker, description: "Shown on the card when the product has no logo (Products → Product logo). Click an icon to use it." } },
               { type: "row", fields: [{ name: "headline", type: "text", label: "Short promise" }, { name: "tag", type: "text", label: "Stage label", admin: { description: "e.g. Workforce" } }] },
               { name: "text", type: "textarea", label: "One line" },
             ],
@@ -180,7 +180,7 @@ export const AIPage = page("ai-page", "AI Solution page", [
   { name: "title", type: "text", required: true, label: "Main heading (H1)" },
   { name: "accent", type: "text", label: "Gradient words in the heading", admin: { description: "Copy the exact words from the heading that should show in blue. Leave empty for none." } },
   { name: "lead", type: "textarea", required: true },
-  { name: "features", type: "array", fields: [{ type: "row", fields: [{ name: "icon", type: "text" }, { name: "title", type: "text", required: true }] }, { name: "text", type: "textarea" }, linesField("points", "Points")] },
+  { name: "features", type: "array", fields: [{ type: "row", fields: [{ name: "title", type: "text", required: true }] }, { name: "icon", type: "text", admin: { ...iconPicker } }, { name: "text", type: "textarea" }, linesField("points", "Points")] },
   featuresField("benefits", "Benefits"),
   featuresField("audiences", "Who it is for"),
   faqsField(),
