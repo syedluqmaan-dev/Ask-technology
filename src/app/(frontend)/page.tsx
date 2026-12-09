@@ -260,7 +260,7 @@ export default async function HomePage() {
       {s.brochure && <Brochure {...s.brochure} />}
 
       {/* 9. Objections: FAQ with FAQPage structured data, right before the final call to action. */}
-      <FaqSection s={s} faqs={h.faqs} title={h.faqTitle} tint />
+      <FaqSection s={s} faqs={h.faqs} title={h.faqTitle} />
 
       {/* 10. Action. */}
       <DemoBand title={h.ctaTitle} text={h.ctaText} />
