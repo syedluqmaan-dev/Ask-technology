@@ -275,16 +275,44 @@ const NB = /\u00a0/g;
  * Lines typed with Enter in the CMS stay as typed.
  */
 export function Phrases({ text, accent }: { text: string; accent?: string }) {
-  // Long headings get a smaller size (globals.css → .ph-l, .ph-xl), so each phrase still fits on a line.
-  const size = text.length > 70 ? " ph-xl" : text.length > 48 ? " ph-l" : "";
+  // Long headings get a smaller size (globals.css → .phr-l, .phr-xl), so each phrase still fits on a line.
+  const size = text.length > 70 ? " phr-xl" : text.length > 48 ? " phr-l" : "";
   return (
-    <span className={`ph${size}`}>
+    <span className={`phr${size}`}>
       {text.split("\n").map((line, li) => (
         <Fragment key={li}>
           {li > 0 && "\n"}
           <PhraseLine line={line} accent={accent} />
         </Fragment>
       ))}
+    </span>
+  );
+}
+
+/**
+ * A heading line that must take at most two lines on every screen (home hero subtitle). It breaks at the
+ * phrase boundary that gives the most even lines, never inside the highlighted words, and the CSS scales the
+ * font to the column so the longer line always fits (globals.css → .two-lines).
+ */
+export function TwoLines({ text, accent }: { text: string; accent?: string }) {
+  const words = text.replace(NB, " ").trim().split(/\s+/);
+  const range = accentRange(words.join(" "), accent);
+  let best: [string, string] | null = null;
+  let pos = 0;
+  for (let i = 1; i < words.length; i++) {
+    pos += words[i - 1].length + 1;
+    if (range && pos > range[0] && pos < range[1]) continue; // never split the highlighted words
+    const a = words.slice(0, i).join(" "), b = words.slice(i).join(" ");
+    const boundary = PHRASE_START.test(words[i]) || /[,:;–—]$/.test(words[i - 1]) || (range && (pos === range[0] || pos === range[1] + 1));
+    if (!boundary) continue;
+    if (!best || Math.max(a.length, b.length) < Math.max(best[0].length, best[1].length)) best = [a, b];
+  }
+  if (!best) return <Accent text={text} accent={accent} />;
+  const chars = Math.max(best[0].length, best[1].length);
+  return (
+    <span className="two-lines" style={{ "--chars": chars } as React.CSSProperties}>
+      <span className="line"><Accent text={best[0]} accent={accent} /></span>{" "}
+      <span className="line"><Accent text={best[1]} accent={accent} /></span>
     </span>
   );
 }

@@ -3,7 +3,7 @@ import { ClientLogos } from "@/components/ClientLogos";
 import { DemoBand } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { HeroVideo } from "@/components/HeroVideo";
-import { Accent, CaseCard, FaqSection, logoLookup, splitHeading, Phrases } from "@/components/ui";
+import { Accent, CaseCard, FaqSection, logoLookup, splitHeading, Phrases, TwoLines } from "@/components/ui";
 import { Arrow, Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { Testimonials } from "@/components/Testimonials";
@@ -58,7 +58,7 @@ export default async function HomePage() {
               <h1 className="h1 h1-split">
                 <span className="h1-brand"><Accent text={heroLines[0]} accent={h.heroAccent} /></span>
                 <span className="sr-only"> – </span>
-                <span className="h1-sub"><Accent text={heroLines[1]} accent={h.heroAccent} /></span>
+                <span className="h1-sub"><TwoLines text={heroLines[1]} accent={h.heroAccent} /></span>
               </h1>
             ) : (
               <h1 className={`h1${h.heroTitle.length > 80 ? " long xlong" : h.heroTitle.length > 48 ? " long" : ""}`}><Accent text={h.heroTitle} accent={h.heroAccent} /></h1>

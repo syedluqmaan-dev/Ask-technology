@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
 import { Arrow, Chevron, Close, Icon, Menu, productIcon } from "./Icon";
+import type { IconName } from "@/lib/types";
 
 type MenuKey = "products" | "customers" | "resources" | "company" | null;
 
@@ -25,6 +26,17 @@ type Props = {
 };
 
 /** Routes that use the focused layout (no header or footer). */
+/** The product icon for a customer story, from its product label (same icons as the Products menu). */
+function storyIcon(label: string): IconName {
+  const l = label.toLowerCase();
+  if (/plm|brand|sampling/.test(l)) return productIcon["garment-erp-brands"];
+  if (/quick ob|operation bulletin/.test(l) && !/erp/.test(l)) return productIcon["operation-bulletin-quick-ob"];
+  if (/bms|buying house/.test(l)) return productIcon["buying-house-management"];
+  if (/inspection|iog/.test(l)) return productIcon["garment-inspection-software"];
+  if (/hrms|payroll/.test(l)) return productIcon["target-360-hrms"];
+  return productIcon["garment-erp-knit-woven"];
+}
+
 export const FOCUS_ROUTES = ["/book-a-demo"];
 
 function ProductLink({ p }: { p: P }) {
@@ -190,6 +202,7 @@ function Mega({ id, products, stories, storyCount, address, menuImage }: { id: E
             <div className="grid g2" style={{ gap: 4 }}>
               {stories.slice(0, 4).map((c) => (
                 <Link key={c.slug} className="mega-link" href={`/case-studies/${c.slug}`}>
+                  <span className="ico"><Icon name={storyIcon(c.productLabel)} /></span>
                   <span><b>{c.client}</b><span>{c.productLabel}</span></span>
                 </Link>
               ))}
