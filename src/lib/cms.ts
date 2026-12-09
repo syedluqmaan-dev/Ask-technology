@@ -6,7 +6,7 @@ import * as D from "@/content";
 import type {
   CaseStudy, Category, City, Client, Country, Faq, Feature, GlossaryTerm, IconName, Industry, Job, LegalDoc, Post, Product, Rich, Seo, Settings, Solution, Testimonial,
 } from "./types";
-import { lines } from "./format";
+import { lines, sentenceLines } from "./format";
 import type { HomeContent } from "@/content/pages";
 
 /* ───────────────────────── Connection ───────────────────────── */
@@ -88,10 +88,12 @@ async function global(slug: string): Promise<Doc | null> {
 
 /* ───────────────────────── Mappers ───────────────────────── */
 
-/** CMS text, trimmed so a stray Enter or space at the start or end never shows as an empty line. */
-const str = (v: unknown, fb = "") => (typeof v === "string" && v.trim() ? v.trim() : fb);
+/** CMS text as typed, trimmed so a stray Enter or space at the start or end never shows as an empty line. */
+const raw = (v: unknown, fb = "") => (typeof v === "string" && v.trim() ? v.trim() : fb);
+/** CMS text for the page: short texts get one sentence per line (format.ts → sentenceLines). */
+const str = (v: unknown, fb = "") => sentenceLines(raw(v, fb));
 /** For optional fields whose help text says "leave empty to hide": an emptied field stays empty; only a never-set field uses the default. */
-const opt = (v: unknown, fb = "") => (v === null || v === undefined ? fb : typeof v === "string" ? v.trim() : fb);
+const opt = (v: unknown, fb = "") => sentenceLines(v === null || v === undefined ? fb : typeof v === "string" ? v.trim() : fb);
 /** CMS files are served by this same app. Use a relative URL so images load on every domain (www, non-www, Vercel previews). */
 const rel = (u: string) => u.replace(/^https?:\/\/[^/]+(?=\/api\/(?:media|documents)\/file\/)/, "");
 const media = (v: unknown, fb = ""): string => {
@@ -110,7 +112,7 @@ const mediaCard = (v: unknown): string | undefined => {
   }
   return undefined;
 };
-const mediaAlt = (v: unknown, fb = "") => (v && typeof v === "object" ? str((v as { alt?: string }).alt, fb) : fb);
+const mediaAlt = (v: unknown, fb = "") => (v && typeof v === "object" ? raw((v as { alt?: string }).alt, fb) : fb);
 const slugOf = (v: unknown) => (v && typeof v === "object" ? str((v as { slug?: string }).slug) : "");
 const slugs = (v: unknown) => (Array.isArray(v) ? v.map(slugOf).filter(Boolean) : []);
 const faqs = (v: unknown): Faq[] => (Array.isArray(v) ? v.map((x) => ({ q: str(x?.q), a: str(x?.a) })).filter((x) => x.q && x.a) : []);
@@ -118,7 +120,8 @@ const feats = (v: unknown): Feature[] =>
   Array.isArray(v) ? v.map((x) => ({ title: str(x?.title), text: str(x?.text), icon: (str(x?.icon) || undefined) as IconName | undefined, image: media(x?.image) || undefined })).filter((x) => x.title) : [];
 const seo = (v: unknown): Seo => {
   const s = (v || {}) as Doc;
-  return { title: str(s.title) || undefined, description: str(s.description) || undefined, image: media(s.image) || undefined, noindex: Boolean(s.noindex) };
+  // Search engines get the text as typed (one line).
+  return { title: raw(s.title) || undefined, description: raw(s.description) || undefined, image: media(s.image) || undefined, noindex: Boolean(s.noindex) };
 };
 const date = (v: unknown, fb = "") => (typeof v === "string" && v ? v.slice(0, 10) : fb);
 const pick = <T,>(cms: T | undefined | null, fb: T): T => {
@@ -282,7 +285,7 @@ export const getSettings = cache(async (): Promise<Settings> => {
     name: str(d.name, s.name),
     legalName: str(d.legalName, s.legalName),
     tagline: str(d.tagline, s.tagline),
-    description: str(d.description, s.description),
+    description: raw(d.description, s.description), // default meta description
     email: str(d.email, s.email),
     hrEmail: str(d.hrEmail, s.hrEmail),
     phone: str(d.phone, s.phone),
@@ -298,7 +301,7 @@ export const getSettings = cache(async (): Promise<Settings> => {
     mapUrl: str(d.mapUrl, s.mapUrl),
     hours: str(d.hours, s.hours),
     social: pick(Array.isArray(d.social) ? d.social.map((x: Doc) => ({ label: str(x.label), url: str(x.url) })).filter((x: { url: string }) => x.url) : [], s.social),
-    footerAbout: str(d.footerAbout, s.footerAbout),
+    footerAbout: raw(d.footerAbout, s.footerAbout), // Footer.tsx lays out its own lines
     footerCountries: pick(Array.isArray(d.footerCountries) ? d.footerCountries.map((x: Doc) => ({ label: str(x.label), href: str(x.href) })) : [], s.footerCountries).filter((c: { label: string; href: string }) => !isHiddenCountry(c.label + c.href)),
     stats: pick(Array.isArray(d.stats) ? d.stats.map((x: Doc) => ({ value: str(x.value), label: str(x.label) })) : [], s.stats),
     calLink: str(d.calLink, s.calLink),

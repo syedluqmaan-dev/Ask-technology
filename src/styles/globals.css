@@ -34,6 +34,10 @@ body { margin: 0; font-family: var(--font-body); color: var(--ink); background: 
    Spaces still collapse as usual. Articles and legal pages lay out their own paragraphs. */
 body { white-space: pre-line; }
 .article { white-space: normal; }
+/* Even lines, like a typeset page: headings split into balanced lines, and paragraphs never leave a single word
+   alone on the last line. Browsers without support simply wrap as before. */
+h1, h2, h3, h4, .h1, .h2, .h3 { text-wrap: balance; }
+p, li, dd, blockquote, figcaption, .sub, .body, .lead, [class*="-text"], [class*="-head"] { text-wrap: pretty; }
 img { max-width: 100%; display: block; }
 a { color: var(--deep); }
 a:hover { color: var(--ink); }
