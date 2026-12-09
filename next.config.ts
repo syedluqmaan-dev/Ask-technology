@@ -55,6 +55,22 @@ const legacyRedirects = [
   ["/case_study", "/case-studies"],
   ["/blog", "/insights"],
   ["/contact-us", "/contact"],
+  // Old asktek.net sitemap pages with no page of their own on the new site.
+  ["/industries_we_serve", "/industries"],
+  ["/erp-software-services", "/products"],
+  ["/target_scm_supply_chain_managements", "/products"],
+  ["/target_order_management_system", "/products/garment-erp-knit-woven"],
+  ["/garments_exports_software", "/solutions/export-documentation-software"],
+  ["/pricing", "/book-a-demo"],
+  ["/hire_a_developer", "/careers"],
+  ["/services", "/about"],
+  ["/services2", "/about"],
+  ["/service-details", "/about"],
+  ["/mobile-app-solutions", "/about"],
+  ["/enterprise-application-services", "/about"],
+  ["/ecommerce-application-development", "/about"],
+  ["/ui-ux-strategy", "/about"],
+  ["/digital-marketing-services", "/about"],
 ] as const;
 
 const legacyCaseStudies: [number, string][] = [

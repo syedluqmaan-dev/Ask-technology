@@ -30,7 +30,7 @@ export const lines = (v: unknown): string[] =>
       : [];
 
 /** Words ending in a full stop that do not end a sentence. */
-const ABBREV = /(?:^|\s)(?:e\.g|i\.e|etc|vs|no|nos|pvt|ltd|co|inc|corp|mr|mrs|ms|dr|st|approx|rs|dept|govt|[A-Z])\.$/i;
+const ABBREV = /(?:^|\s)(?:e\.g|i\.e|etc|vs|no|nos|pvt|ltd|co|inc|corp|mr|mrs|ms|dr|st|approx|rs|dept|govt|opp|nr|rd|bldg|flr|ave|blvd|sq|ft|jr|sr|[A-Z])\.$/i;
 
 /**
  * Short texts (headings, intros, card texts) show each sentence on its own line, so a new sentence never
@@ -84,7 +84,7 @@ export const fullAddress = (s: Settings) =>
   [s.address.street, s.address.city, `${s.address.region} ${s.address.postalCode}`, "India"].filter(Boolean).join(", ");
 
 /** Replace {{tokens}} in legal pages with live settings. */
-export function fillTokens(text: string, s: Settings): string {
+export function fillTokens(text: string, s: Settings, json = false): string {
   const map: Record<string, string> = {
     company: s.company.registeredName || s.legalName,
     brand: s.name,
@@ -96,7 +96,10 @@ export function fillTokens(text: string, s: Settings): string {
     grievanceEmail: s.grievance.email,
     grievanceAddress: s.grievance.address,
   };
-  return text.replace(/\{\{(\w+)\}\}/g, (m, k: string) => map[k] ?? m);
+  // Inside JSON (rich text) a value is escaped like any JSON string.
+  const esc = (v: string) => (json ? JSON.stringify(v).slice(1, -1) : v);
+  // Values are inserted on one line, so a token never breaks the text (or the rich-text JSON) it sits in.
+  return text.replace(/\{\{(\w+)\}\}/g, (m, k: string) => (k in map ? esc((map[k] ?? "").replace(/\s*\n\s*/g, " ")) : m));
 }
 
 export const truncate = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s);

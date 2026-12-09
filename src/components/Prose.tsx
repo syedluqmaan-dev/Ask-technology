@@ -40,7 +40,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
 export function Prose({ body: raw, s }: { body: Rich; s?: Settings }) {
   const body = normalizeHeadings(raw);
   if (body.lexical) {
-    const data = s ? (JSON.parse(fillTokens(JSON.stringify(body.lexical), s)) as SerializedEditorState) : (body.lexical as SerializedEditorState);
+    const data = s ? (JSON.parse(fillTokens(JSON.stringify(body.lexical), s, true)) as SerializedEditorState) : (body.lexical as SerializedEditorState);
     return (
       <div className="article">
         <RichText data={data} converters={converters} />
