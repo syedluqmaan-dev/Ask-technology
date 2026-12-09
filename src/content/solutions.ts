@@ -10,17 +10,17 @@ export const solutions: Solution[] = [
     name: "Garment costing",
     h1: "Garment costing software that ties every quote to the BOM",
     answer:
-      "Garment costing software builds the cost of a style from fabric, trims, CMT, overheads and margin, and keeps that cost linked to the bill of materials and the order. In TARGET 360, cost sheets, colour-wise costing and BOMs live in one place, and each order shows projected profit before you confirm it.",
+      "Garment costing software builds the cost of a style from fabric, trims, CMT, overheads and margin, and keeps that cost linked to the bill of materials and the order. In TARGET 360, cost sheets, color-wise costing and BOMs live in one place, and each order shows projected profit before you confirm it.",
     intro:
       "Most costing mistakes start in a spreadsheet that nobody updates after the buyer changes the fabric. TARGET 360 keeps the cost sheet, the BOM and the order connected, so a change in one shows up in the others.",
     problems: [
       "Cost sheets and BOMs live in different files and drift apart after the first revision",
-      "Colour-wise and size-wise costs are worked out by hand for every enquiry",
+      "Color-wise and size-wise costs are worked out by hand for every enquiry",
       "Nobody knows the real margin on an order until it has shipped",
     ],
     capabilities: [
       { icon: "tag", title: "Buyer costing", text: "Build and adjust costs to each buyer's format and keep every version." },
-      { icon: "layers", title: "Colour-wise costing", text: "Separate costs and material requirements for each colourway without retyping." },
+      { icon: "layers", title: "Color-wise costing", text: "Separate costs and material requirements for each colorway without retyping." },
       { icon: "chain", title: "Cost sheet linked to BOM", text: "The approved cost becomes the material plan, so purchase works to the same numbers." },
       { icon: "chart", title: "Projected profit", text: "See expected profit per order before confirmation, for merchandisers and management." },
       { icon: "wallet", title: "Order-level budgets", text: "Hold purchasing to the costed budget and see profit and loss by order." },
@@ -35,16 +35,16 @@ export const solutions: Solution[] = [
     ],
     products: ["buying-house-management", "garment-erp-knit-woven", "garment-erp-brands"],
     faqs: [
-      { q: "Can TARGET 360 cost the same style in different colours?", a: "Yes. Colour-wise costing keeps separate fabric, trim and material requirements for each colourway, so you do not rebuild the cost sheet for every colour." },
+      { q: "Can TARGET 360 cost the same style in different colors?", a: "Yes. Color-wise costing keeps separate fabric, trim and material requirements for each colorway, so you do not rebuild the cost sheet for every color." },
       { q: "Does the costing connect to purchasing?", a: "Yes. Once a cost is approved it becomes the bill of materials, and purchase orders are raised against it. Vijay Enterprises used this to unify cost sheets and BOMs and enforce budgets per order." },
-      { q: "Can we see the profit on an order before confirming it?", a: "Yes. Target BMS shows a projected profit report for every factory order, on trading or commission terms." },
+      { q: "Can we see the profit on an order before confirming it?", a: "Yes. TARGET BMS shows a projected profit report for every factory order, on trading or commission terms." },
       { q: "Can buyers' own costing formats be used?", a: "Cost sheets can be set up to match the format each buyer asks for, so you are not copying numbers into a second template." },
     ],
     keywords: ["garment costing software", "apparel costing software", "garment cost sheet", "costing software for garment exporters", "FOB costing"],
     seo: {
       title: "Garment Costing Software Linked to BOM | TARGET 360",
       description:
-        "Build garment cost sheets, colour-wise costs and BOMs in one place, see projected profit per order and hold purchasing to the costed budget.",
+        "Build garment cost sheets, color-wise costs and BOMs in one place, see projected profit per order and hold purchasing to the costed budget.",
     },
   },
   {
@@ -121,7 +121,7 @@ export const solutions: Solution[] = [
     faqs: [
       { q: "Can tech packs be stored and reused?", a: "Yes. TARGET 360 keeps digital tech packs in a central style library. Bhagayam Exports moved its tech packs out of Excel into this library and shares them with suppliers from the system." },
       { q: "Do we have to type the order again for each department?", a: "No. Vijay Garments removed repeated data entry from projections and bookings through to sampling and final orders." },
-      { q: "Can buying houses use it for factory follow-up?", a: "Yes. Target BMS handles factory orders, time and action plans and inspection audits for buying houses." },
+      { q: "Can buying houses use it for factory follow-up?", a: "Yes. TARGET BMS handles factory orders, time and action plans and inspection audits for buying houses." },
     ],
     keywords: ["garment merchandising software", "apparel merchandising software", "tech pack management software", "order tracking software for garment exporters"],
     seo: {
@@ -158,8 +158,8 @@ export const solutions: Solution[] = [
     products: ["buying-house-management", "garment-erp-knit-woven"],
     faqs: [
       { q: "What is a time and action calendar in garments?", a: "It is the list of milestones an order must hit before shipment, each with a planned date and the actual date it was completed." },
-      { q: "Does TARGET 360 send reminders?", a: "Yes. Target BMS sends email alerts and reminders for upcoming deadlines and commitments, and flags factory contract expiries." },
-      { q: "Can we compare planned and actual dates?", a: "Yes. Time and action planning in Target BMS compares planned and actual dates so every delivery stays on track." },
+      { q: "Does TARGET 360 send reminders?", a: "Yes. TARGET BMS sends email alerts and reminders for upcoming deadlines and commitments, and flags factory contract expiries." },
+      { q: "Can we compare planned and actual dates?", a: "Yes. Time and action planning in TARGET BMS compares planned and actual dates so every delivery stays on track." },
     ],
     keywords: ["time and action calendar garment", "T&A software", "TNA calendar apparel", "garment order follow up software"],
     seo: {
@@ -222,8 +222,8 @@ export const solutions: Solution[] = [
       "Bulk orders do not match the approved sample spec",
     ],
     capabilities: [
-      { icon: "tag", title: "Sample costing", text: "Fabric, trims, colour and size variations in one cost." },
-      { icon: "swatch", title: "Sample orders and assortment", text: "Colour, size and quantity detail that prevents rework." },
+      { icon: "tag", title: "Sample costing", text: "Fabric, trims, color and size variations in one cost." },
+      { icon: "swatch", title: "Sample orders and assortment", text: "Color, size and quantity detail that prevents rework." },
       { icon: "layers", title: "Pooled purchasing", text: "Combine fabric and trim needs across samples into one order." },
       { icon: "box", title: "Barcode material tracking", text: "Know where every sample material is." },
       { icon: "truck", title: "Delivery tracking", text: "Packaging and dispatch so samples arrive on time." },
@@ -360,7 +360,7 @@ export const solutions: Solution[] = [
     ],
     products: ["garment-erp-knit-woven", "operation-bulletin-quick-ob"],
     faqs: [
-      { q: "What is cut-to-pack ratio?", a: "It is the number of pieces packed divided by the number cut, usually shown as a percentage. A low ratio points to rejections, losses or miscounts between cutting and packing." },
+      { q: "What is the cut-to-pack ratio?", a: "It is the number of pieces packed divided by the number cut, usually shown as a percentage. A low ratio points to rejections, losses or miscounts between cutting and packing." },
       { q: "Can supervisors see bottlenecks during the shift?", a: "Yes. Live dashboards show hour-by-hour output so bottlenecks are fixed while the shift is running." },
       { q: "Does tracking work across several factories?", a: "Yes. Frendi Fashion runs factory and corporate teams on one cloud platform across seven factories." },
     ],

@@ -32,40 +32,40 @@ export const legacyTestimonials: LegacyTestimonial[] = [
     logo: "/cms/partner/beeku-exports.png", products: ["garment-erp-knit-woven"], showOnHome: true,
   },
   {
-    quote: "We have been using Ask Technology's Buying House Management Software for over five years, and it has significantly streamlined our operations. The team at Ask Technology has been incredibly supportive.",
+    quote: "We have been using ASK Technology's Buying House Management Software for over five years, and it has significantly streamlined our operations. The team at ASK Technology has been incredibly supportive.",
     name: "Mohammed Fahad", role: "Merchandiser", company: "SNQS International Pvt Ltd",
     logo: logo("LogoFileName_1738331677678.png"), products: ["buying-house-management"], showOnHome: true,
   },
   {
-    quote: "Connoisseur Fashions has been using Ask Technology's ERP solution for a while now, and we’ve seen a remarkable transformation in our operations. The support from Ask Technology has been exceptional.",
+    quote: "Connoisseur Fashions has been using ASK Technology's ERP solution for a while now, and we’ve seen a remarkable transformation in our operations. The support from ASK Technology has been exceptional.",
     name: "Babu", role: "Manager", company: "Connoisseur Fashions",
     logo: logo("LogoFileName_1743163433723.jpg"), products: ["garment-erp-knit-woven"], showOnHome: true,
   },
   {
-    quote: "With integrated software like Target ERP, you can do your processes faster, place orders faster and track your materials faster. This helps us service our customers much better.",
+    quote: "With integrated software like TARGET ERP, you can do your processes faster, place orders faster and track your materials faster. This helps us service our customers much better.",
     name: "Bhagayam Exports", company: "Bhagayam Exports",
     logo: logo("LogoFileName_1747036692790.jpg"), products: ["garment-erp-knit-woven"], showOnHome: true,
   },
   {
-    quote: "Target ERP allows us to capture all requests, entries, and other activities, properly monitoring them through the system, so we can get in-depth reports about our processes.",
+    quote: "TARGET ERP allows us to capture all requests, entries, and other activities, properly monitoring them through the system, so we can get in-depth reports about our processes.",
     name: "Royal Stitch", company: "Royal Stitch",
     logo: logo("LogoFileName_1746513441387.jpeg"), products: ["garment-erp-knit-woven"], showOnHome: true,
   },
 
   // ── Imported as drafts for ASK to confirm ──
   {
-    quote: "We've been partnering with Ask Technology for years, and they continue to exceed our expectations. Their ERP solutions have revolutionized our manufacturing processes, improving efficiency and profitability. Truly a trusted partner!",
+    quote: "We've been partnering with ASK Technology for years, and they continue to exceed our expectations. Their ERP solutions have revolutionized our manufacturing processes, improving efficiency and profitability. Truly a trusted partner!",
     name: "Vijay Garments", company: "Vijay Garments",
     logo: logo("LogoFileName_1725887141705.png"), products: ["garment-erp-knit-woven"], showOnHome: false, draft: true,
   },
   {
     // Same wording as the Beeku Exports quote on the old site.
-    quote: "Target ERP has provided us tremendous benefits over the past seven to eight years. The team’s involvement from implementation to post-implementation support has been exceptional.",
+    quote: "TARGET ERP has provided us tremendous benefits over the past seven to eight years. The team’s involvement from implementation to post-implementation support has been exceptional.",
     name: "Antim Group", company: "Antim Group",
     logo: logo("LogoFileName_1747036425678.png"), products: [], showOnHome: false, draft: true,
   },
   {
-    quote: "As a long-time user of Ask Technology’s TCMS – Target Courier Management Software, I can confidently say it has transformed our operations. TCMS has been a game-changer for us over the past 10 years.",
+    quote: "As a long-time user of ASK Technology’s TCMS – Target Courier Management Software, I can confidently say it has transformed our operations. TCMS has been a game-changer for us over the past 10 years.",
     name: "Ramanan Gnaneswaran", role: "Head Manager", company: "Teeparam International Courier Service",
     logo: logo("LogoFileName_1738331592845.png"), products: [], showOnHome: false, draft: true,
   },
@@ -75,12 +75,12 @@ export const legacyTestimonials: LegacyTestimonial[] = [
     logo: logo("LogoFileName_1738331790070.jpg"), products: [], showOnHome: false, draft: true,
   },
   {
-    quote: "Ask Technology has been pivotal in helping us stay ahead in a competitive market. Their tailored technology solutions have enhanced our operations and customer service, driving growth and success. Highly impressed and satisfied!",
+    quote: "ASK Technology has been pivotal in helping us stay ahead in a competitive market. Their tailored technology solutions have enhanced our operations and customer service, driving growth and success. Highly impressed and satisfied!",
     name: "Prince Jewellers", company: "Prince Jewellers",
     logo: logo("LogoFileName_1725887292158.jpg"), products: [], showOnHome: false, draft: true,
   },
   {
-    quote: "Working with Ask Technology has been a game-changer for our business. Their innovative solutions and dedicated support have helped us streamline operations and enhance customer experiences. Highly recommend!",
+    quote: "Working with ASK Technology has been a game-changer for our business. Their innovative solutions and dedicated support have helped us streamline operations and enhance customer experiences. Highly recommend!",
     name: "GRT Jewellers", company: "GRT Jewellers",
     logo: logo("LogoFileName_1725886967556.png"), products: [], showOnHome: false, draft: true,
   },

@@ -1,8 +1,9 @@
 /**
  * The approved grammar corrections. A string pair replaces that text wherever it appears;
- * a pair marked `whole` replaces a field only when the field is exactly that text (titles).
+ * a pair marked `whole` replaces a field only when the field is exactly that text (titles);
+ * a RegExp pair replaces whole words (spelling and product names).
  */
-type Fix = [from: string, to: string] | [from: string, to: string, mode: "whole"];
+type Fix = [from: string | RegExp, to: string] | [from: string, to: string, mode: "whole"];
 
 export const GRAMMAR_FIXES: Fix[] = [
   // TARGET 360 ERP for Manufacturers
@@ -76,13 +77,37 @@ export const GRAMMAR_FIXES: Fix[] = [
   ["Tailored Ai Solutions", "Tailored AI Solutions", "whole"],
   ["Target 360 is Flexible, customizable solutions designed for every segment of the apparel industry -manufacturing & buying houses.", "TARGET 360 offers flexible, customizable solutions for every segment of the apparel industry, from manufacturers to buying houses."],
   ["Target 360 is Flexible, customizable solutions designed for every segment of the apparel industry - manufacturing & buying houses.", "TARGET 360 offers flexible, customizable solutions for every segment of the apparel industry, from manufacturers to buying houses."],
+
+  // Round 2: About, AI Solution, Careers, Partner, Solutions, Industries, Customer stories, Locations
+  ["Empowering Fashion Business with modern solution.", "Empowering Fashion Businesses with Innovative Solutions", "whole"],
+  ["runs garment businesses management", "runs garment businesses", "whole"],
+  ["TARGET 360 is an AI platform that covers design through delivery in one system", "TARGET 360 is an AI platform that covers everything from design to delivery in one system"],
+  [/information,\s+including garment measurements/g, "information, including garment measurements"],
+  ["Improved Profitability.", "Improved Profitability", "whole"],
+  ["Better forecasts, so fewer market chances are missed.", "Better forecasts, so you miss fewer market opportunities."],
+  ["Future ready", "Future-ready", "whole"],
+  ["What is cut-to-pack ratio?", "What is the cut-to-pack ratio?"],
+  ["Bhagayam Exports is a Chennai garment exporter producing for international markets, founded in 1980.", "Founded in 1980, Bhagayam Exports is a Chennai garment exporter producing for international markets."],
+  // Product and company names
+  [/\bTarget (BMS|ERP|Apparel ERP)\b/g, "TARGET $1"],
+  [/\bAsk Technology\b/g, "ASK Technology"],
+  [/\bTirupur\b/g, "Tiruppur"],
+  // American spelling
+  [/\b([Cc])olour/g, "$1olor"],
+  [/\b([Cc])entre(s?)\b/g, "$1enter$2"],
+  [/\b([Ll])abour\b/g, "$1abor"],
+  [/\bprogramme\b/g, "program"],
+  [/\b(synchroni|digitali|centrali|unauthori|recogni|organi|optimi|minimi|maximi|customi|standardi|utili|prioriti|categori|summari|visuali|speciali|reali|catal)s(e|es|ed|ing|ation|ations)\b/g, "$1z$2"],
 ];
 
 /** Applies every correction to one text; `hit` is told which ones matched. */
 export function fixText(text: string, hit?: (i: number) => void): string {
   let out = text;
   GRAMMAR_FIXES.forEach(([from, to, mode], i) => {
-    if (mode === "whole") {
+    if (from instanceof RegExp) {
+      const next = out.replace(from, to);
+      if (next !== out) { out = next; hit?.(i); }
+    } else if (mode === "whole") {
       if (out.trim() === from) { out = to; hit?.(i); }
     } else if (out.includes(from)) {
       out = out.split(from).join(to);

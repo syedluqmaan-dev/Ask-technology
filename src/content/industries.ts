@@ -61,9 +61,9 @@ export const industries: Industry[] = [
     name: "Buying houses",
     h1: "Software for buying houses and sourcing offices",
     answer:
-      "Buying houses use Target BMS to cost styles for buyers, run vendor bidding, place factory orders on trading or commission terms, follow time and action plans, inspect offline in factories and raise invoices. Management sees projected profit on every order and status across all vendors.",
+      "Buying houses use TARGET BMS to cost styles for buyers, run vendor bidding, place factory orders on trading or commission terms, follow time and action plans, inspect offline in factories and raise invoices. Management sees projected profit on every order and status across all vendors.",
     intro:
-      "A buying house lives between the buyer and many factories. Target BMS gives merchandisers and QA one place to manage both sides.",
+      "A buying house lives between the buyer and many factories. TARGET BMS gives merchandisers and QA one place to manage both sides.",
     pains: [
       { icon: "target", title: "Vendor selection", text: "Vendor registration, online bidding and quotation comparison." },
       { icon: "order", title: "Factory orders", text: "Trading or commission orders with projected profit reports." },
@@ -73,7 +73,7 @@ export const industries: Industry[] = [
     products: ["buying-house-management", "garment-inspection-software", "garment-erp-brands"],
     solutions: ["garment-costing-software", "time-and-action-calendar", "garment-quality-inspection-software", "garment-merchandising-software"],
     faqs: [
-      { q: "Which buying houses use Target BMS?", a: "Published stories include SNQS in Tirupur and Chennai, Echo Sourcing with its creative hub in London, and Padma Textiles with design teams in Europe and the USA." },
+      { q: "Which buying houses use TARGET BMS?", a: "Published stories include SNQS in Tiruppur and Chennai, Echo Sourcing with its creative hub in London, and Padma Textiles with design teams in Europe and the USA." },
       { q: "Can vendors submit quotes directly?", a: "Yes. Vendors register and submit bids online, and you compare them side by side." },
       { q: "Does it handle commission orders?", a: "Yes. Factory orders can be set up on trading or commission terms." },
     ],
@@ -81,7 +81,7 @@ export const industries: Industry[] = [
     seo: {
       title: "Software for Buying Houses and Sourcing Offices",
       description:
-        "Target BMS: buyer costing, vendor bidding, factory orders, T&A, offline QA audits and invoicing for garment buying houses.",
+        "TARGET BMS: buyer costing, vendor bidding, factory orders, T&A, offline QA audits and invoicing for garment buying houses.",
     },
   },
   {
@@ -122,7 +122,7 @@ export const industries: Industry[] = [
     pains: [
       { icon: "chain", title: "Job-work processes", text: "Material sent out for knitting, dyeing or printing and received back against the order." },
       { icon: "clock", title: "Fast turnarounds", text: "T&A plans and hourly output for short lead times." },
-      { icon: "tag", title: "Colour-wise costing", text: "Many colourways per style costed without retyping." },
+      { icon: "tag", title: "Color-wise costing", text: "Many colorways per style costed without retyping." },
       { icon: "box", title: "Yarn and fabric stock", text: "Stock by order and location, reconciled at close." },
     ],
     products: ["garment-erp-knit-woven", "operation-bulletin-quick-ob", "garment-inspection-software"],

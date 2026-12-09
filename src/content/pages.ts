@@ -83,12 +83,12 @@ export const home: HomeContent = {
   routeTitle: "Target 360°: One Connected Software Platform for the Apparel Industry",
   // Direct answer (40–60 words) for Google featured snippets and AI assistants.
   routeLead:
-    "Target 360° is a suite of apparel ERP solutions from ASK Technology, built for garment manufacturers, exporters, buying houses and fashion brands: Target 360 ERP, Target 360 Brands, Target Inspection On Go, Target BMS and Quick OB.",
+    "Target 360° is a suite of apparel ERP solutions from ASK Technology, built for garment manufacturers, exporters, buying houses and fashion brands: Target 360 ERP, Target 360 Brands, Target Inspection On Go, TARGET BMS and Quick OB.",
   route: [
     { stage: "Target 360 ERP", headline: "Win the order. Keep the margin.", text: "Run costing, sampling, orders, and shipment in one system.", tag: "Order to shipment", product: "garment-erp-knit-woven", icon: "factory" },
     { stage: "Target 360 Brands", headline: "From sample to style, faster.", text: "Track samples, tech packs, and approvals for retail and local brands.", tag: "Sampling", product: "garment-erp-brands", icon: "swatch" },
     { stage: "Target Inspection On Go", headline: "Inspect anywhere. Report instantly.", text: "Garment and fabric quality checks, online or offline, with PDF reports.", tag: "Quality", product: "garment-inspection-software", icon: "shield" },
-    { stage: "Target BMS", headline: "Buyers, factories, margins. One view.", text: "Run your buying house from costing to payment.", tag: "Sourcing", product: "buying-house-management", icon: "tag" },
+    { stage: "TARGET BMS", headline: "Buyers, factories, margins. One view.", text: "Run your buying house from costing to payment.", tag: "Sourcing", product: "buying-house-management", icon: "tag" },
     { stage: "Quick OB", headline: "Plan the line. Track every hour.", text: "Plan operation bulletins, calculate SMV, and track production live.", tag: "Production", product: "operation-bulletin-quick-ob", icon: "clock" },
   ],
   across: [
@@ -117,7 +117,7 @@ export const home: HomeContent = {
   whyLead:
     "At ASK Technology, we understand that the right technology partner can make all the difference. Here's why we stand out in the crowded tech landscape.",
   why: [
-    { icon: "factory", title: "Made for apparel, nothing else", text: "Styles, colourways, size ratios, BOMs, SMV, AQL and T&A are built into every screen. Your team never has to translate the garment business into generic ERP terms." },
+    { icon: "factory", title: "Made for apparel, nothing else", text: "Styles, colorways, size ratios, BOMs, SMV, AQL and T&A are built into every screen. Your team never has to translate the garment business into generic ERP terms." },
     { icon: "layers", title: "Fitted to how you already work", text: "We configure TARGET 360 around your existing process, from a single factory to a buying house with many vendors, instead of asking your teams to change theirs." },
     { icon: "target", title: "One dedicated team for your rollout", text: "An ASK team plans your implementation, sets it up and tests it with your real orders before anyone depends on it." },
     { icon: "users", title: "Every desk trained", text: "Merchandisers, planners, QA and management each get training on their own screens, so the system is used, not just installed." },
@@ -129,8 +129,8 @@ export const home: HomeContent = {
   ceoRole: "Founder & CEO, ASK Technology",
   faqTitle: "Questions garment businesses ask us",
   faqs: [
-    { q: "What is garment ERP software?", a: "Garment ERP software connects everything an apparel business does around an order: costing, sampling, purchase, stores, production, quality, shipping and accounts. Unlike general ERP, it understands colourways, size ratios, SMV, cut-to-pack and buyer inspections." },
-    { q: "Who is TARGET 360 for?", a: "Garment manufacturers, exporters, buying houses and fashion brands. Each has products made for it: TARGET 360 ERP and Quick OB for factories, Target BMS and Inspection On Go for buying houses, and TARGET 360 for Brands for product development." },
+    { q: "What is garment ERP software?", a: "Garment ERP software connects everything an apparel business does around an order: costing, sampling, purchase, stores, production, quality, shipping and accounts. Unlike general ERP, it understands colorways, size ratios, SMV, cut-to-pack and buyer inspections." },
+    { q: "Who is TARGET 360 for?", a: "Garment manufacturers, exporters, buying houses and fashion brands. Each has products made for it: TARGET 360 ERP and Quick OB for factories, TARGET BMS and Inspection On Go for buying houses, and TARGET 360 for Brands for product development." },
     { q: "Can we start with one module?", a: "Yes. Every product works on its own and shares one database with the rest, so you can start with, for example, Quick OB or Inspection On Go and add the ERP later." },
     { q: "Is TARGET 360 cloud-based?", a: "Yes. TARGET 360 runs in the cloud on web and mobile. Inspection On Go also works offline and syncs when the device reconnects." },
     { q: "How do we get a price?", a: "Pricing depends on the modules, users and units you need. Book a demo and we will walk through your process and send a proposal." },
@@ -195,12 +195,12 @@ export const about = {
 export const ai = {
   title: "Making fashion operations smarter with AI",
   accent: "smarter with AI",
-  lead: "TARGET 360 is an AI platform that covers design through delivery in one system, with live data to help you plan, track and grow.",
+  lead: "TARGET 360 is an AI platform that covers everything from design to delivery in one system, with live data to help you plan, track and grow.",
   benefits: [
     { icon: "clock" as IconName, title: "Faster decisions", text: "AI forecasts trends, manages inventory and helps you respond quickly." },
     { icon: "wallet" as IconName, title: "Lower costs", text: "Routine work is automated and waste is cut." },
-    { icon: "target" as IconName, title: "Demand accuracy", text: "Better forecasts, so fewer market chances are missed." },
-    { icon: "spark" as IconName, title: "Future ready", text: "Data-driven insights that help you adapt to change." },
+    { icon: "target" as IconName, title: "Demand accuracy", text: "Better forecasts, so you miss fewer market opportunities." },
+    { icon: "spark" as IconName, title: "Future-ready", text: "Data-driven insights that help you adapt to change." },
   ],
   features: [
     { icon: "spark" as IconName, title: "AI-powered operations", text: "Find anything fast and reuse what you already have.", points: ["Smart search across the ERP", "Side-by-side comparison of styles, costs and suppliers", "Reuse of existing data"] },
@@ -241,7 +241,7 @@ export const careers = {
 export const partner = {
   title: "Together, the possibilities are endless",
   accent: "",
-  lead: "Join the ASK Technology partner programme to grow together and build collaborations that create mutual success and lasting value.",
+  lead: "Join the ASK Technology partner program to grow together and build collaborations that create mutual success and lasting value.",
   why: [
     { title: "Get new clients", text: "Offer TARGET 360 to garment businesses you already serve." },
     { title: "Reach new markets", text: "Take a proven apparel ERP into new regions and segments." },
@@ -250,7 +250,7 @@ export const partner = {
     { title: "Strengthen your network", text: "Be part of the TARGET 360 ecosystem across the apparel industry." },
     { title: "Make money", text: "Earn on every client you bring and support." },
   ],
-  seo: { title: "Partner with ASK Technology | TARGET 360 Partners", description: "Join the TARGET 360 partner programme. Offer garment ERP to your clients with implementation and support from ASK Technology." },
+  seo: { title: "Partner with ASK Technology | TARGET 360 Partners", description: "Join the TARGET 360 partner program. Offer garment ERP to your clients with implementation and support from ASK Technology." },
 };
 
 export const contact = {

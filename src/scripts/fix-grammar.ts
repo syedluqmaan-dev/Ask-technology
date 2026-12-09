@@ -36,7 +36,7 @@ function diff(before: Record<string, unknown>, after: Record<string, unknown>) {
   return data;
 }
 
-for (const collection of ["products"] as const) {
+for (const collection of ["products", "solutions", "industries", "case-studies", "countries", "cities", "testimonials", "clients"] as const) {
   const { docs } = await payload.find({ collection, limit: 100, depth: 0, draft: true, overrideAccess: true });
   for (const doc of docs) {
     const changed: string[] = [];
@@ -46,7 +46,7 @@ for (const collection of ["products"] as const) {
     const live = (await payload.find({ collection, where: { id: { equals: doc.id } }, depth: 0, draft: false, overrideAccess: true })).docs[0] as unknown as Record<string, unknown> | undefined;
     const strip = (o?: Record<string, unknown>) => JSON.stringify({ ...o, updatedAt: 0, _status: 0 });
     const pendingDraft = doc._status === "draft" && live && strip(live) !== strip(doc as never);
-    console.log(`\n${collection}/${doc.slug} (${pendingDraft ? "live copy + unpublished draft" : "live"}): ${changed.length} change(s)`);
+    console.log(`\n${collection}/${(doc as { slug?: string }).slug ?? doc.id} (${pendingDraft ? "live copy + unpublished draft" : "live"}): ${changed.length} change(s)`);
     for (const c of changed) console.log("   " + c);
     if (!WRITE) continue;
     const opts = { collection, id: doc.id, overrideAccess: true, depth: 0, context: { disableRevalidate: true } } as const;
@@ -55,9 +55,9 @@ for (const collection of ["products"] as const) {
       // Payload saves on top of the latest version (the draft), so every field the draft changed is reset to its live value.
       const keepLive = Object.fromEntries(Object.keys(diff(live!, doc as never)).map((k) => [k, liveFixed[k] ?? null]));
       await payload.update({ ...opts, data: { ...keepLive, ...diff(live!, liveFixed), _status: "published" } as never });
-      await payload.update({ ...opts, draft: true, data: { ...diff(liveFixed, fixed), ...diff(live!, liveFixed), _status: "draft" } as never });
+      await payload.update({ ...opts, draft: true, data: { ...diff(live!, liveFixed), ...diff(liveFixed, fixed), _status: "draft" } as never });
     } else {
-      await payload.update({ ...opts, data: { ...diff(doc as never, fixed), _status: "published" } as never });
+      await payload.update({ ...opts, data: { ...diff(doc as never, fixed), ...("_status" in doc ? { _status: "published" } : {}) } as never });
     }
   }
 }
@@ -67,12 +67,20 @@ for (const slug of ["home-page", "about-page", "ai-page", "careers-page", "partn
   const changed: string[] = [];
   const fixed = walk(g, "", changed) as Record<string, unknown>;
   if (!changed.length) continue;
-  console.log(`\n${slug} (${g._status ?? "no drafts"}): ${changed.length} change(s)`);
+  const live = g._status === "draft" ? ((await payload.findGlobal({ slug, depth: 0, draft: false, overrideAccess: true })) as unknown as Record<string, unknown>) : undefined;
+  const strip = (o?: Record<string, unknown>) => JSON.stringify({ ...o, updatedAt: 0, _status: 0 });
+  const pendingDraft = !!live && strip(live) !== strip(g);
+  console.log(`\n${slug} (${pendingDraft ? "live copy + unpublished draft" : "live"}): ${changed.length} change(s)`);
   for (const c of changed) console.log("   " + c);
-  if (WRITE) {
-    const data = diff(g, fixed);
-    if (g._status) data._status = g._status;
-    await payload.updateGlobal({ slug, overrideAccess: true, depth: 0, context: { disableRevalidate: true }, data: data as never });
+  if (!WRITE) continue;
+  const opts = { slug, overrideAccess: true, depth: 0, context: { disableRevalidate: true } } as const;
+  if (pendingDraft) {
+    const liveFixed = walk(live, "", []) as Record<string, unknown>;
+    const keepLive = Object.fromEntries(Object.keys(diff(live!, g)).map((k) => [k, liveFixed[k] ?? null]));
+    await payload.updateGlobal({ ...opts, data: { ...keepLive, ...diff(live!, liveFixed), _status: "published" } as never });
+    await payload.updateGlobal({ ...opts, draft: true, data: { ...diff(live!, liveFixed), ...diff(liveFixed, fixed), _status: "draft" } as never });
+  } else {
+    await payload.updateGlobal({ ...opts, data: { ...diff(g, fixed), ...("_status" in g ? { _status: "published" } : {}) } as never });
   }
 }
 

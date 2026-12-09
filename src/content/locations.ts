@@ -55,9 +55,9 @@ export const countries: Country[] = [
     products: ["buying-house-management", "garment-inspection-software", "garment-erp-knit-woven"],
     caseStudies: ["padma-textiles-target-bms", "echo-sourcing-asktek-bms"],
     faqs: [
-      { q: "Can TARGET 360 manage suppliers in several countries?", a: "Yes. Target BMS keeps vendors, bids, factory orders and inspections for every supplier in one system, wherever the factory is." },
+      { q: "Can TARGET 360 manage suppliers in several countries?", a: "Yes. TARGET BMS keeps vendors, bids, factory orders and inspections for every supplier in one system, wherever the factory is." },
       { q: "How is support provided in the UAE?", a: "Implementation and support are delivered by the ASK Technology team. Chennai is 1.5 hours ahead of UAE time, so our working day overlaps yours." },
-      { q: "Is it suitable for garment trading companies?", a: "Yes. Target BMS was built for businesses that source from factories rather than own them: costing, vendor bidding, factory orders, inspections and invoicing." },
+      { q: "Is it suitable for garment trading companies?", a: "Yes. TARGET BMS was built for businesses that source from factories rather than own them: costing, vendor bidding, factory orders, inspections and invoicing." },
     ],
     seo: {
       title: "Garment ERP and Buying House Software in Dubai, UAE",
@@ -85,7 +85,7 @@ export const countries: Country[] = [
     products: ["garment-erp-brands", "buying-house-management", "garment-inspection-software"],
     caseStudies: ["echo-sourcing-asktek-bms", "connoisseur-fashions-target-erp", "harpa-retail-plm-erp"],
     faqs: [
-      { q: "Do UK-linked businesses use TARGET 360?", a: "Yes. Echo Sourcing, a design-to-delivery fashion house with a creative hub in London, uses Target BMS, and Connoisseur Fashions manufactures for buyers in the UK and Europe on TARGET 360." },
+      { q: "Do UK-linked businesses use TARGET 360?", a: "Yes. Echo Sourcing, a design-to-delivery fashion house with a creative hub in London, uses TARGET BMS, and Connoisseur Fashions manufactures for buyers in the UK and Europe on TARGET 360." },
       { q: "Can our factories in Asia use the same system?", a: "Yes. Suppliers and factories work in the same system, so specifications, orders and inspection results are shared." },
       { q: "What are support hours for UK customers?", a: "Chennai is 4.5 hours ahead of UK time in summer and 5.5 hours in winter, so UK mornings overlap with our afternoon support hours." },
     ],
@@ -162,21 +162,21 @@ export const cities: City[] = [
     slug: "tiruppur", country: "india", name: "Tiruppur", region: "Tamil Nadu",
     h1: "Garment ERP software for Tiruppur knitwear exporters",
     answer:
-      "Tiruppur knitwear exporters use TARGET 360 to cost colourways, track yarn and fabric through outside knitting, dyeing and printing units, plan sewing lines and follow orders to shipment. It is built for the fast, job-work-heavy way Tiruppur units run export orders.",
+      "Tiruppur knitwear exporters use TARGET 360 to cost colorways, track yarn and fabric through outside knitting, dyeing and printing units, plan sewing lines and follow orders to shipment. It is built for the fast, job-work-heavy way Tiruppur units run export orders.",
     cluster:
       "Tiruppur is India's knitwear capital, producing cotton T-shirts, polos, innerwear and kidswear for buyers in Europe and the US. Few units do every process in-house: yarn goes out for knitting, fabric for dyeing and compacting, panels for printing or embroidery, and comes back to be stitched and packed.",
     makes: ["T-shirts and polos", "Innerwear", "Kidswear", "Nightwear and loungewear"],
     challenges: [
       "Knowing exactly what material is sitting with which job-worker",
-      "Costing many colourways and sizes for small, fast orders",
+      "Costing many colorways and sizes for small, fast orders",
       "Hitting short lead times with no slack in the schedule",
     ],
     products: ["garment-erp-knit-woven", "operation-bulletin-quick-ob", "buying-house-management"],
     faqs: [
-      { q: "Is TARGET 360 used by Tirupur businesses?", a: "Yes. SNQS, a merchandising service based in Tirupur and Chennai that sources apparel for the US, Canada and Western Europe, runs on Target BMS." },
+      { q: "Is TARGET 360 used by Tiruppur businesses?", a: "Yes. SNQS, a merchandising service based in Tiruppur and Chennai that sources apparel for the US, Canada and Western Europe, runs on TARGET BMS." },
       { q: "Can we track fabric sent for dyeing or printing?", a: "Yes. Material movements to and from outside processors are recorded against the order, so you can see what each job-worker holds." },
     ],
-    seo: { title: "Garment ERP Software in Tiruppur | Knitwear ERP", description: "ERP for Tiruppur knitwear exporters: colour-wise costing, job-work tracking for knitting and dyeing, line planning and export invoicing." },
+    seo: { title: "Garment ERP Software in Tiruppur | Knitwear ERP", description: "ERP for Tiruppur knitwear exporters: color-wise costing, job-work tracking for knitting and dyeing, line planning and export invoicing." },
   },
   {
     slug: "chennai", country: "india", name: "Chennai", region: "Tamil Nadu",
@@ -204,7 +204,7 @@ export const cities: City[] = [
     answer:
       "Coimbatore textile and garment businesses use TARGET 360 to connect yarn and fabric stock with garment orders, costing, production planning and quality. It suits groups that run spinning or fabric operations alongside garment units and need one view of material and cost.",
     cluster:
-      "Coimbatore is the centre of Tamil Nadu's spinning and textile machinery industry, and many groups here have moved downstream into fabric and garment making. That means yarn, fabric and finished garments often sit under one management team.",
+      "Coimbatore is the center of Tamil Nadu's spinning and textile machinery industry, and many groups here have moved downstream into fabric and garment making. That means yarn, fabric and finished garments often sit under one management team.",
     makes: ["Yarn and fabric", "Knit and woven garments", "Home textiles"],
     challenges: [
       "Tracking material from yarn to finished garment across units",
@@ -224,7 +224,7 @@ export const cities: City[] = [
     answer:
       "Bengaluru's large woven and knit garment manufacturers and sourcing offices use TARGET 360 for production planning, line balancing, hourly output, inspection and payroll. It fits big multi-unit operations where line efficiency and workforce management decide the margin.",
     cluster:
-      "Bengaluru is one of India's biggest garment manufacturing centres, with large factories around Peenya, Bommanahalli and Mysore Road making formal and casual wear for global brands, and many of those brands keeping sourcing offices in the city.",
+      "Bengaluru is one of India's biggest garment manufacturing centers, with large factories around Peenya, Bommanahalli and Mysore Road making formal and casual wear for global brands, and many of those brands keeping sourcing offices in the city.",
     makes: ["Men's and women's woven wear", "Trousers and shirts", "Casual knitwear"],
     challenges: [
       "Balancing long sewing lines with large, changing workforces",
@@ -262,21 +262,21 @@ export const cities: City[] = [
     slug: "ludhiana", country: "india", name: "Ludhiana", region: "Punjab",
     h1: "Knitwear and woollen garment ERP in Ludhiana",
     answer:
-      "Ludhiana's woollen knitwear and hosiery manufacturers use TARGET 360 to plan seasonal production, track yarn and finished stock, cost styles by colour and size and manage dispatches. It helps units that produce for a short winter season keep stock and cash under control.",
+      "Ludhiana's woollen knitwear and hosiery manufacturers use TARGET 360 to plan seasonal production, track yarn and finished stock, cost styles by color and size and manage dispatches. It helps units that produce for a short winter season keep stock and cash under control.",
     cluster:
-      "Ludhiana is India's centre for woollen and acrylic knitwear: sweaters, cardigans, jackets and winter wear for the domestic market and for export, along with hosiery and T-shirts.",
+      "Ludhiana is India's center for woollen and acrylic knitwear: sweaters, cardigans, jackets and winter wear for the domestic market and for export, along with hosiery and T-shirts.",
     makes: ["Sweaters and cardigans", "Winter jackets", "Hosiery", "Thermal wear"],
     challenges: [
       "Planning a year's output for a short selling season",
       "Holding the right yarn and finished stock without over-producing",
-      "Costing many designs and colours quickly",
+      "Costing many designs and colors quickly",
     ],
     products: ["garment-erp-knit-woven", "garment-erp-brands", "target-360-hrms"],
     faqs: [
       { q: "Does TARGET 360 work for woollen knitwear?", a: "Yes. TARGET 360 ERP is built for knit and woven manufacturers, and inventory, costing and production are configured to your products." },
       { q: "Can it help with seasonal stock?", a: "Inventory forecasting, multi-location stock and reconciliation reports help you see what to make and what is left at season end." },
     ],
-    seo: { title: "Knitwear and Woollen Garment ERP in Ludhiana", description: "ERP for Ludhiana knitwear and hosiery makers: seasonal planning, yarn and finished stock, colour-wise costing and dispatch." },
+    seo: { title: "Knitwear and Woollen Garment ERP in Ludhiana", description: "ERP for Ludhiana knitwear and hosiery makers: seasonal planning, yarn and finished stock, color-wise costing and dispatch." },
   },
   {
     slug: "mumbai", country: "india", name: "Mumbai", region: "Maharashtra",
@@ -293,7 +293,7 @@ export const cities: City[] = [
     ],
     products: ["garment-erp-brands", "buying-house-management", "garment-erp-knit-woven"],
     faqs: [
-      { q: "Can brands manage outside manufacturers?", a: "Yes. Target BMS handles vendor bids, factory orders, time and action plans and inspections with each manufacturer." },
+      { q: "Can brands manage outside manufacturers?", a: "Yes. TARGET BMS handles vendor bids, factory orders, time and action plans and inspections with each manufacturer." },
       { q: "Does TARGET 360 support outlets?", a: "Yes. The outlet management dashboard shows every outlet with real-time reporting." },
     ],
     seo: { title: "Apparel ERP and PLM Software in Mumbai | TARGET 360", description: "PLM and ERP for Mumbai apparel brands and retailers: product development, sourcing, costing, inventory and outlet reporting." },
@@ -313,7 +313,7 @@ export const cities: City[] = [
     ],
     products: ["garment-erp-knit-woven", "target-360-hrms", "operation-bulletin-quick-ob"],
     faqs: [
-      { q: "Can TARGET 360 handle distribution?", a: "Yes. Royal Stitch, a garment manufacturing and distribution business, centralised inventory, sales, purchase, manufacturing, accounting and payroll on Target ERP." },
+      { q: "Can TARGET 360 handle distribution?", a: "Yes. Royal Stitch, a garment manufacturing and distribution business, centralized inventory, sales, purchase, manufacturing, accounting and payroll on TARGET ERP." },
       { q: "Does HRMS cover factory workers?", a: "Yes. Attendance, shifts, overtime and payroll for the whole workforce." },
     ],
     seo: { title: "Hosiery and Garment ERP Software in Kolkata", description: "ERP for Kolkata hosiery, innerwear and menswear makers: volume production, distributor stock, costing and factory payroll." },
@@ -354,7 +354,7 @@ export const cities: City[] = [
     products: ["garment-erp-brands", "garment-erp-knit-woven", "buying-house-management"],
     faqs: [
       { q: "Can online brands use TARGET 360?", a: "Yes. PLM, costing, sourcing and inventory help brands that sell online manage many styles and sizes." },
-      { q: "Can we follow orders at outside manufacturers?", a: "Yes. Factory orders, time and action plans and inspections are tracked per manufacturer in Target BMS." },
+      { q: "Can we follow orders at outside manufacturers?", a: "Yes. Factory orders, time and action plans and inspections are tracked per manufacturer in TARGET BMS." },
     ],
     seo: { title: "Apparel ERP Software in Pune | TARGET 360", description: "ERP and PLM for Pune apparel brands and western Maharashtra garment makers: development, costing, production and inventory." },
   },
@@ -364,7 +364,7 @@ export const cities: City[] = [
     answer:
       "Denim and garment manufacturers in Ahmedabad use TARGET 360 to connect fabric stock with garment orders, cost washes and finishes, plan production and track output to dispatch. It fits groups that make fabric and garments, and garment units buying denim from local mills.",
     cluster:
-      "Ahmedabad has been a textile city for over a century and is one of India's largest denim fabric centres, with garment units making jeans, jackets and casualwear around it.",
+      "Ahmedabad has been a textile city for over a century and is one of India's largest denim fabric centers, with garment units making jeans, jackets and casualwear around it.",
     makes: ["Denim jeans and jackets", "Casualwear", "Fabric and garments"],
     challenges: [
       "Costing washes, finishes and trims on top of fabric",
@@ -428,15 +428,15 @@ export const cities: City[] = [
     makes: ["Shirts and trousers", "Jeans", "Kidswear"],
     challenges: [
       "Moving from registers to a system without stopping work",
-      "Stock across sizes and colours for dealer orders",
-      "Labour costs and attendance",
+      "Stock across sizes and colors for dealer orders",
+      "Labor costs and attendance",
     ],
     products: ["garment-erp-knit-woven", "target-360-hrms", "operation-bulletin-quick-ob"],
     faqs: [
-      { q: "Can TARGET 360 import our existing data?", a: "Yes. Excel import and export make it easier to move from spreadsheets, as SNQS found when adopting Target BMS." },
+      { q: "Can TARGET 360 import our existing data?", a: "Yes. Excel import and export make it easier to move from spreadsheets, as SNQS found when adopting TARGET BMS." },
       { q: "Is training included?", a: "Training for every role is part of the implementation." },
     ],
-    seo: { title: "Readymade Garment ERP Software in Indore", description: "ERP for Indore readymade garment makers: production, size-colour stock, dealer dispatch, costing and payroll." },
+    seo: { title: "Readymade Garment ERP Software in Indore", description: "ERP for Indore readymade garment makers: production, size-color stock, dealer dispatch, costing and payroll." },
   },
   // ─── UAE ───
   {
@@ -454,7 +454,7 @@ export const cities: City[] = [
     ],
     products: ["buying-house-management", "garment-inspection-software", "garment-erp-brands"],
     faqs: [
-      { q: "Can we manage suppliers in India and Bangladesh from Dubai?", a: "Yes. Target BMS holds vendors, bids, factory orders, T&A plans and inspections for every supplier in one system." },
+      { q: "Can we manage suppliers in India and Bangladesh from Dubai?", a: "Yes. TARGET BMS holds vendors, bids, factory orders, T&A plans and inspections for every supplier in one system." },
       { q: "What are support hours for Dubai?", a: "Chennai is 1.5 hours ahead of Dubai, so our support hours cover your working day." },
     ],
     seo: { title: "Garment ERP and Sourcing Software in Dubai", description: "TARGET 360 for Dubai garment traders and sourcing offices: vendor bidding, factory orders, inspections and invoicing." },
@@ -474,7 +474,7 @@ export const cities: City[] = [
     ],
     products: ["garment-erp-knit-woven", "operation-bulletin-quick-ob", "buying-house-management"],
     faqs: [
-      { q: "Can TARGET 360 handle manufacturing and trading together?", a: "Yes. ERP covers your own production, and Target BMS covers orders placed with outside factories." },
+      { q: "Can TARGET 360 handle manufacturing and trading together?", a: "Yes. ERP covers your own production, and TARGET BMS covers orders placed with outside factories." },
     ],
     seo: { title: "Garment Manufacturing ERP Software in Sharjah", description: "ERP for Sharjah garment manufacturers and traders: orders, costing, stores, production, quality and export documents." },
   },
@@ -503,7 +503,7 @@ export const cities: City[] = [
     answer:
       "Apparel retailers, uniform suppliers and sourcing teams in Abu Dhabi use TARGET 360 to manage product specifications, supplier orders, inspections and stock, with clear status for every order placed with manufacturers abroad.",
     cluster:
-      "Abu Dhabi's apparel activity centres on retail groups, government and corporate uniform supply and industrial zones, most of it sourced from manufacturers in South Asia.",
+      "Abu Dhabi's apparel activity centers on retail groups, government and corporate uniform supply and industrial zones, most of it sourced from manufacturers in South Asia.",
     makes: ["Uniform supply", "Retail sourcing", "Corporate apparel"],
     challenges: [
       "Specification control for large uniform contracts",
@@ -521,9 +521,9 @@ export const cities: City[] = [
     slug: "london", country: "united-kingdom", name: "London", region: "England",
     h1: "Fashion PLM and sourcing software in London",
     answer:
-      "London fashion brands and design-led sourcing houses use TARGET 360 to manage product development, sampling, costing, supplier bidding, factory orders and inspection with manufacturers in Asia. Echo Sourcing, which has a creative hub in London, runs on Target BMS.",
+      "London fashion brands and design-led sourcing houses use TARGET 360 to manage product development, sampling, costing, supplier bidding, factory orders and inspection with manufacturers in Asia. Echo Sourcing, which has a creative hub in London, runs on TARGET BMS.",
     cluster:
-      "London is the design and buying centre of UK fashion: brand headquarters, design studios and sourcing houses that develop products in Britain and manufacture overseas.",
+      "London is the design and buying center of UK fashion: brand headquarters, design studios and sourcing houses that develop products in Britain and manufacture overseas.",
     makes: ["Fashion brands", "Design and sourcing houses", "Retail buying teams"],
     challenges: [
       "Keeping specs and samples aligned with overseas factories",
@@ -532,7 +532,7 @@ export const cities: City[] = [
     ],
     products: ["garment-erp-brands", "buying-house-management", "garment-inspection-software"],
     faqs: [
-      { q: "Is TARGET 360 used by a London-linked business?", a: "Yes. Echo Sourcing, a design-to-delivery fashion house with its own factory and a creative hub in London, uses Target BMS to speed up tech pack creation and production timelines." },
+      { q: "Is TARGET 360 used by a London-linked business?", a: "Yes. Echo Sourcing, a design-to-delivery fashion house with its own factory and a creative hub in London, uses TARGET BMS to speed up tech pack creation and production timelines." },
     ],
     seo: { title: "Fashion PLM and Sourcing Software in London", description: "PLM, sampling, supplier orders and inspection status for London fashion brands and sourcing houses. Used by Echo Sourcing." },
   },
@@ -561,7 +561,7 @@ export const cities: City[] = [
     answer:
       "Leicester garment manufacturers use TARGET 360 to plan production, balance lines with SMV, track hourly output, manage material and keep complete records of orders, workers and inspections, which also helps show buyers how and where garments were made.",
     cluster:
-      "Leicester is the UK's largest garment manufacturing centre, supplying fast-turnaround orders to British fashion retailers, and its factories are under close scrutiny from buyers on working conditions and records.",
+      "Leicester is the UK's largest garment manufacturing center, supplying fast-turnaround orders to British fashion retailers, and its factories are under close scrutiny from buyers on working conditions and records.",
     makes: ["Fast-turnaround fashion", "Jersey and knit garments", "Womenswear"],
     challenges: [
       "Very short UK lead times",
@@ -589,7 +589,7 @@ export const cities: City[] = [
     ],
     products: ["buying-house-management", "garment-erp-knit-woven", "garment-inspection-software"],
     faqs: [
-      { q: "Can we manage imports and our own production together?", a: "Yes. Target BMS covers orders placed with suppliers, and TARGET 360 ERP covers your own production and stock." },
+      { q: "Can we manage imports and our own production together?", a: "Yes. TARGET BMS covers orders placed with suppliers, and TARGET 360 ERP covers your own production and stock." },
     ],
     seo: { title: "Apparel ERP Software in Birmingham | TARGET 360", description: "TARGET 360 for Midlands apparel wholesalers, importers and manufacturers: supplier orders, inspections, stock and margins." },
   },
@@ -610,7 +610,7 @@ export const cities: City[] = [
     products: ["garment-erp-knit-woven", "buying-house-management", "operation-bulletin-quick-ob"],
     faqs: [
       { q: "Is TARGET 360 used by Bangladeshi groups?", a: "Yes. Saturn Textiles, with factories across five zones, uses TARGET 360 ERP with operation bulletin planning." },
-      { q: "Can buying offices in Dhaka use Target BMS?", a: "Yes. Buyer costing, vendor bidding, factory orders, T&A and offline inspections are built for buying offices." },
+      { q: "Can buying offices in Dhaka use TARGET BMS?", a: "Yes. Buyer costing, vendor bidding, factory orders, T&A and offline inspections are built for buying offices." },
     ],
     seo: { title: "Garment ERP Software in Dhaka | TARGET 360", description: "ERP for Dhaka RMG groups and buying offices: merchandising, multi-factory stock, planning, SMV and inspections." },
   },
@@ -633,16 +633,16 @@ export const cities: City[] = [
     slug: "narayanganj", country: "bangladesh", name: "Narayanganj", region: "Dhaka Division",
     h1: "Knitwear ERP software in Narayanganj",
     answer:
-      "Knitwear and hosiery manufacturers in Narayanganj use TARGET 360 to manage yarn and fabric stock, knitting and dyeing processes, colour-wise costing, production and export orders.",
+      "Knitwear and hosiery manufacturers in Narayanganj use TARGET 360 to manage yarn and fabric stock, knitting and dyeing processes, color-wise costing, production and export orders.",
     cluster:
-      "Narayanganj, beside Dhaka, is Bangladesh's traditional knitwear and hosiery centre, with many knit composite units producing T-shirts, polos and basics for export.",
+      "Narayanganj, beside Dhaka, is Bangladesh's traditional knitwear and hosiery center, with many knit composite units producing T-shirts, polos and basics for export.",
     makes: ["Knit T-shirts and polos", "Hosiery", "Basics"],
-    challenges: ["Yarn-to-garment material tracking", "Colour-wise costing", "Fast export lead times"],
+    challenges: ["Yarn-to-garment material tracking", "Color-wise costing", "Fast export lead times"],
     products: ["garment-erp-knit-woven", "operation-bulletin-quick-ob", "garment-inspection-software"],
     faqs: [
       { q: "Does TARGET 360 support knit composite units?", a: "Yes. Material, process and production tracking can cover knitting, dyeing and garmenting under one group." },
     ],
-    seo: { title: "Knitwear ERP Software in Narayanganj", description: "ERP for Narayanganj knitwear and hosiery makers: yarn and fabric stock, process tracking, colour costing and export orders." },
+    seo: { title: "Knitwear ERP Software in Narayanganj", description: "ERP for Narayanganj knitwear and hosiery makers: yarn and fabric stock, process tracking, color costing and export orders." },
   },
   {
     slug: "savar-ashulia", country: "bangladesh", name: "Savar and Ashulia", region: "Dhaka Division",

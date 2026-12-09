@@ -19,7 +19,7 @@ export default async function PartnerPage() {
       <section className="page-hero">
         <div className="wrap">
           <Crumbs s={s} items={[{ name: "Partner with us", path: "/partner-with-us" }]} />
-          <p className="kicker">Partner programme</p>
+          <p className="kicker">Partner program</p>
           <h1 className="h1" style={{ fontSize: "clamp(38px, 5vw, 54px)", maxWidth: 820 }}><Accent text={p.title} accent={p.accent} /></h1>
           <p className="lead mt-m" style={{ maxWidth: 700 }}>{p.lead}</p>
           <a className="btn btn-primary mt-l" href="#apply">Apply to partner</a>
