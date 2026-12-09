@@ -31,7 +31,7 @@ export const HomePage = page("home-page", "Home page", [
         label: "Hero",
         fields: [
           link("heroPill", "Announcement pill"),
-          { name: "heroTitle", type: "text", required: true, label: "Main heading (H1)", admin: { description: "Keep the main keyword, “garment ERP software”, in this heading. Put a dash with spaces ( – ) after the product name to show the name on its own big line and the rest as a smaller sentence under it, e.g. Target 360° ERP – A Complete AI-Powered ERP Solution for Apparel Manufacturers." } },
+          { name: "heroTitle", type: "text", required: true, label: "Main heading (H1)", admin: { description: "Keep the main keyword, “garment ERP software”, in this heading. Put a dash with spaces ( – ) after the product name to show the name on its own big line and the rest as a smaller sentence under it, e.g. TARGET 360° ERP – A Complete AI-Powered ERP Solution for Apparel Manufacturers." } },
           { name: "heroAccent", type: "text", label: "Gradient words in the heading", admin: { description: "Copy the exact words from the heading that should show in blue, e.g. “from enquiry to shipment”." } },
           { name: "heroLead", type: "textarea", required: true },
           linesField("heroPoints", "Timeline under the hero (one per line)", "Shown as the animated timeline below the hero, in order. 2 to 6 short items."),
@@ -89,7 +89,7 @@ export const HomePage = page("home-page", "Home page", [
             type: "array",
             label: "Product flow (in order)",
             fields: [
-              { type: "row", fields: [{ name: "stage", type: "text", required: true, label: "Product name on the button", admin: { description: "e.g. Target 360" } }] }, { name: "icon", type: "text", admin: { ...iconPicker, description: "Shown on the card when the product has no logo (Products → Product logo). Click an icon to use it." } },
+              { type: "row", fields: [{ name: "stage", type: "text", required: true, label: "Product name on the button", admin: { description: "e.g. TARGET 360" } }] }, { name: "icon", type: "text", admin: { ...iconPicker, description: "Shown on the card when the product has no logo (Products → Product logo). Click an icon to use it." } },
               { type: "row", fields: [{ name: "headline", type: "text", label: "Short promise", admin: { description: "e.g. Win the order. Keep the margin." } }, { name: "tag", type: "text", label: "Stage label", admin: { description: "e.g. Sampling, Quality, Production" } }] },
               { name: "text", type: "textarea", label: "One line" },
               { name: "product", type: "relationship", relationTo: "products", required: true },
@@ -235,7 +235,7 @@ export const SiteSettings: GlobalConfig = {
             { type: "row", fields: [{ name: "name", type: "text", required: true }, { name: "legalName", type: "text" }] },
             { name: "tagline", type: "text" },
             { name: "description", type: "textarea", admin: { description: "Default description for search engines and AI assistants." } },
-            { name: "footerAbout", type: "textarea", label: "Footer about", admin: { description: "Shown under the logo in the footer. The first line is bold and each line shows on its own line. Written as one line, it breaks after the first comma, e.g. “ASK Technology builds Target 360°,” then “the AI-powered ERP for …” on the next line." } },
+            { name: "footerAbout", type: "textarea", label: "Footer about", admin: { description: "Shown under the logo in the footer. The first line is bold and each line shows on its own line. Written as one line, it breaks after the first comma, e.g. “ASK Technology builds TARGET 360°,” then “the AI-powered ERP for …” on the next line." } },
             { name: "company", type: "group", label: "Registration details (used in legal pages)", fields: [{ name: "registeredName", type: "text" }, { type: "row", fields: [{ name: "cin", type: "text", label: "CIN / LLPIN" }, { name: "gstin", type: "text", label: "GSTIN" }] }] },
             { name: "stats", type: "array", label: "Headline numbers", maxRows: 4, admin: { description: "Used on the About page, and on the home page when Home page → Hero → Numbers under the client logos is empty." }, fields: [{ type: "row", fields: [{ name: "value", type: "text", required: true }, { name: "label", type: "text", required: true }] }] },
           ],

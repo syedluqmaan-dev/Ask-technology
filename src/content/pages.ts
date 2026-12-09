@@ -58,7 +58,7 @@ export type HomeContent = {
 
 export const home: HomeContent = {
   heroPill: { label: "AI-Powered Apparel ERP", href: "/ai-solution" },
-  heroTitle: "Target 360° ERP – A Complete AI-Powered ERP Solution for Knit & Woven Apparel Manufacturers",
+  heroTitle: "TARGET 360° ERP – A Complete AI-Powered ERP Solution for Knit & Woven Apparel Manufacturers",
   heroAccent: "AI-Powered ERP Solution",
   heroLead:
     "Manage your entire apparel manufacturing journey, from enquiry and costing to procurement, inventory, production, quality and shipment — all through one integrated platform.",
@@ -80,14 +80,14 @@ export const home: HomeContent = {
   ],
   problemBridge: "TARGET 360 joins every hand-off into one record.",
   routeEyebrow: "From order to the shipment",
-  routeTitle: "Target 360°: One Connected Software Platform for the Apparel Industry",
+  routeTitle: "TARGET 360°: One Connected Software Platform for the Apparel Industry",
   // Direct answer (40–60 words) for Google featured snippets and AI assistants.
   routeLead:
-    "Target 360° is a suite of apparel ERP solutions from ASK Technology, built for garment manufacturers, exporters, buying houses and fashion brands: Target 360 ERP, Target 360 Brands, Target Inspection On Go, TARGET BMS and Quick OB.",
+    "TARGET 360° is a suite of apparel ERP solutions from ASK Technology, built for garment manufacturers, exporters, buying houses and fashion brands: TARGET 360 ERP, TARGET 360 Brands, TARGET Inspection On Go, TARGET BMS and Quick OB.",
   route: [
-    { stage: "Target 360 ERP", headline: "Win the order. Keep the margin.", text: "Run costing, sampling, orders, and shipment in one system.", tag: "Order to shipment", product: "garment-erp-knit-woven", icon: "factory" },
-    { stage: "Target 360 Brands", headline: "From sample to style, faster.", text: "Track samples, tech packs, and approvals for retail and local brands.", tag: "Sampling", product: "garment-erp-brands", icon: "swatch" },
-    { stage: "Target Inspection On Go", headline: "Inspect anywhere. Report instantly.", text: "Garment and fabric quality checks, online or offline, with PDF reports.", tag: "Quality", product: "garment-inspection-software", icon: "shield" },
+    { stage: "TARGET 360 ERP", headline: "Win the order. Keep the margin.", text: "Run costing, sampling, orders, and shipment in one system.", tag: "Order to shipment", product: "garment-erp-knit-woven", icon: "factory" },
+    { stage: "TARGET 360 Brands", headline: "From sample to style, faster.", text: "Track samples, tech packs, and approvals for retail and local brands.", tag: "Sampling", product: "garment-erp-brands", icon: "swatch" },
+    { stage: "TARGET Inspection On Go", headline: "Inspect anywhere. Report instantly.", text: "Garment and fabric quality checks, online or offline, with PDF reports.", tag: "Quality", product: "garment-inspection-software", icon: "shield" },
     { stage: "TARGET BMS", headline: "Buyers, factories, margins. One view.", text: "Run your buying house from costing to payment.", tag: "Sourcing", product: "buying-house-management", icon: "tag" },
     { stage: "Quick OB", headline: "Plan the line. Track every hour.", text: "Plan operation bulletins, calculate SMV, and track production live.", tag: "Production", product: "operation-bulletin-quick-ob", icon: "clock" },
   ],

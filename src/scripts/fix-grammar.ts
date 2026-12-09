@@ -50,7 +50,10 @@ for (const collection of ["products", "solutions", "industries", "case-studies",
     for (const c of changed) console.log("   " + c);
     if (!WRITE) continue;
     const opts = { collection, id: doc.id, overrideAccess: true, depth: 0, context: { disableRevalidate: true } } as const;
-    if (pendingDraft) {
+    if (doc._status === "draft" && live?._status !== "published") {
+      // Never published: correct the draft only.
+      await payload.update({ ...opts, draft: true, data: { ...diff(doc as never, fixed), _status: "draft" } as never });
+    } else if (pendingDraft) {
       const liveFixed = walk(live, "", []) as Record<string, unknown>;
       // Payload saves on top of the latest version (the draft), so every field the draft changed is reset to its live value.
       const keepLive = Object.fromEntries(Object.keys(diff(live!, doc as never)).map((k) => [k, liveFixed[k] ?? null]));

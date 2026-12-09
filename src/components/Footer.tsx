@@ -47,7 +47,7 @@ export function DemoBand({
 
 /**
  * Footer about text from the CMS. The first line is bold, the rest is normal text, each CMS line on its own line.
- * Text written as one line breaks after its first comma: "ASK Technology builds Target 360°," then
+ * Text written as one line breaks after its first comma: "ASK Technology builds TARGET 360°," then
  * "the AI-powered ERP for …" on the next line. "AI-powered" never breaks at its hyphen.
  */
 /** Keeps hyphenated words such as "AI-powered" on one line. */

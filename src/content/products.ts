@@ -18,7 +18,7 @@ const base = [
     image: "/images/products/manufacturers/enquiry-dashboard.webp",
     headline: "ERP for garment manufacturers and exporters",
     tagline: "Costing, sampling, orders and shipments in one system.",
-    heroTitle: "Target 360 ERP – ERP for Textile & Garment Industries",
+    heroTitle: "TARGET 360 ERP – ERP for Textile & Garment Industries",
     heroAccent: "Textile & Garment Industries",
     heroText: "Unleashing Excellence in Textile & Garment Manufacturing",
     intro:
@@ -126,7 +126,7 @@ const base = [
     image: "/images/products/inspection-on-go/garment-report-hero.webp",
     headline: "Inspect anywhere",
     tagline: "Report the moment you finish.",
-    heroTitle: "Target Inspection On Go – Quality Checks That Move With You",
+    heroTitle: "TARGET Inspection On Go – Quality Checks That Move With You",
     heroAccent: "Move With You",
     heroText: "Built for Quality in the Garment Industry",
     intro:
@@ -140,7 +140,7 @@ const base = [
     ],
     features: [
       { icon: "order" as IconName, title: "Buyer Order Management", text: "Seamlessly handle all aspects of buyer orders, from initial inquiry to direct order creation, enhancing efficiency and customer satisfaction." },
-      { icon: "factory" as IconName, title: "Factory Order", text: "TARGET Inspection On Go creates the Factory Order Sheet (FOS) for trading orders. Once the FOS is generated, the system produces a Projected Profit report, giving merchandisers and management a clear view of the expected margin." },
+      { icon: "factory" as IconName, title: "Factory Order", text: "Create the factory order from the buyer order and link every inspection to it. QA results stay traced from buyer order to factory order, with live inspection status." },
       { icon: "offline" as IconName, title: "Inspection Audits", text: "With TARGET Inspection On Go, QA teams can inspect in the factory even without internet access. The data is saved on the device while offline and uploaded automatically when the connection is back." },
       { icon: "lock" as IconName, title: "Access Control Management", text: "Multi-level access control ensures only authorized personnel can access sensitive data. Access your whole organization structure from anywhere with our cloud-based solution." },
       { icon: "chart" as IconName, title: "Real-Time Reporting with Target MIS", text: "Target MIS serves as a real-time reporting assistant, offering end-to-end traceability from Buyer Order to Factory Order and Inspection Status. It caters to various management levels by providing information in both summarized and detailed formats." },
@@ -176,7 +176,7 @@ const base = [
     image: "/images/products/brands/sampling-dashboard-hero.webp",
     headline: "Sampling and PLM for retail and local brands",
     tagline: "Run samples, tech packs, approvals and orders in one place.",
-    heroTitle: "Target 360 Brands – Garment Sampling, from Sample Brief to Buyer Delivery",
+    heroTitle: "TARGET 360 Brands – Garment Sampling, from Sample Brief to Buyer Delivery",
     heroAccent: "Garment Sampling",
     heroText: "Streamlining the Sampling Process in the Apparel Industry",
     intro:
@@ -311,7 +311,7 @@ const base = [
     image: "/images/hrms-mockup.png",
     headline: "Attendance, payroll and staff records, made simple",
     tagline: "Handle attendance, payroll and staff records with less effort.",
-    heroTitle: "Target 360 HRMS – HR & Payroll Solutions",
+    heroTitle: "TARGET 360 HRMS – HR & Payroll Solutions",
     heroAccent: "HR & Payroll",
     heroText: "Empowering Your Workforce, Streamlining Payroll",
     intro:

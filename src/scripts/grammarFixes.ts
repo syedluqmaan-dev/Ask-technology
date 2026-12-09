@@ -92,6 +92,11 @@ export const GRAMMAR_FIXES: Fix[] = [
   [/\bTarget (BMS|ERP|Apparel ERP)\b/g, "TARGET $1"],
   [/\bAsk Technology\b/g, "ASK Technology"],
   [/\bTirupur\b/g, "Tiruppur"],
+  // Round 3: decisions on the open questions
+  ["TARGET Inspection On Go creates the Factory Order Sheet (FOS) for trading orders. Once the FOS is generated, the system produces a Projected Profit report, giving merchandisers and management a clear view of the expected margin.", "Create the factory order from the buyer order and link every inspection to it. QA results stay traced from buyer order to factory order, with live inspection status."],
+  [/\bFrendi Fashions\b/g, "Frendi Fashion"],
+  [/\bTarget (360|Inspection On Go)/g, "TARGET $1"],
+  [/(\S) {2,}(?=\S)/g, "$1 "],
   // American spelling
   [/\b([Cc])olour/g, "$1olor"],
   [/\b([Cc])entre(s?)\b/g, "$1enter$2"],

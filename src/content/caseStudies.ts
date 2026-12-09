@@ -256,7 +256,7 @@ const base = [
     date: "2025-05-05",
     image: img("CaseStudyFileName_1788782808352.jpg"),
     about:
-      "Established in 1992, Frendi Fashions manufactures and exports ready-made fashion from seven factories with 800 machines and 1,200 employees.",
+      "Established in 1992, Frendi Fashion manufactures and exports ready-made fashion from seven factories with 800 machines and 1,200 employees.",
     challenges: [
       "Separate legacy systems for sourcing, inventory, finance and sales orders",
       "No tracking of materials across warehouses and production",

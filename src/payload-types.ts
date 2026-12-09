@@ -208,7 +208,7 @@ export interface Product {
    */
   tagline: string;
   /**
-   * Optional. Leave empty to use the product name as the heading. Put a dash with spaces ( – ) after the name to show the name on its own big line and the rest as a smaller line under it, e.g. Target 360 HRMS – HR & Payroll Solutions. Press Enter where the line should break on the website.
+   * Optional. Leave empty to use the product name as the heading. Put a dash with spaces ( – ) after the name to show the name on its own big line and the rest as a smaller line under it, e.g. TARGET 360 HRMS – HR & Payroll Solutions. Press Enter where the line should break on the website.
    */
   heroTitle?: string | null;
   /**
@@ -351,7 +351,7 @@ export interface Product {
       }[]
     | null;
   /**
-   * Optional row of icons with a short label, shown under the intro (used on Target 360 HRMS). Leave empty to keep the current row.
+   * Optional row of icons with a short label, shown under the intro (used on TARGET 360 HRMS). Leave empty to keep the current row.
    */
   keyFeatures?:
     | {
@@ -2584,7 +2584,7 @@ export interface HomePage {
     href: string;
   };
   /**
-   * Keep the main keyword, “garment ERP software”, in this heading. Put a dash with spaces ( – ) after the product name to show the name on its own big line and the rest as a smaller sentence under it, e.g. Target 360° ERP – A Complete AI-Powered ERP Solution for Apparel Manufacturers. Press Enter where the line should break on the website.
+   * Keep the main keyword, “garment ERP software”, in this heading. Put a dash with spaces ( – ) after the product name to show the name on its own big line and the rest as a smaller sentence under it, e.g. TARGET 360° ERP – A Complete AI-Powered ERP Solution for Apparel Manufacturers. Press Enter where the line should break on the website.
    */
   heroTitle: string;
   /**
@@ -2690,7 +2690,7 @@ export interface HomePage {
   route?:
     | {
         /**
-         * e.g. Target 360
+         * e.g. TARGET 360
          */
         stage: string;
         /**
@@ -3403,7 +3403,7 @@ export interface SiteSetting {
    */
   description?: string | null;
   /**
-   * Shown under the logo in the footer. The first line is bold and each line shows on its own line. Written as one line, it breaks after the first comma, e.g. “ASK Technology builds Target 360°,” then “the AI-powered ERP for …” on the next line.
+   * Shown under the logo in the footer. The first line is bold and each line shows on its own line. Written as one line, it breaks after the first comma, e.g. “ASK Technology builds TARGET 360°,” then “the AI-powered ERP for …” on the next line.
    */
   footerAbout?: string | null;
   company?: {

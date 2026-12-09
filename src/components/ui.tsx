@@ -241,7 +241,7 @@ export function LinkCard({ href, title, text, icon, cta = "Learn more" }: { href
  * and if the words don't all match, highlights the longest leading part that does.
  */
 /** Phrases that must never split across two lines in a heading, on any screen. */
-const KEEP_TOGETHER = ["Knit & Woven Apparel", "Knit and Woven Apparel", "AI-Powered", "Target 360°", "TARGET 360", "Target 360", "ERP Solution", "ASK Technology"];
+const KEEP_TOGETHER = ["Knit & Woven Apparel", "Knit and Woven Apparel", "AI-Powered", "TARGET 360°", "Target 360°", "TARGET 360", "Target 360", "ERP Solution", "ASK Technology"];
 
 /** Wraps the keep-together phrases in a no-wrap span. */
 export function Nowrap({ text }: { text: string }): React.ReactNode {
