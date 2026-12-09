@@ -3,7 +3,7 @@ import { ClientLogos } from "@/components/ClientLogos";
 import { DemoBand } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { HeroVideo } from "@/components/HeroVideo";
-import { Accent, CaseCard, FaqSection, logoLookup, splitHeading } from "@/components/ui";
+import { Accent, CaseCard, FaqSection, logoLookup, splitHeading, Phrases } from "@/components/ui";
 import { Arrow, Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { Testimonials } from "@/components/Testimonials";
@@ -110,7 +110,7 @@ export default async function HomePage() {
         <div className="wrap">
           <Reveal className="section-head center">
             <p className="eyebrow chapter"><span>01</span>{h.routeEyebrow || "The solution"}</p>
-            <h2 className="h2">{h.routeTitle}</h2>
+            <h2 className="h2"><Phrases text={h.routeTitle} /></h2>
             {h.routeLead && <p className="sub">{h.routeLead}</p>}
           </Reveal>
           {/* Target Suite bento: the first product is the flagship (large gradient card with its screen), the rest sit in a grid beside it.
@@ -167,7 +167,7 @@ export default async function HomePage() {
         <div className="wrap split ai-split">
           <Reveal>
             <p className="eyebrow chapter"><span>02</span>The intelligence</p>
-            <h2 className="h2">{h.aiTitle}</h2>
+            <h2 className="h2"><Phrases text={h.aiTitle} /></h2>
             <p className="sub" style={{ margin: "18px 0 30px" }}>{h.aiLead}</p>
             {/* On phones these become a list of cards. */}
             <div className="grid g2 ai-points" style={{ gap: "24px 28px" }}>
@@ -211,7 +211,7 @@ export default async function HomePage() {
           <div className="why-aside">
             <Reveal>
               <p className="eyebrow chapter"><span>03</span>Why ASK Technology</p>
-              <h2 className="h2">{h.whyTitle}</h2>
+              <h2 className="h2"><Phrases text={h.whyTitle} /></h2>
               {h.whyLead && <p className="sub why-lead">{h.whyLead}</p>}
             </Reveal>
           </div>
@@ -238,7 +238,7 @@ export default async function HomePage() {
           <Reveal className="head-row">
             <div>
               <p className="eyebrow chapter"><span>04</span>The proof</p>
-              <h2 className="h2">{h.storiesTitle}</h2>
+              <h2 className="h2"><Phrases text={h.storiesTitle} /></h2>
             </div>
             <Link className="btn btn-ghost" href="/case-studies">All {cases.length} stories <Arrow /></Link>
           </Reveal>

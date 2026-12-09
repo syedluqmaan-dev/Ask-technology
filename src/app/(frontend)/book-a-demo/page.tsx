@@ -9,6 +9,7 @@ import { getDemoPage, getProducts, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbs } from "@/lib/schema";
 import { telHref, waHref } from "@/lib/format";
+import { Phrases } from "@/components/ui";
 
 export const revalidate = 3600;
 
@@ -33,7 +34,7 @@ export default async function DemoPage() {
       </header>
       <div className="wrap book-grid">
         <div className="bk-intro">
-          <h1 className="h1" style={{ fontSize: "clamp(34px, 4vw, 42px)" }}>{d.title}</h1>
+          <h1 className="h1" style={{ fontSize: "clamp(34px, 4vw, 42px)" }}><Phrases text={d.title} /></h1>
           <p className="sub mt-m">{d.lead}</p>
           <ul className="bk-points" style={{ listStyle: "none", padding: 0, margin: "28px 0 32px", display: "flex", flexDirection: "column", gap: 14, fontSize: 15.5 }}>
             {d.points.map((t) => <li key={t} style={{ display: "flex", gap: 12 }}><Check size={20} />{t}</li>)}

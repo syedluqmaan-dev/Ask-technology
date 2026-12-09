@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DemoBand } from "@/components/Footer";
-import { CaseCard, Crumbs, logoLookup } from "@/components/ui";
+import { CaseCard, Crumbs, logoLookup, Phrases } from "@/components/ui";
 import { Arrow, Check, Icon, productIcon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { getCaseStudies, getCaseStudy, getClients, getProducts, getSettings } from "@/lib/cms";
@@ -45,7 +45,7 @@ export default async function CasePage({ params }: Props) {
                 <time className="small" dateTime={c.date}>{fmtDate(c.date)}</time>
                 {c.location && <span className="small">· {c.location}</span>}
               </div>
-              <h1 className="h1" style={{ fontSize: "clamp(32px,3.8vw,50px)" }}>{c.title}</h1>
+              <h1 className="h1" style={{ fontSize: "clamp(32px,3.8vw,50px)" }}><Phrases text={c.title} /></h1>
               <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 28 }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {logo && <img src={logo} alt={`${c.client} logo`} style={{ width: 64, height: 64, objectFit: "contain", borderRadius: 14, border: "1px solid var(--line)", background: "#fff", padding: 6 }} />}

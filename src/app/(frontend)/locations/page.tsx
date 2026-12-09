@@ -3,7 +3,7 @@ import { DemoBand } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { Arrow } from "@/components/Icon";
-import { PageHero } from "@/components/ui";
+import { PageHero, Phrases } from "@/components/ui";
 import { getCities, getCountries, getSettings, isHiddenCountry } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { itemList } from "@/lib/schema";
@@ -33,7 +33,7 @@ export default async function LocationsPage() {
           <section key={c.slug} className={`section sm${i % 2 ? " bg-tint" : ""}`} aria-labelledby={`c-${c.slug}`}>
             <div className="wrap">
               <Reveal className="head-row" style={{ marginBottom: 28 }}>
-                <h2 className="h2" id={`c-${c.slug}`} style={{ fontSize: "clamp(26px,3vw,36px)" }}>{c.h1}</h2>
+                <h2 className="h2" id={`c-${c.slug}`} style={{ fontSize: "clamp(26px,3vw,36px)" }}><Phrases text={c.h1} /></h2>
                 <Link className="btn btn-ghost btn-sm" href={`/locations/${c.slug}`}>{c.name} overview <Arrow /></Link>
               </Reveal>
               <ul className="places">

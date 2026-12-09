@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LeadForm } from "@/components/LeadForm";
 import { Reveal } from "@/components/Reveal";
-import { Accent, Crumbs, FaqSection, splitHeading } from "@/components/ui";
+import { Accent, Crumbs, FaqSection, splitHeading, Phrases } from "@/components/ui";
 import { Arrow, Check, Icon } from "@/components/Icon";
 
 import { JsonLd } from "@/components/JsonLd";
@@ -73,13 +73,13 @@ export default async function ProductPage({ params }: Props) {
             <div>
               <p className="eyebrow">{p.brand}</p>
               {lines ? (
-                <h1 className="h1 h1-split">
+                <h1 className={`h1 h1-split${lines[0].length > 16 ? " brand-long" : ""}`}>
                   <span className="h1-brand"><Accent text={lines[0]} accent={p.heroAccent} /></span>
                   <span className="sr-only"> – </span>
                   <span className="h1-sub"><Accent text={lines[1]} accent={p.heroAccent} /></span>
                 </h1>
               ) : (
-                <h1 className="h1" style={{ fontSize: heading.length > 40 ? "clamp(30px,3.4vw,46px)" : "clamp(34px,4.4vw,56px)" }}><Accent text={heading} accent={p.heroAccent} /></h1>
+                <h1 className={`h1${heading.length > 40 ? " h1-long" : ""}`} style={heading.length > 40 ? undefined : { fontSize: "clamp(34px,4.4vw,56px)" }}><Accent text={heading} accent={p.heroAccent} /></h1>
               )}
               {p.heroText && <p className="lead" style={{ marginTop: 18 }}>{p.heroText}</p>}
               <div className="btn-row" style={{ marginTop: 30 }}>
@@ -124,7 +124,7 @@ export default async function ProductPage({ params }: Props) {
       {p.stepsTitle && p.stepsImage && (
         <section className="section sm" id="how" aria-labelledby="flow-title">
           <div className="wrap">
-            <Reveal className="section-head center"><p className="eyebrow">Functional Flow</p><h2 className="h2" id="flow-title">{p.stepsTitle}</h2></Reveal>
+            <Reveal className="section-head center"><p className="eyebrow">Functional Flow</p><h2 className="h2" id="flow-title"><Phrases text={p.stepsTitle} /></h2></Reveal>
             <Reveal className="flow-frame">
               <ZoomImage src={p.stepsImage} alt={p.stepsImageAlt || p.stepsTitle} caption={p.stepsTitle} group="flow" />
             </Reveal>

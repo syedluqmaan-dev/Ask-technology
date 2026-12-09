@@ -34,10 +34,27 @@ body { margin: 0; font-family: var(--font-body); color: var(--ink); background: 
    Spaces still collapse as usual. Articles and legal pages lay out their own paragraphs. */
 body { white-space: pre-line; }
 .article { white-space: normal; }
+/* Pictures can't be dragged out or saved with a long press on phones (see components/ImageGuard.tsx). */
+img, video { -webkit-user-drag: none; -webkit-touch-callout: none; }
 /* Even lines, like a typeset page: headings split into balanced lines, and paragraphs never leave a single word
    alone on the last line. Browsers without support simply wrap as before. */
 h1, h2, h3, h4, .h1, .h2, .h3 { text-wrap: balance; }
 p, li, dd, blockquote, figcaption, .sub, .body, .lead, [class*="-text"], [class*="-head"] { text-wrap: pretty; }
+/* Heading phrases (ui.tsx → Phrases): a line breaks between phrases, never inside one. A phrase wider than the
+   screen wraps inside itself, so headings fit every screen. Long words never push past the edge. */
+.phrase { display: inline-block; max-width: 100%; text-wrap: balance; }
+/* Phrases already choose the line breaks: balancing the whole heading would squeeze a phrase and split it. */
+:is(h1, h2, h3, .h1-brand, .h1-sub):has(.ph) { text-wrap: wrap; }
+h1, h2, h3, .h1, .h2, .h3, p, li { overflow-wrap: break-word; }
+@media (max-width: 640px) { .phrase-lead { display: inline; } }
+/* Long page headings scale down with their length, on every screen (hero headings with their own size excluded). */
+.h1:has(> .ph-l) { font-size: clamp(32px, 4.3vw, 54px); line-height: 1.08; }
+.h1:has(> .ph-xl) { font-size: clamp(24px, 2.75vw, 38px); line-height: 1.12; }
+/* Long product headings: sized so each phrase fits on its own line in the hero column, on every screen. */
+.h1.h1-long { font-size: clamp(26px, 2.65vw, 38px); line-height: 1.12; }
+/* A long product name ("Target Inspection On Go") stays on one line in the hero on laptops and desktops. */
+.product-hero .h1-split.brand-long .h1-brand { font-size: .8em; }
+@media (min-width: 1101px) { .product-hero .split.wide-r { grid-template-columns: 1fr 1fr; gap: 56px; } }
 img { max-width: 100%; display: block; }
 a { color: var(--deep); }
 a:hover { color: var(--ink); }

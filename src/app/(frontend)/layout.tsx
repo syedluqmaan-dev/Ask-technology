@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { Consent } from "@/components/Consent";
 import { JsonLd } from "@/components/JsonLd";
 import { LivePreview } from "@/components/LivePreview";
+import { ImageGuard } from "@/components/ImageGuard";
 import { getCaseStudies, getNavigation, getProducts, getSettings } from "@/lib/cms";
 import { organization, website, localBusiness } from "@/lib/schema";
 import { fullAddress, telHref, waHref } from "@/lib/format";
@@ -115,6 +116,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         <main id="main">{children}</main>
         <Footer s={s} columns={columns} />
         <Consent gtmId={s.gtmId} linkedinId={s.linkedinPartnerId} />
+        <ImageGuard />
         <JsonLd data={[organization(s), website(s), localBusiness(s)]} />
         {draft && (
           <>

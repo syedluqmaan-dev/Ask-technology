@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Testimonial } from "@/lib/types";
 import { VideoDialog, youtubeId } from "./VideoDialog";
+import { Phrases } from "./ui";
 
 const INTERVAL = 3000;
 
@@ -56,7 +57,7 @@ export function Testimonials({ items, title = "Hear from our customers", link }:
         <div className="head-row">
           <div>
             <p className="eyebrow">Testimonials</p>
-            <h2 className="h2" id="testimonials-h">{title}</h2>
+            <h2 className="h2" id="testimonials-h"><Phrases text={title} /></h2>
           </div>
           <div className="t-nav">
             {link?.url && (

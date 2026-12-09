@@ -54,6 +54,28 @@ export function sentenceLines(text: string): string {
   return sentences.length >= 2 && sentences.length <= 3 ? sentences.join("\n") : text;
 }
 
+const NB = "\u00a0";
+/** Short words that belong with the word after them: a line never ends on "for", "the", "with"… */
+const BIND_NEXT = /(?<=^|[\s(“"])(a|an|the|to|of|in|on|at|by|as|is|or|and|for|with|from|into|per|via|&)( +)(?=\S)/gi;
+/** Names that never split across two lines. */
+const NAMES = /\b(TARGET|Target|ASK|Quick|Inspection|TARGET 360|Target 360) (360°?|Technology|OB|BMS|HRMS|ERP|On Go|Brands)\b/g;
+
+/**
+ * Typesetting for every CMS text on the site (run where the CMS text is read, lib/cms.ts), so lines break
+ * where a reader expects on every screen: short words stay with the next word ("for⍽apparel", "with⍽TARGET"),
+ * product names stay whole ("TARGET⍽360°", "ASK⍽Technology", "Quick⍽OB"), numbers stay with their unit
+ * ("30⍽minutes", "20+⍽years") and a dash stays with the word before it. Uses no-break spaces: nothing else changes.
+ */
+export function typeset(text: string): string {
+  if (!text || !text.includes(" ")) return text;
+  return text
+    .replace(NAMES, `$1${NB}$2`)
+    .replace(NAMES, `$1${NB}$2`) // "TARGET 360 ERP": second pass joins "360" and "ERP"
+    .replace(BIND_NEXT, `$1${NB}`)
+    .replace(/(?<=^|\s)(\d[\d,.]*[%+]?) +(?=[A-Za-z])/g, `$1${NB}`)
+    .replace(/ ([–—]) /g, `${NB}$1 `);
+}
+
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 export const waHref = (num: string, text?: string) =>
   `https://wa.me/${num.replace(/\D/g, "")}${text ? `?text=${encodeURIComponent(text)}` : ""}`;

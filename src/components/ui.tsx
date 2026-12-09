@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Arrow, Check, Icon, Plus } from "./Icon";
@@ -45,7 +46,7 @@ export function PageHero({
   const text = (
     <div style={aside ? undefined : { maxWidth: 820 }}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h1 className={`h1${small || aside ? " sm" : ""}`}>{title}</h1>
+      <h1 className={`h1${small || aside ? " sm" : ""}`}>{typeof title === "string" ? <Phrases text={title} /> : title}</h1>
       {lead && <p className="lead" style={{ marginTop: 22, maxWidth: 680 }}>{lead}</p>}
       {answer && (
         <div className="answer">
@@ -72,7 +73,7 @@ export function SectionHead({ eyebrow, title, sub, center, id }: { eyebrow?: str
   return (
     <Reveal className={`section-head${center ? " center" : ""}`}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className="h2" id={id}>{title}</h2>
+      <h2 className="h2" id={id}>{typeof title === "string" ? <Phrases text={title} /> : title}</h2>
       {sub && <p className="sub">{sub}</p>}
     </Reveal>
   );
@@ -86,7 +87,7 @@ export function FaqSection({ s, faqs, title = "Frequently asked questions", tint
       <div className="wrap split top">
         <Reveal>
           <p className="eyebrow">FAQs</p>
-          <h2 className="h2">{title}</h2>
+          <h2 className="h2"><Phrases text={title} /></h2>
           <p className="sub" style={{ marginTop: 18 }}>
             Something else on your mind? Call <a href={telHref(s.phone)}>{s.phone}</a> or write to <a href={`mailto:${s.email}`}>{s.email}</a>.
           </p>
@@ -261,16 +262,101 @@ export function splitHeading(text: string): [string, string] | null {
   return rest ? [text.slice(0, m.index), rest] : null;
 }
 
-export function Accent({ text, accent }: { text: string; accent?: string }) {
-  const words = (accent || "").trim().split(/\s+/).filter(Boolean);
-  const lower = text.toLowerCase();
+/** Words a heading line may break before: each starts a new phrase ("… business | with TARGET 360°"). */
+const PHRASE_START = /^(with|for|from|through|to|into|in|on|across|and|that|where|when|while|so|by|of|at|without|via)$/i;
+const NB = /\u00a0/g;
+
+/**
+ * Heading text laid out in phrases, like a typeset page: a line breaks only between phrases, never inside one,
+ * on every screen. A phrase starts at a word such as "with", "for" or "through", after a comma, colon or dash,
+ * and at the highlighted words; the highlighted words and the words after them up to the next phrase stay
+ * together ("textile and garment business"). Each phrase is an inline block: kept whole when it fits the line,
+ * wrapped inside only when the screen is narrower than the phrase itself, so nothing ever overflows.
+ * Lines typed with Enter in the CMS stay as typed.
+ */
+export function Phrases({ text, accent }: { text: string; accent?: string }) {
+  // Long headings get a smaller size (globals.css → .ph-l, .ph-xl), so each phrase still fits on a line.
+  const size = text.length > 70 ? " ph-xl" : text.length > 48 ? " ph-l" : "";
+  return (
+    <span className={`ph${size}`}>
+      {text.split("\n").map((line, li) => (
+        <Fragment key={li}>
+          {li > 0 && "\n"}
+          <PhraseLine line={line} accent={accent} />
+        </Fragment>
+      ))}
+    </span>
+  );
+}
+
+/** Where the highlighted words sit in a line: [start, end), or null. Highlights the longest leading part that matches. */
+function accentRange(line: string, accent?: string): [number, number] | null {
+  const words = (accent || "").replace(NB, " ").trim().split(/\s+/).filter(Boolean);
+  const lower = line.replace(NB, " ").toLowerCase();
   for (let n = words.length; n > 0; n--) {
     const phrase = words.slice(0, n).join(" ");
     if (n < words.length && phrase.length < 4) break;
     const i = lower.indexOf(phrase.toLowerCase());
-    if (i >= 0) return <><Nowrap text={text.slice(0, i)} /><span className="grad-text"><Nowrap text={text.slice(i, i + phrase.length)} /></span><Nowrap text={text.slice(i + phrase.length)} /></>;
+    if (i >= 0) return [i, i + phrase.length];
   }
-  return <Nowrap text={text} />;
+  return null;
+}
+
+function PhraseLine({ line, accent }: { line: string; accent?: string }) {
+  const range = accentRange(line, accent);
+  // Words with their positions. No-break spaces (lib/format.ts → typeset) keep a word with the next one.
+  const words: { start: number; end: number }[] = [];
+  for (const m of line.matchAll(/[^ ]+/g)) words.push({ start: m.index!, end: m.index! + m[0].length });
+  const inAccent = (w: { start: number; end: number }) => !!range && w.start < range[1] && w.end > range[0];
+
+  const groups: { start: number; end: number }[] = [];
+  let prev: { start: number; end: number } | null = null;
+  for (const w of words) {
+    const first = line.slice(w.start, w.end).split("\u00a0")[0];
+    const prevText = prev ? line.slice(prev.start, prev.end) : "";
+    const startsPhrase =
+      !prev ||
+      (inAccent(w) && !inAccent(prev)) ||
+      (!inAccent(w) && PHRASE_START.test(first)) ||
+      /[,:;–—]$/.test(prevText) ||
+      /^[–—]$/.test(first);
+    if (startsPhrase) groups.push({ start: w.start, end: w.end });
+    else groups[groups.length - 1].end = w.end;
+    prev = w;
+  }
+
+  return (
+    <>
+      {groups.map((g, i) => {
+        const text = line.slice(g.start, g.end);
+        if (range && g.start < range[1] && g.end > range[0]) {
+          const a = Math.max(range[0], g.start) - g.start;
+          const b = Math.min(range[1], g.end) - g.start;
+          const highlighted = <span className="phrase">{text.slice(0, a)}<span className="grad-text">{text.slice(a, b)}</span></span>;
+          const rest = text.slice(b);
+          // The highlighted words and the words after them stay together where they fit ("textile and garment business").
+          // On phones the words after may move to the next line, so a narrow screen never leaves one word alone.
+          return (
+            <Fragment key={g.start}>
+              {i > 0 && " "}
+              {rest.trim() ? <span className="phrase phrase-lead">{highlighted}{rest}</span> : highlighted}
+            </Fragment>
+          );
+        }
+        return (
+          <Fragment key={g.start}>
+            {i > 0 && " "}
+            <span className="phrase">{text}</span>
+          </Fragment>
+        );
+      })}
+    </>
+  );
+}
+
+/** Heading with highlighted words, laid out in phrases (see Phrases). */
+export function Accent({ text, accent }: { text: string; accent?: string }) {
+  return <Phrases text={text} accent={accent} />;
 }
 
 /** Compact linked row with icon, as used for "Works well with" in the approved design. */

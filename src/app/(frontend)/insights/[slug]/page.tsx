@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Crumbs, FaqSection, Img, PostCard } from "@/components/ui";
+import { Crumbs, FaqSection, Img, PostCard, Phrases } from "@/components/ui";
 import { DemoBand } from "@/components/Footer";
 import { Arrow } from "@/components/Icon";
 import { Prose } from "@/components/Prose";
@@ -56,7 +56,7 @@ export default async function PostPage({ params }: Props) {
               <time className="small" dateTime={p.date}>{fmtDate(p.date)}</time>
               <span className="small">· {p.readMinutes} min read</span>
             </div>
-            <h1 className="h1" style={{ fontSize: "clamp(32px,3.8vw,50px)" }}>{p.title}</h1>
+            <h1 className="h1" style={{ fontSize: "clamp(32px,3.8vw,50px)" }}><Phrases text={p.title} /></h1>
             <div className="byline">
               <span>By <b>{p.author}</b></span>
               {p.updated && p.updated !== p.date && <span>Updated <time dateTime={p.updated}>{fmtDate(p.updated)}</time></span>}

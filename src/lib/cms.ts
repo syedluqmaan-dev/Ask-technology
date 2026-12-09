@@ -6,7 +6,7 @@ import * as D from "@/content";
 import type {
   CaseStudy, Category, City, Client, Country, Faq, Feature, GlossaryTerm, IconName, Industry, Job, LegalDoc, Post, Product, Rich, Seo, Settings, Solution, Testimonial,
 } from "./types";
-import { lines, sentenceLines } from "./format";
+import { lines as splitLines, sentenceLines, typeset } from "./format";
 import type { HomeContent } from "@/content/pages";
 
 /* ───────────────────────── Connection ───────────────────────── */
@@ -91,9 +91,11 @@ async function global(slug: string): Promise<Doc | null> {
 /** CMS text as typed, trimmed so a stray Enter or space at the start or end never shows as an empty line. */
 const raw = (v: unknown, fb = "") => (typeof v === "string" && v.trim() ? v.trim() : fb);
 /** CMS text for the page: short texts get one sentence per line (format.ts → sentenceLines). */
-const str = (v: unknown, fb = "") => sentenceLines(raw(v, fb));
+const str = (v: unknown, fb = "") => typeset(sentenceLines(raw(v, fb)));
+/** CMS text area → list items, each typeset like other text. */
+const lines = (v: unknown): string[] => splitLines(v).map(typeset);
 /** For optional fields whose help text says "leave empty to hide": an emptied field stays empty; only a never-set field uses the default. */
-const opt = (v: unknown, fb = "") => sentenceLines(v === null || v === undefined ? fb : typeof v === "string" ? v.trim() : fb);
+const opt = (v: unknown, fb = "") => typeset(sentenceLines(v === null || v === undefined ? fb : typeof v === "string" ? v.trim() : fb));
 /** CMS files are served by this same app. Use a relative URL so images load on every domain (www, non-www, Vercel previews). */
 const rel = (u: string) => u.replace(/^https?:\/\/[^/]+(?=\/api\/(?:media|documents)\/file\/)/, "");
 const media = (v: unknown, fb = ""): string => {

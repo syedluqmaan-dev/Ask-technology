@@ -5,6 +5,7 @@ import { CookieSettingsLink } from "./Consent";
 import { FocusHide } from "./FocusHide";
 import { telHref, waHref } from "@/lib/format";
 import type { Settings } from "@/lib/types";
+import { Phrases } from "./ui";
 
 type Col = { title: string; links: { label: string; href: string }[] };
 
@@ -31,7 +32,7 @@ export function DemoBand({
       <div className="wrap">
         <div className="band">
           <div>
-            <h2 className="h2">{title}</h2>
+            <h2 className="h2"><Phrases text={title} /></h2>
             <p>{text}</p>
           </div>
           <div className="btn-row">

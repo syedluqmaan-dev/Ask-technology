@@ -5,6 +5,7 @@ import { useCallback, useState } from "react";
 import { getAttribution, trackLead } from "./Consent";
 import { Turnstile } from "./Turnstile";
 import { CountryCity } from "./CountryCity";
+import { Phrases } from "./ui";
 
 /** Brochure download: name and email first (saved as a lead), then the file opens. Hidden until a brochure is set in Site settings. */
 export function Brochure({ title, text, url }: { title: string; text: string; url: string }) {
@@ -46,7 +47,7 @@ export function Brochure({ title, text, url }: { title: string; text: string; ur
         <div className="brochure">
           <div>
             <p className="eyebrow">Brochure</p>
-            <h2 className="h2" style={{ fontSize: "clamp(26px,2.6vw,34px)" }}>{title}</h2>
+            <h2 className="h2" style={{ fontSize: "clamp(26px,2.6vw,34px)" }}><Phrases text={title} /></h2>
             {text && <p className="sub" style={{ marginTop: 12 }}>{text}</p>}
           </div>
           {state === "ok" ? (

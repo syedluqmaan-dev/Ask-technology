@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { ClientLogos } from "@/components/ClientLogos";
 import { Arrow, Check } from "@/components/Icon";
-import { Crumbs } from "@/components/ui";
+import { Crumbs, Phrases } from "@/components/ui";
 import { getClients, getProducts, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { itemList } from "@/lib/schema";
@@ -47,7 +47,7 @@ export default async function ProductsPage() {
             <Reveal key={p.slug} className={`show${i % 2 ? " flip" : ""}`}>
               <div>
                 <span className="badge">{p.brand} · {p.audienceLabel}</span>
-                <h2 className="h2" style={{ marginTop: 18, fontSize: "clamp(28px,3vw,38px)" }}>{p.name}</h2>
+                <h2 className="h2" style={{ marginTop: 18, fontSize: "clamp(28px,3vw,38px)" }}><Phrases text={p.name} /></h2>
                 <p className="sub" style={{ marginTop: 14 }}>{p.intro}</p>
                 <ul className="ticklist tick2" style={{ marginTop: 22 }}>
                   {p.highlights.map((h) => <li key={h}><Check />{h}</li>)}

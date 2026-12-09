@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MAP_DOTS, MAP_H, MAP_POINTS, MAP_W } from "./worldMapData";
+import { Phrases } from "./ui";
 
 type Place = { slug: string; country: string; city: string; point: keyof typeof MAP_POINTS; hq?: boolean; side: "l" | "r" | "t" | "b" };
 
@@ -26,7 +27,7 @@ export function LocationsMap({ title = "Where we work", lead }: { title?: string
     <section className="locmap" aria-labelledby="locmap-h">
       <div className="locmap-head">
         <p className="eyebrow">Our presence</p>
-        <h2 className="h2" id="locmap-h">{title}</h2>
+        <h2 className="h2" id="locmap-h"><Phrases text={title} /></h2>
         {lead && <p className="sub">{lead}</p>}
       </div>
 
