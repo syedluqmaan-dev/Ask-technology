@@ -1027,7 +1027,7 @@ html, body { overflow-x: clip; }
 .suite-card > a:hover .suite-go svg { transform: translateX(3px); }
 .suite-go svg { transition: transform .2s; }
 
-/* Flagship: Target 360 spans two rows, gradient, with its screen */
+/* Flagship: Target 360 spans up to two rows, gradient, with its screen */
 .suite-card.flagship { grid-row: span var(--rows, 2); }
 .suite-card.flagship > a { padding: 34px; border: 0; background: radial-gradient(600px 320px at 100% 0%, rgba(255,255,255,.18) 0%, transparent 60%), linear-gradient(150deg, var(--deep) 0%, var(--indigo) 55%, var(--sky) 100%); color: #fff; box-shadow: var(--shadow-lg); }
 .suite-card.flagship > a::after { display: none; }
@@ -1041,7 +1041,10 @@ html, body { overflow-x: clip; }
 .flagship .suite-head { font-size: clamp(26px, 2.4vw, 32px); }
 .flagship .suite-text { color: rgba(255,255,255,.85); font-size: 16px; }
 .flagship .suite-go { color: #fff; }
-.suite-shot { display: block; margin: 26px -6px 0; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -30px rgba(10,20,60,.6); transform: rotate(-1.2deg); transition: transform .35s ease; }
+/* The screen sits centred in the space between the text and the link, whatever the card's height. */
+.flagship .suite-text { margin-bottom: 26px; }
+.flagship .suite-go { margin-top: 0; }
+.suite-shot { display: block; margin: auto -6px; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -30px rgba(10,20,60,.6); transform: rotate(-1.2deg); transition: transform .35s ease; }
 .suite-card.flagship > a:hover .suite-shot { transform: rotate(0deg) translateY(-2px); }
 .suite-shot img { display: block; width: 100%; height: auto; }
 
@@ -1049,20 +1052,25 @@ html, body { overflow-x: clip; }
 .suite-logo { height: 44px; max-width: 150px; padding: 7px 12px; border-radius: 12px; display: flex; align-items: center; background: #fff; border: 1px solid var(--line); flex: none; }
 .suite-logo img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
 .flagship .suite-logo { height: 52px; max-width: 170px; border: 0; }
-/* An odd card out at the end spans both columns */
-.suite-card.wide { grid-column: span 2; }
-
+/* The last card stretches to close the row: desktop (three columns) and tablet (two columns) */
+@media (min-width: 1101px) {
+  .suite-card.lg-wide { grid-column: span 2; }
+  .suite-card.lg-full { grid-column: 1 / -1; }
+  .suite-card.lg-full .suite-text { max-width: 78ch; }
+}
 @media (max-width: 1100px) {
   .suite { grid-template-columns: 1fr 1fr; }
   .suite-card.flagship { grid-column: 1 / -1; grid-row: auto; }
+  .suite-card.md-wide { grid-column: 1 / -1; }
   .suite-shot { max-width: 560px; }
 }
 @media (max-width: 640px) {
   .suite { grid-template-columns: 1fr; gap: 14px; }
-  .suite-card.wide { grid-column: auto; }
+  .suite-card.md-wide { grid-column: auto; }
   .suite-card > a, .suite-card.flagship > a { padding: 24px 22px; border-radius: 18px; }
   .suite-head { font-size: 20px; }
-  .suite-shot { margin: 22px 0 0; transform: none; }
+  .flagship .suite-text { margin-bottom: 22px; }
+  .suite-shot { margin: auto 0; transform: none; }
 }
 /* Tablet: flagship card puts text and screen side by side instead of leaving space on the right */
 @media (min-width: 641px) and (max-width: 1100px) {

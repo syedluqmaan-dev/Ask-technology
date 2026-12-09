@@ -1133,7 +1133,11 @@ export interface Testimonial {
    */
   photo?: (number | null) | Media;
   /**
-   * Optional. Paste the YouTube link of this customer's video, e.g. https://www.youtube.com/watch?v=… or https://youtu.be/…. The Watch video button on this quote then plays it on the page. Left empty, the button opens the YouTube link from Home page → Proof → Testimonials.
+   * Turn on once this customer's video is on YouTube, then paste its link below. Off: the quote shows without a video button.
+   */
+  showVideo?: boolean | null;
+  /**
+   * Paste the YouTube link of this customer's video, e.g. https://www.youtube.com/watch?v=… or https://youtu.be/…. The Watch video button on this quote then plays it on the page. Left empty, the button opens the YouTube link from Home page → Proof → Testimonials, or from Site settings.
    */
   videoUrl?: string | null;
   /**
@@ -2178,6 +2182,7 @@ export interface TestimonialsSelect<T extends boolean = true> {
   role?: T;
   company?: T;
   photo?: T;
+  showVideo?: T;
   videoUrl?: T;
   products?: T;
   showOnHome?: T;
@@ -2802,6 +2807,10 @@ export interface HomePage {
    * Leave empty for “Hear from our customers”. Press Enter where the line should break on the website.
    */
   testimonialsTitle?: string | null;
+  /**
+   * Turn on once your customer videos are on YouTube. Off: the link is hidden.
+   */
+  testimonialsLinkShow?: boolean | null;
   /**
    * e.g. Watch customer videos on YouTube
    */
@@ -3648,6 +3657,7 @@ export interface HomePageSelect<T extends boolean = true> {
   proofCase?: T;
   storiesTitle?: T;
   testimonialsTitle?: T;
+  testimonialsLinkShow?: T;
   testimonialsLinkLabel?: T;
   testimonialsLinkUrl?: T;
   whyTitle?: T;

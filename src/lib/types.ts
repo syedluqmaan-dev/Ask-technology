@@ -264,6 +264,8 @@ export type Testimonial = {
   role?: string;
   company?: string;
   photo?: string;
+  /** The Watch video button shows only when this is on in the CMS. */
+  showVideo: boolean;
   /** YouTube link of the customer's video. */
   videoUrl?: string;
   /** Product slugs this quote is about. Empty means it is a general quote. */

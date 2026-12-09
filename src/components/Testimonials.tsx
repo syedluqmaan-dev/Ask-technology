@@ -10,10 +10,10 @@ const INTERVAL = 3000;
 /**
  * Customer quotes in a row of equal-size cards. Auto-advances one card every 3 seconds and loops,
  * pausing while the visitor hovers, touches, focuses or uses the arrows. No auto-play with reduced motion.
- * Every quote has a Watch video button: it plays the quote's own YouTube video in a pop-up when one is set, otherwise
- * it opens the customer videos on YouTube, like the link beside the heading. Renders nothing until real quotes exist in the CMS.
+ * A quote has a Watch video button only when it is switched on in the CMS: it plays the quote's own YouTube video in a pop-up
+ * when one is set, otherwise it opens the customer videos on YouTube (`videos`). The link beside the heading shows only when `link` is given. Renders nothing until real quotes exist in the CMS.
  */
-export function Testimonials({ items, title = "Hear from our customers", link }: { items: Testimonial[]; title?: string; link?: { label: string; url: string } }) {
+export function Testimonials({ items, title = "Hear from our customers", link, videos }: { items: Testimonial[]; title?: string; link?: { label: string; url: string }; videos?: string }) {
   const track = useRef<HTMLUListElement>(null);
   const [paused, setPaused] = useState(false);
   const [video, setVideo] = useState<{ id: string; title: string } | null>(null);
@@ -93,9 +93,9 @@ export function Testimonials({ items, title = "Hear from our customers", link }:
                 <span className="t-mark" aria-hidden="true">“</span>
               </div>
               <blockquote>{t.quote}</blockquote>
-              {/* Every quote has a video button: its own YouTube video when one is set in the CMS, otherwise the customer videos on YouTube. */}
-              {(t.videoUrl || link?.url) && (() => {
-                const href = (t.videoUrl || link?.url)!;
+              {/* Video button only when switched on in the CMS: its own YouTube video when one is set, otherwise the customer videos on YouTube. */}
+              {t.showVideo && (t.videoUrl || videos) && (() => {
+                const href = (t.videoUrl || videos)!;
                 const id = t.videoUrl ? youtubeId(t.videoUrl) : null;
                 const label = t.videoUrl ? `Watch ${t.name}'s video` : "Watch customer videos on YouTube";
                 return id

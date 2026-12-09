@@ -40,7 +40,7 @@ export type HomeContent = {
   storiesTitle: string;
   testimonialsTitle: string;
   /** Link beside the testimonials to the customer videos. Empty URL means the YouTube link in Site settings. */
-  testimonialsLink: { label: string; url: string };
+  testimonialsLink: { show: boolean; label: string; url: string };
   whyTitle: string;
   /** Short intro beside the reasons. */
   whyLead?: string;
@@ -112,7 +112,7 @@ export const home: HomeContent = {
   proofCase: "",
   storiesTitle: "Garment businesses running on TARGET 360",
   testimonialsTitle: "Hear from our customers",
-  testimonialsLink: { label: "Watch customer videos on YouTube", url: "" },
+  testimonialsLink: { show: false, label: "Watch customer videos on YouTube", url: "" },
   whyTitle: "Why Choose ASK Technology",
   whyLead:
     "At ASK Technology, we understand that the right technology partner can make all the difference. Here's why we stand out in the crowded tech landscape.",

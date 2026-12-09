@@ -131,11 +131,12 @@ export const HomePage = page("home-page", "Home page", [
             admin: { description: "The quotes themselves are in Customers → Testimonials, each with an optional YouTube video link." },
             fields: [
               { name: "testimonialsTitle", type: "text", label: "Heading", admin: { description: "Leave empty for “Hear from our customers”." } },
+              { name: "testimonialsLinkShow", type: "checkbox", defaultValue: false, label: "Show the YouTube link beside the heading", admin: { description: "Turn on once your customer videos are on YouTube. Off: the link is hidden." } },
               {
                 type: "row",
                 fields: [
-                  { name: "testimonialsLinkLabel", type: "text", label: "Video link text", admin: { description: "e.g. Watch customer videos on YouTube" } },
-                  { name: "testimonialsLinkUrl", type: "text", label: "Video link", admin: { description: "Your YouTube channel or playlist of customer videos. Leave empty to use the YouTube link in Site settings." } },
+                  { name: "testimonialsLinkLabel", type: "text", label: "Video link text", admin: { condition: (d) => Boolean(d?.testimonialsLinkShow), description: "e.g. Watch customer videos on YouTube" } },
+                  { name: "testimonialsLinkUrl", type: "text", label: "Video link", admin: { condition: (d) => Boolean(d?.testimonialsLinkShow), description: "Your YouTube channel or playlist of customer videos. Leave empty to use the YouTube link in Site settings." } },
                 ],
               },
             ],

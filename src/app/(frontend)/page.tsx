@@ -121,16 +121,22 @@ export default async function HomePage() {
               ...h.across.map((x) => ({ stage: x.title, headline: x.headline, tag: x.tag, text: x.text, icon: x.icon, href: x.href, p: productBy(x.href.replace(/^\/products\//, "").replace(/\/$/, "")) })),
             ];
             const rest = cards.length - 1;
+            // Desktop: the flagship spans at most two rows with up to four cards beside it; any further cards fill rows of three under it.
+            const beside = Math.min(rest, 4);
+            const extra = rest - beside;
             return (
-              <ol className="suite" style={{ "--rows": Math.max(1, Math.ceil(rest / 2)) } as React.CSSProperties}>
+              <ol className="suite" style={{ "--rows": Math.max(1, Math.ceil(beside / 2)) } as React.CSSProperties}>
                 {cards.map((j, i) => {
                   const p = j.p;
                   const href = j.href || (p ? `/products/${p.slug}` : "/products");
                   const flagship = i === 0;
-                  // An odd card out at the end spans both columns so the grid has no gap.
-                  const wide = !flagship && rest % 2 === 1 && i === cards.length - 1;
+                  // The last card stretches so no row has a gap: on desktop (beside the flagship, or in the rows of three under it)
+                  // and on tablet (two columns, flagship on its own row).
+                  const last = !flagship && i === cards.length - 1;
+                  const lg = !last ? "" : extra === 0 ? (beside % 2 === 1 ? " lg-wide" : "") : extra % 3 === 1 ? " lg-full" : extra % 3 === 2 ? " lg-wide" : "";
+                  const md = last && rest % 2 === 1 ? " md-wide" : "";
                   return (
-                    <Reveal as="li" key={j.stage} delay={i * 70} className={`suite-card${flagship ? " flagship" : ""}${wide ? " wide" : ""}`}>
+                    <Reveal as="li" key={j.stage} delay={i * 70} className={`suite-card${flagship ? " flagship" : ""}${lg}${md}`}>
                       <Link href={href} aria-label={`${j.stage}: ${j.headline || p?.tagline || ""}`}>
                         <span className="suite-top">
                           {p?.logo ? (
@@ -254,7 +260,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <Testimonials items={testimonials.filter((t) => t.home)} title={h.testimonialsTitle} link={{ label: h.testimonialsLink.label, url: youtube }} />
+      <Testimonials items={testimonials.filter((t) => t.home)} title={h.testimonialsTitle} link={h.testimonialsLink.show ? { label: h.testimonialsLink.label, url: youtube } : undefined} videos={youtube} />
 
       {/* 8. Brochure (hidden until a PDF is set). */}
       {s.brochure && <Brochure {...s.brochure} />}
