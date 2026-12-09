@@ -1,0 +1,93 @@
+/**
+ * The approved grammar corrections. A string pair replaces that text wherever it appears;
+ * a pair marked `whole` replaces a field only when the field is exactly that text (titles).
+ */
+type Fix = [from: string, to: string] | [from: string, to: string, mode: "whole"];
+
+export const GRAMMAR_FIXES: Fix[] = [
+  // TARGET 360 ERP for Manufacturers
+  ["designed for garment manufacturers, exporters.", "designed for garment manufacturers and exporters."],
+  ["Entails seamlessly handling customer orders and overseeing order fulfillment operations, including the generation of invoices, packing slips, and shipping labels.", "Handles customer orders and order fulfillment from start to finish, including invoices, packing slips and shipping labels."],
+  ["Involves optimizing inventory levels through advanced forecasting techniques to minimize stockouts, alongside managing multi-location warehouses and monitoring material movements.", "Optimizes inventory levels with advanced forecasting to minimize stockouts. Manages multi-location warehouses and tracks every material movement."],
+  ["Measures are implemented throughout the production process, including the capture and analysis of quality data to enhance product quality and compliance.", "Applies quality checks throughout the production process. Captures and analyzes quality data to improve product quality and compliance."],
+  ["Aims to optimize efficiency by implementing real-time monitoring and scheduling to streamline processes. This involves overseeing the tracking of raw materials, work-in-progress, and finished goods to ensure smooth operations throughout the production cycle.", "Improves efficiency with real-time monitoring and scheduling. Tracks raw materials, work-in-progress and finished goods for smooth operations throughout the production cycle."],
+  ["Generate professional invoices tailored to global buyers' requirements, ensuring smooth transactions and financial compliance.", "Generates professional invoices tailored to each global buyer's requirements, ensuring smooth transactions and financial compliance."],
+  ["What does TARGET ERP mean for the textile and garment industries?", "What is TARGET ERP for the textile and garment industry?"],
+  ["optimisation of stock levels", "optimization of stock levels"],
+
+  // TARGET BMS
+  ["TARGET - BMS is a comprehensive business management solution designed to streamline operations and enhance efficiency across various aspects of your business. Our product comprises several modules tailored to address specific needs within your organization. Each module offers powerful functionalities to optimize processes and drive growth. From managing orders to tracking finances, TARGET - BMS empowers you to take control and achieve success in today's competitive landscape.", "TARGET BMS is a complete buying house management solution that streamlines operations and improves efficiency across your business. Its modules are built for the specific needs of a buying house, and each one helps you optimize processes and grow. From managing orders to tracking finances, TARGET BMS keeps you in control in today's competitive market."],
+  ["TARGET - BMS structures the FOS in terms of trading as well as commission basis. Once the FOS is generated, the system provides the Projected Profit report for the merchandiser and the management for a high-level expected margin.", "TARGET BMS creates the Factory Order Sheet (FOS) on a trading or commission basis. Once the FOS is generated, the system produces a Projected Profit report, giving merchandisers and management a clear view of the expected margin."],
+  ["TARGET - BMS acts as a user-friendly tool, especially for the Inspection module, where the QA will be able to inspect in the factory even during the crucial period without internet access. TARGET - BMS captures the data locally while offline and uploads the data back.", "With TARGET BMS, QA teams can inspect in the factory even without internet access. The data is saved on the device while offline and uploaded automatically when the connection is back."],
+  ["Receipt, Payment, Credit Note, Debit Note and Journal Voucher for Buyer, Factory, Supplier and Forwarder", "Accounting Vouchers for Every Party", "whole"],
+  ["TARGET - BMS has covered all the financial accounting vouchers in the most simplified way, so the end user will not hesitate or find it difficult to understand the accounting flow of the application.", "TARGET BMS covers every accounting voucher (receipt, payment, credit note, debit note and journal) for buyers, factories, suppliers and forwarders, in a simple flow that every user can follow."],
+  ["An invitation to bid is a way for business owners to get as many bids from vendors as possible for better pricing in terms of margin fixing. Target BMS boosts the system in fixing the fabrics and accessories cost with margin through the timely online bidding process.", "An invitation to bid lets you collect as many vendor bids as possible, so you get the best price and protect your margin. With timely online bidding, TARGET BMS helps you fix fabric and accessory costs with the right margin."],
+  ["Log Based Buyer Access", "Log-Based Buyer Access", "whole"],
+  ["Operates on a highly secure log-based access system, enhancing overall security and ensuring authorized user stability. Stay confident knowing that your operations are safeguarded against unauthorized access, allowing you to focus on your core tasks with peace of mind.", "Runs on a secure, log-based access system, so only authorized users can get in. Your operations stay protected from unauthorized access, and you can focus on your work with peace of mind."],
+  ["Target BMS provides a user-friendly dashboard", "TARGET BMS provides a user-friendly dashboard"],
+  ["Email Alerts & Reminders for Advance", "Advance Email Alerts & Reminders", "whole"],
+  ["Managing financial transactions seamlessly within point-of-sale operations.", "Manages financial transactions seamlessly within point-of-sale operations."],
+  ["submit their price offers directly to the database", "submit their price offers directly into the system"],
+  ["What insights regarding finances does the Factory Order module give to the management and merchandisers?", "What financial insights does the Factory Order module give management and merchandisers?"],
+  ["What is the significance of Time and Action Planning in timely delivery?", "How does Time and Action Planning help with on-time delivery?"],
+  ["planned implementation dates can be measured against reality in real time", "planned dates are compared with actual dates in real time"],
+  ["TARGET BMS is equipped with user privileges, which means end users are tracked and can access particular information only according to their permissions.", "TARGET BMS uses user privileges: every user's activity is logged, and each user sees only the information their permissions allow."],
+
+  // TARGET Inspection On Go
+  ["Tailored for Garment Industry Quality", "Built for Quality in the Garment Industry", "whole"],
+  ["TARGET - IOG structures the FOS in terms of trading. Once the FOS is generated, the system provides the Projected Profit report for the merchandiser and the management for a high-level expected margin.", "TARGET Inspection On Go creates the Factory Order Sheet (FOS) for trading orders. Once the FOS is generated, the system produces a Projected Profit report, giving merchandisers and management a clear view of the expected margin."],
+  ["TARGET - IOG acts as a user-friendly tool, especially for the Inspection module, where the QA will be able to inspect in the factory even during the crucial period without internet access. TARGET - IOG captures the data locally while offline and uploads the data back.", "With TARGET Inspection On Go, QA teams can inspect in the factory even without internet access. The data is saved on the device while offline and uploaded automatically when the connection is back."],
+  ["Access the entire organization structure from anywhere through our cloud server integrated solution.", "Access your whole organization structure from anywhere with our cloud-based solution."],
+  ["Explore the unique product-tailored inspections through the Target Inspection On Go module. Effortlessly configure a variety of quality check types to ensure each item is properly checked for defects. Web and Mobile Integrated Solution.", "Set up inspections tailored to each product with TARGET Inspection On Go. Easily configure different quality check types, so every item is properly checked for defects, on web and mobile."],
+  ["It enables QA teams to carry out efficient monitoring of inspections by means of web and mobile platforms.", "It lets QA teams monitor inspections efficiently on web and mobile."],
+
+  // TARGET 360 ERP for Brands
+  ["TARGET Garments Sampling is sampling and fashion PLM software", "TARGET 360 Brands is sampling and fashion PLM software"],
+  ["Sampling Costing", "Sample Costing", "whole"],
+  ["Offers a comprehensive overview of fabric, trim requirements, color and size variations, and special instructions. Helps create an accurate cost structure to align with customer expectations and budget.", "Gives a complete view of fabric and trim requirements, color and size variations, and special instructions. Helps you build an accurate cost structure that meets customer expectations and budgets."],
+  ["Streamlines order management by entering precise details, including color, size, and quantity", "Streamlines order management by capturing precise details, including color, size and quantity"],
+  ["What is TARGET ERP Fashion PLM and its impact on reducing time-to-market and sampling costs?", "What is TARGET 360 Fashion PLM, and how does it reduce time-to-market and sampling costs?"],
+  ["What AI-related opportunities does TARGET ERP provide to enhance fashion work?", "What AI tools does TARGET ERP offer fashion teams?"],
+  ["What is the time required for implementing TARGET ERP PLM in the apparel manufacturing sector?", "How long does it take to implement TARGET ERP PLM?"],
+  ["What is the distinction between TARGET ERP and common PLM systems used in various sectors?", "How is TARGET ERP different from general-purpose PLM systems?"],
+  ["Normal PLMs were designed for use across various industries", "General PLM systems were designed for many industries"],
+  ["rather than your teams needing to define them as custom fields", "rather than your team having to set them up as custom fields"],
+  ["In what ways does TARGET ERP maintain the safety of product specifications, materials and suppliers' data?", "How does TARGET ERP keep product, material and supplier data safe?"],
+
+  // Quick OB
+  ["Quick OB – Revolutionizing Operation Bulletin", "Quick OB – Revolutionizing Operation Bulletin Planning", "whole"],
+  ["Planning for Garment Manufacturers", "Built for Garment Manufacturers", "whole"],
+  ["Time & Study Calculation", "Time Study Calculation", "whole"],
+  ["providing insights into production efficiency and potential areas of improvement", "providing insights into production efficiency and areas for improvement"],
+  ["Combine multiple data points like hours worked, individual, and line performance into a single entry.", "Combine hours worked, individual performance and line performance in a single entry."],
+  ["Track the status of line production in real-time.", "Track the status of line production in real time."],
+  ["Streamlining Garment Production - Key Steps", "Streamlining Garment Production – Key Steps"],
+
+  // TARGET 360 HRMS
+  ["Involves maintaining a centralized employee database to manage personnel information such as contact details, employment history, and performance reviews, along with providing an employee self-service portal for accessing personal information, submitting leave requests, and updating details.", "Keeps a central employee database with contact details, employment history and performance reviews. Employees use a self-service portal to view their details, request leave and update their information."],
+  ["Tracking utilizes an automated system to record employee attendance, hours worked, and overtime, often integrating with biometric devices or mobile apps for accurate time capture.", "Records attendance, hours worked and overtime automatically, with biometric devices or mobile apps for accurate time capture."],
+  ["Includes comprehensive functionality to calculate salaries, deductions, and taxes accurately, along with automated payroll runs that cover direct deposit, check printing, and tax filing.", "Calculates salaries, deductions and taxes accurately, with automated payroll runs that cover direct deposit, check printing and tax filing."],
+  ["Encompasses the management of employee benefits such as health insurance, retirement plans, and flexible spending accounts, including enrollment management, eligibility tracking, and employee self-service for benefits selection.", "Manages employee benefits such as health insurance, retirement plans and flexible spending accounts, including enrollment, eligibility tracking and employee self-service."],
+  ["Involves implementing a performance appraisal system for setting goals, conducting evaluations, and providing feedback, supported by performance dashboards and analytics for tracking employee performance and identifying areas for improvement.", "Provides a performance appraisal system for setting goals, running evaluations and giving feedback. Dashboards and analytics track performance and show areas for improvement."],
+  ["identify areas of improvement", "identify areas for improvement"],
+  ["Target HRMS", "TARGET 360 HRMS"],
+
+  // Home page
+  ["Tailored Ai Solutions", "Tailored AI Solutions", "whole"],
+  ["Target 360 is Flexible, customizable solutions designed for every segment of the apparel industry -manufacturing & buying houses.", "TARGET 360 offers flexible, customizable solutions for every segment of the apparel industry, from manufacturers to buying houses."],
+  ["Target 360 is Flexible, customizable solutions designed for every segment of the apparel industry - manufacturing & buying houses.", "TARGET 360 offers flexible, customizable solutions for every segment of the apparel industry, from manufacturers to buying houses."],
+];
+
+/** Applies every correction to one text; `hit` is told which ones matched. */
+export function fixText(text: string, hit?: (i: number) => void): string {
+  let out = text;
+  GRAMMAR_FIXES.forEach(([from, to, mode], i) => {
+    if (mode === "whole") {
+      if (out.trim() === from) { out = to; hit?.(i); }
+    } else if (out.includes(from)) {
+      out = out.split(from).join(to);
+      hit?.(i);
+    }
+  });
+  return out;
+}
