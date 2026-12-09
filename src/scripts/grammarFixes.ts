@@ -97,12 +97,22 @@ export const GRAMMAR_FIXES: Fix[] = [
   [/\bFrendi Fashions\b/g, "Frendi Fashion"],
   [/\bTarget (360|Inspection On Go)/g, "TARGET $1"],
   [/(\S) {2,}(?=\S)/g, "$1 "],
+  // Round 4: Insights, Glossary, Careers, Legal (clear errors and the agreed name and spelling rules)
+  [/\b(?:AskTek|Asktek) (?:Technology|Solutions)\b/g, "ASK Technology"],
+  [/\b(?:AskTek|Asktek)\.net\b/g, "asktek.net"],
+  [/\b(?:AskTek|Asktek)\b/g, "ASKTEK"],
+  [/\bTARGET - (BMS|IOG|Inspection On Go)\b/g, "TARGET $1"],
+  [/(\w)\.\.(?=\s|$)/g, "$1."],
+  [/\b([Aa]) (operation|operational)\b/g, "$1n $2"],
+  [/\b([Mm])etre(s?)\b/g, "$1eter$2"],
   // American spelling
   [/\b([Cc])olour/g, "$1olor"],
   [/\b([Cc])entre(s?)\b/g, "$1enter$2"],
   [/\b([Ll])abour\b/g, "$1abor"],
   [/\bprogramme\b/g, "program"],
-  [/\b(synchroni|digitali|centrali|unauthori|recogni|organi|optimi|minimi|maximi|customi|standardi|utili|prioriti|categori|summari|visuali|speciali|reali|catal)s(e|es|ed|ing|ation|ations)\b/g, "$1z$2"],
+  [/\b(synchroni|digitali|centrali|unauthori|recogni|organi|optimi|minimi|maximi|customi|standardi|utili|prioriti|categori|summari|visuali|speciali|reali|catal|decentrali)s(e|es|ed|ing|ation|ations|able)\b/g, "$1z$2"],
+  // Proper names keep their own spelling.
+  [/\bChennai Trade Center\b/g, "Chennai Trade Centre"],
 ];
 
 /** Applies every correction to one text; `hit` is told which ones matched. */

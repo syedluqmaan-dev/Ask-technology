@@ -117,7 +117,7 @@ export const legalDocs: LegalDoc[] = [
 <h2 id="use">1. Using the website</h2>
 <p>You may browse the website and share links to it for lawful business purposes. You must not:</p>
 <ul>
-<li>attempt to gain unauthorised access to the website, its servers or the content management system</li>
+<li>attempt to gain unauthorized access to the website, its servers or the content management system</li>
 <li>introduce malware, run automated attacks, or overload the website</li>
 <li>submit false information, spam or content you do not have the right to share through our forms</li>
 <li>scrape or copy substantial parts of the website for a competing service</li>
@@ -128,7 +128,7 @@ export const legalDocs: LegalDoc[] = [
 <p>Product descriptions, customer stories and articles are provided for general information. They describe typical capabilities and results reported by specific customers; your results will depend on your business, data and implementation. Nothing on the website is an offer capable of acceptance. The features, pricing and terms of TARGET 360 are set out in a separate proposal and agreement.</p>
 
 <h2 id="ip">3. Intellectual property</h2>
-<p>The website, its text, design, graphics, logos and software, and the names ASK Technology, TARGET 360, Target BMS, Quick OB and Inspection On Go, belong to ASK Technology or its licensors. Customer names and logos belong to their owners and are shown with permission. You may not use them without written consent.</p>
+<p>The website, its text, design, graphics, logos and software, and the names ASK Technology, TARGET 360, TARGET BMS, Quick OB and Inspection On Go, belong to ASK Technology or its licensors. Customer names and logos belong to their owners and are shown with permission. You may not use them without written consent.</p>
 
 <h2 id="links">4. Links to other websites</h2>
 <p>We are not responsible for the content or practices of websites we link to, including Cal.com for booking and social media platforms.</p>
@@ -187,7 +187,7 @@ export const legalDocs: LegalDoc[] = [
       html: `
 <p>The information on {{site}} is published by {{company}} in good faith for general information about ASK Technology and the TARGET 360 products.</p>
 <h2 id="results">Customer stories and results</h2>
-<p>Customer stories describe the experience of named customers, in their words or summarised from their accounts. Figures such as time saved or efficiency gained are results those customers reported. They are not a promise of the same results for every business.</p>
+<p>Customer stories describe the experience of named customers, in their words or summarized from their accounts. Figures such as time saved or efficiency gained are results those customers reported. They are not a promise of the same results for every business.</p>
 <h2 id="articles">Articles and guides</h2>
 <p>Articles, guides and glossary entries explain industry practice in general terms. They are not legal, tax, financial or engineering advice. Industry news articles reflect information available at the time of writing and may become outdated.</p>
 <h2 id="products">Product information</h2>
@@ -251,7 +251,7 @@ export const legalDocs: LegalDoc[] = [
       html: `
 <p>We want everyone to be able to use {{site}}, including people who use screen readers, keyboard navigation, magnification or voice control.</p>
 <h2 id="standard">Our standard</h2>
-<p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. The website uses semantic headings and landmarks, text alternatives for images, visible keyboard focus, sufficient colour contrast, labelled form fields with clear error messages, and respects your device's reduced-motion setting.</p>
+<p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. The website uses semantic headings and landmarks, text alternatives for images, visible keyboard focus, sufficient color contrast, labelled form fields with clear error messages, and respects your device's reduced-motion setting.</p>
 <h2 id="known">Known limitations</h2>
 <ul>
 <li>The demo booking calendar is provided by Cal.com; its accessibility is managed by Cal.com. If you cannot use it, call {{phone}} or email {{email}} and we will book for you.</li>

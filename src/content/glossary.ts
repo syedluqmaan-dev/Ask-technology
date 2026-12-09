@@ -117,7 +117,7 @@ const terms: G[] = [
     slug: "cut-to-pack-ratio", term: "Cut-to-pack ratio",
     short: "Cut-to-pack ratio is the number of garments packed divided by the number cut, shown as a percentage, and measures losses between cutting and shipment.",
     body: [
-      "If 10,000 pieces are cut and 9,850 are packed, the ratio is 98.5%. Rejections, fabric faults, miscounts and missing pieces all reduce it, and every lost piece carries its fabric and labour cost.",
+      "If 10,000 pieces are cut and 9,850 are packed, the ratio is 98.5%. Rejections, fabric faults, miscounts and missing pieces all reduce it, and every lost piece carries its fabric and labor cost.",
     ],
     related: ["wip", "marker-efficiency"], product: "garment-erp-knit-woven",
   },
@@ -131,15 +131,15 @@ const terms: G[] = [
   },
   {
     slug: "fabric-consumption", term: "Fabric consumption",
-    short: "Fabric consumption is the quantity of fabric needed per garment, in metres, yards or kilograms, including allowances for shrinkage and wastage.",
+    short: "Fabric consumption is the quantity of fabric needed per garment, in meters, yards or kilograms, including allowances for shrinkage and wastage.",
     body: [
       "It is worked out from the pattern, marker efficiency and the fabric's width or GSM, and it drives both the cost sheet and the fabric booking. An error here is multiplied by every piece in the order.",
     ],
     related: ["marker-efficiency", "gsm", "costing-sheet", "bom"], product: "garment-erp-knit-woven",
   },
   {
-    slug: "gsm", term: "GSM (grams per square metre)",
-    short: "GSM is the weight of a fabric in grams per square metre, used to specify knit fabrics and to calculate fabric consumption by weight.",
+    slug: "gsm", term: "GSM (grams per square meter)",
+    short: "GSM is the weight of a fabric in grams per square meter, used to specify knit fabrics and to calculate fabric consumption by weight.",
     body: [
       "A light T-shirt jersey might be 140 to 160 GSM and a fleece sweatshirt 280 to 320 GSM. Knit fabric is often bought by weight, so GSM links the garment's area to the kilograms you need to buy.",
     ],
@@ -149,7 +149,7 @@ const terms: G[] = [
     slug: "bom", term: "BOM (bill of materials)",
     short: "A bill of materials lists every material and trim needed to make a garment, with quantities per piece, so the whole order's purchase requirement can be calculated.",
     body: [
-      "A garment BOM covers fabric, lining, thread, buttons, zips, labels, tags, polybags and cartons, often by colour and size. When the BOM is linked to the cost sheet and the order, purchase works to the approved cost.",
+      "A garment BOM covers fabric, lining, thread, buttons, zips, labels, tags, polybags and cartons, often by color and size. When the BOM is linked to the cost sheet and the order, purchase works to the approved cost.",
     ],
     related: ["costing-sheet", "tech-pack", "trims"], product: "garment-erp-knit-woven",
   },
@@ -173,7 +173,7 @@ const terms: G[] = [
     slug: "cmt", term: "CMT (cut, make, trim)",
     short: "CMT is a manufacturing arrangement where the buyer supplies the fabric and the factory charges only for cutting, sewing and trimming the garments.",
     body: [
-      "CMT pricing is mainly labour and overhead, so it is calculated from SMV, the factory's cost per minute and expected efficiency. It is also used to describe the labour part of a full FOB cost.",
+      "CMT pricing is mainly labor and overhead, so it is calculated from SMV, the factory's cost per minute and expected efficiency. It is also used to describe the labor part of a full FOB cost.",
     ],
     related: ["smv", "fob", "costing-sheet"],
   },
@@ -209,13 +209,13 @@ const terms: G[] = [
   },
   {
     slug: "lab-dip", term: "Lab dip",
-    short: "A lab dip is a small swatch of fabric or yarn dyed to match the buyer's colour standard, sent for approval before bulk dyeing.",
-    body: ["Colour is approved under specified light sources. Lab dip approval is one of the first milestones on a T&A calendar because bulk fabric cannot be dyed without it."],
+    short: "A lab dip is a small swatch of fabric or yarn dyed to match the buyer's color standard, sent for approval before bulk dyeing.",
+    body: ["Color is approved under specified light sources. Lab dip approval is one of the first milestones on a T&A calendar because bulk fabric cannot be dyed without it."],
     related: ["strike-off", "time-and-action-calendar"],
   },
   {
     slug: "strike-off", term: "Strike-off",
-    short: "A strike-off is a sample of a print or embroidery on the actual fabric, submitted for buyer approval of colours and placement before bulk printing.",
+    short: "A strike-off is a sample of a print or embroidery on the actual fabric, submitted for buyer approval of colors and placement before bulk printing.",
     body: ["Like the lab dip, it is an approval milestone that must be cleared early so bulk printing does not delay cutting."],
     related: ["lab-dip"],
   },
@@ -239,7 +239,7 @@ const terms: G[] = [
   },
   {
     slug: "packing-list", term: "Packing list",
-    short: "A packing list details how a shipment is packed: carton numbers, contents by style, colour and size, quantities, and net and gross weights.",
+    short: "A packing list details how a shipment is packed: carton numbers, contents by style, color and size, quantities, and net and gross weights.",
     body: ["It is used by customs, freight forwarders and the buyer's warehouse, and must match the commercial invoice exactly."],
     related: ["commercial-invoice"], product: "garment-erp-knit-woven",
   },
@@ -253,7 +253,7 @@ const terms: G[] = [
     slug: "apparel-erp", term: "Apparel ERP",
     short: "Apparel ERP is enterprise resource planning software built for garment businesses, connecting orders, costing, materials, production, quality, shipping and accounts in one system.",
     body: [
-      "General ERP systems do not know about colourways, size ratios, SMV, cut-to-pack or AQL. An apparel ERP handles these natively, so the order, BOM, production and inspection all refer to the same style, colour and size breakdown.",
+      "General ERP systems do not know about colorways, size ratios, SMV, cut-to-pack or AQL. An apparel ERP handles these natively, so the order, BOM, production and inspection all refer to the same style, color and size breakdown.",
     ],
     related: ["apparel-plm", "bom", "ppc"], product: "garment-erp-knit-woven",
   },

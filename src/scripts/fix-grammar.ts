@@ -36,7 +36,7 @@ function diff(before: Record<string, unknown>, after: Record<string, unknown>) {
   return data;
 }
 
-for (const collection of ["products", "solutions", "industries", "case-studies", "countries", "cities", "testimonials", "clients"] as const) {
+for (const collection of ["products", "solutions", "industries", "case-studies", "countries", "cities", "testimonials", "clients", "posts", "glossary", "jobs", "legal"] as const) {
   const { docs } = await payload.find({ collection, limit: 100, depth: 0, draft: true, overrideAccess: true });
   for (const doc of docs) {
     const changed: string[] = [];

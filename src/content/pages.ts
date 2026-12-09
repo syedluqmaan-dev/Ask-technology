@@ -124,7 +124,7 @@ export const home: HomeContent = {
     { icon: "mobile", title: "On every device your teams carry", text: "Web, tablet and phone, with a dashboard for each role: in the office, on the floor or at a supplier's unit." },
     { icon: "shield", title: "Still here after launch day", text: "Technical support, updates and improvements continue after go-live, and the system grows with your business." },
   ],
-  ceoQuote: "Our ERP is customisable for all apparel manufacturers to buying houses.",
+  ceoQuote: "Our ERP is customizable for all apparel manufacturers to buying houses.",
   ceoName: "Mohammed Salahuddin",
   ceoRole: "Founder & CEO, ASK Technology",
   faqTitle: "Questions garment businesses ask us",

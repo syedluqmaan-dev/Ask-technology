@@ -36,12 +36,12 @@ export const posts: Post[] = [
     author: "ASK Technology",
     body: {
       html: `
-<p><strong>Apparel ERP is software that runs a garment business around its orders.</strong> It connects costing, sampling, purchase, stores, production, quality, shipping and accounts, so every department works from the same style, colour and size breakdown instead of its own spreadsheet.</p>
+<p><strong>Apparel ERP is software that runs a garment business around its orders.</strong> It connects costing, sampling, purchase, stores, production, quality, shipping and accounts, so every department works from the same style, color and size breakdown instead of its own spreadsheet.</p>
 <h2 id="how-it-differs">How apparel ERP differs from general ERP</h2>
-<p>General ERP and accounting systems are built for products with one code and one quantity. A garment order is different. One style becomes many colourways and sizes, each with its own fabric and trim requirement, and moves through processes such as cutting, sewing, washing, finishing and inspection that general software does not know about.</p>
+<p>General ERP and accounting systems are built for products with one code and one quantity. A garment order is different. One style becomes many colorways and sizes, each with its own fabric and trim requirement, and moves through processes such as cutting, sewing, washing, finishing and inspection that general software does not know about.</p>
 <p>An apparel ERP understands these things natively:</p>
 <ul>
-<li><strong>Colour and size matrices</strong> on orders, BOMs, purchase and stock</li>
+<li><strong>Color and size matrices</strong> on orders, BOMs, purchase and stock</li>
 <li><strong>Costing sheets</strong> that build up fabric, trims, CMT, processes and margin</li>
 <li><strong>Time and action calendars</strong> with planned and actual dates for every milestone</li>
 <li><strong>SMV, operation bulletins and line efficiency</strong> for the sewing floor</li>
@@ -76,7 +76,7 @@ export const posts: Post[] = [
 <li><strong>Look for people who stay.</strong> Training for every role and support after go-live matter more than any feature list.</li>
 </ol>
 <h2 id="target-360">Where TARGET 360 fits</h2>
-<p>TARGET 360 by ASK Technology is an apparel ERP with products for each type of business: <a href="/products/garment-erp-knit-woven">TARGET 360 ERP</a> for manufacturers and exporters, <a href="/products/buying-house-management">Target BMS</a> for buying houses, <a href="/products/garment-erp-brands">TARGET 360 for Brands</a> for product development, <a href="/products/operation-bulletin-quick-ob">Quick OB</a> for line planning, <a href="/products/garment-inspection-software">Inspection On Go</a> for quality and <a href="/products/target-360-hrms">TARGET 360 HRMS</a> for payroll.</p>`,
+<p>TARGET 360 by ASK Technology is an apparel ERP with products for each type of business: <a href="/products/garment-erp-knit-woven">TARGET 360 ERP</a> for manufacturers and exporters, <a href="/products/buying-house-management">TARGET BMS</a> for buying houses, <a href="/products/garment-erp-brands">TARGET 360 for Brands</a> for product development, <a href="/products/operation-bulletin-quick-ob">Quick OB</a> for line planning, <a href="/products/garment-inspection-software">Inspection On Go</a> for quality and <a href="/products/target-360-hrms">TARGET 360 HRMS</a> for payroll.</p>`,
     },
     faqs: [
       { q: "What does ERP stand for?", a: "Enterprise resource planning: software that connects a company's core processes, such as orders, purchase, inventory, production and accounts, in one system." },
@@ -99,7 +99,7 @@ export const posts: Post[] = [
 <h3>Versions</h3>
 <p>The merchandiser's cost sheet, the purchase team's BOM and the planner's schedule are separate files. When the buyer changes a trim, one file gets updated. Connoisseur Fashions found that critical data in Excel could be changed or deleted with no trace, which is one reason it moved to TARGET 360.</p>
 <h3>Retyping</h3>
-<p>The same order is typed for sampling, again for purchase, again for production and again for the invoice. Each retype is a chance to get a quantity or a colour wrong. Vijay Garments removed this repeated entry from projections to final orders.</p>
+<p>The same order is typed for sampling, again for purchase, again for production and again for the invoice. Each retype is a chance to get a quantity or a color wrong. Vijay Garments removed this repeated entry from projections to final orders.</p>
 <h3>Timing</h3>
 <p>A spreadsheet is only as current as its last update. Production reports written at the end of the day tell you about problems you can no longer fix that day.</p>
 <h3>Scale</h3>
@@ -199,7 +199,7 @@ export const legacyPosts: { id: number; title: string; date: string; category: s
   { id: 11, date: "2026-05-19", category: "Apparel ERP", title: "Digital Transformation in Manufacturing: Why Reducing Friction Matters More Than Adding More Tools" },
   { id: 12, date: "2026-05-12", category: "Industry update", title: "PM MITRA Textile Park in Telangana: A Big Opportunity for the Textile Industry" },
   { id: 13, date: "2026-05-05", category: "Apparel news", title: "India–New Zealand Free Trade Agreement (FTA): What It Means for Businesses in 2026" },
-  { id: 14, date: "2026-04-28", category: "Inspection On Go", title: "Revolutionizing Garment Quality Control with IOG Software by Ask Technology" },
+  { id: 14, date: "2026-04-28", category: "Inspection On Go", title: "Revolutionizing Garment Quality Control with IOG Software by ASK Technology" },
   { id: 15, date: "2026-04-24", category: "Inspection On Go", title: "Stop Losing Control in Garment Inspections: How Digital Tools Are Transforming Buying Houses" },
   { id: 16, date: "2026-04-22", category: "Quick OB", title: "Garment Exports Are Recovering – But Efficiency Will Decide the Winners" },
   { id: 17, date: "2026-04-16", category: "Apparel ERP", title: "Stop Losing Money in the Cut-to-Pack Black Hole. Get Real-Time Visibility Now." },
@@ -214,7 +214,7 @@ export const legacyPosts: { id: number; title: string; date: string; category: s
   { id: 26, date: "2026-02-04", category: "Apparel news", title: "India–US Trade Deal: A Turning Point for Textile & Apparel Exporter" },
   { id: 27, date: "2026-02-02", category: "Apparel news", title: "Budget 2026–27: The Tech-Driven Threads of India's Textile Future" },
   { id: 28, date: "2026-01-30", category: "Apparel news", title: "India–EU FTA: A Defining Opportunity for Textiles & Apparel!" },
-  { id: 29, date: "2026-01-29", category: "Inspection On Go", title: "Revolutionize Your Garment Inspection with TARGET - Inspection On Go" },
+  { id: 29, date: "2026-01-29", category: "Inspection On Go", title: "Revolutionize Your Garment Inspection with TARGET Inspection On Go" },
   { id: 30, date: "2026-01-27", category: "Quick OB", title: "Production Planning Made Simple & Smart with Quick OB!" },
   { id: 31, date: "2026-01-22", category: "Apparel ERP", title: "Fashion's Digital Tipping Point: Your 2026 Survival Guide" },
   { id: 32, date: "2026-01-21", category: "Apparel ERP", title: "Revolutionizing Apparel Manufacturing: Innovation, Smart Technology, and the Future of Integrated" },
@@ -222,25 +222,25 @@ export const legacyPosts: { id: number; title: string; date: string; category: s
   { id: 34, date: "2025-12-23", category: "Apparel news", title: "Top 10 Garment Manufacturers in India" },
   { id: 35, date: "2025-12-22", category: "Events", title: "ASK Technology at the UEF Trade Summit India 2025" },
   { id: 36, date: "2025-12-05", category: "Apparel ERP", title: "Why Garment ERP Software Matters" },
-  { id: 37, date: "2025-11-10", category: "Apparel ERP", title: "Our \"ERP is customisable for all Apparel manufacturers to buying Houses\": Mohammed Salahuddin" },
+  { id: 37, date: "2025-11-10", category: "Apparel ERP", title: "Our \"ERP is customizable for all Apparel manufacturers to buying Houses\": Mohammed Salahuddin" },
   { id: 38, date: "2025-10-21", category: "Apparel ERP", title: "5 Clear Signs Your Apparel Business Needs ERP Software" },
-  { id: 39, date: "2025-10-07", category: "Apparel ERP", title: "Why Garment ERP Is Critical and How AskTek Delivers It!" },
+  { id: 39, date: "2025-10-07", category: "Apparel ERP", title: "Why Garment ERP Is Critical and How ASKTEK Delivers It!" },
   { id: 40, date: "2025-09-24", category: "Apparel ERP", title: "Stronger Together: Driving Apparel Growth Through Smart Partnerships" },
   { id: 41, date: "2025-09-11", category: "Inspection On Go", title: "Conquer Your Biggest QA Hurdle: How Offline Mobile Inspections Revolutionize Apparel Quality Control" },
   { id: 42, date: "2025-09-08", category: "Inspection On Go", title: "Revolutionize Quality Control: How Inspection On Go (TIOG) is Transforming Garment Manufacturing" },
   { id: 43, date: "2025-08-28", category: "Quick OB", title: "How Operation Bulletin Software Helps Industrial Engineers Balance Cost and Efficiency" },
   { id: 44, date: "2025-08-20", category: "Quick OB", title: "Your Static Reports Are Failing You: How a Live Operational Bulletin Tamed Mass Customization Chaos" },
-  { id: 45, date: "2025-08-18", category: "Apparel ERP", title: "How Target ERP by Ask Technology Solves 5 Key Challenges in the Apparel Industry!" },
+  { id: 45, date: "2025-08-18", category: "Apparel ERP", title: "How TARGET ERP by ASK Technology Solves 5 Key Challenges in the Apparel Industry!" },
   { id: 46, date: "2025-08-14", category: "Apparel ERP", title: "5 Ways Apparel Brands Lose Money Without ERP" },
   { id: 47, date: "2025-08-11", category: "Apparel ERP", title: "From Chaos to Control: How Industrial Engineers Can Win the Apparel Production Battle" },
   { id: 48, date: "2025-07-30", category: "Apparel ERP", title: "Why Excel is Killing Your Factory Efficiency: The Apparel Industry's Wake-Up Call" },
   { id: 49, date: "2025-07-15", category: "Apparel ERP", title: "Choosing the Best ERP for Garment Manufacturing: What No One Tells You" },
   { id: 50, date: "2025-07-15", category: "Apparel ERP", title: "Top 8 Challenges Faced by Garment Manufacturers — and How ERP Software Solves Them" },
   { id: 51, date: "2025-07-04", category: "AI", title: "Harnessing AI in the Fashion Supply Chain: Transforming Apparel Manufacturing and Brand Operations" },
-  { id: 52, date: "2025-05-21", category: "Apparel ERP", title: "Why Target ERP Is a Game-Changer for Your Apparel Business" },
+  { id: 52, date: "2025-05-21", category: "Apparel ERP", title: "Why TARGET ERP Is a Game-Changer for Your Apparel Business" },
   { id: 53, date: "2025-03-29", category: "Apparel ERP", title: "Why Manufacturing Companies Need an ERP Solution for Effective Management?" },
   { id: 54, date: "2025-03-18", category: "Buying house", title: "Smart Inventory Management: How ERP Is Revolutionizing Buying Houses" },
-  { id: 55, date: "2025-03-13", category: "Apparel ERP", title: "Advanced ERP Solutions for Bangladesh's Garment Industry: Asktek ERP" },
+  { id: 55, date: "2025-03-13", category: "Apparel ERP", title: "Advanced ERP Solutions for Bangladesh's Garment Industry: ASKTEK ERP" },
   { id: 56, date: "2025-03-12", category: "Apparel ERP", title: "How an ERP Can Help You Organize Your Business Efficiently" },
   { id: 57, date: "2025-03-06", category: "Buying house", title: "Best Buying House ERP: A Smart Solution for your Seamless Operations" },
   { id: 58, date: "2025-03-04", category: "Apparel ERP", title: "Revolutionize Garment Manufacturing with Cloud-Based ERP – Boost Efficiency & Profits!" },
