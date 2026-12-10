@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 /**
- * Cookie consent + tracking loader.
+ * Cookie consent + tracking loader. The banner shows on the first visit until the visitor chooses,
+ * whether or not tracking IDs are set yet (the booking calendar and spam check set their own cookies).
  * Google Consent Mode v2 defaults to "denied". GTM is loaded only after the visitor accepts;
  * GA4, Google Ads and other tags are configured inside GTM. LinkedIn Insight loads only after consent too.
  * Also stores first-touch campaign data (utm, gclid) for 90 days so it can be saved with each lead.
@@ -97,7 +98,7 @@ export function Consent({ gtmId, linkedinId }: { gtmId?: string; linkedinId?: st
     if (saved === "granted") {
       gtag("consent", "update", { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" });
       startTracking(gtmId, linkedinId);
-    } else if (!saved && (gtmId || linkedinId)) {
+    } else if (!saved) {
       setShow(true);
     }
     window.askConsent = { open: () => setShow(true) };
@@ -118,7 +119,7 @@ export function Consent({ gtmId, linkedinId }: { gtmId?: string; linkedinId?: st
   return (
     <div className="consent" role="dialog" aria-live="polite" aria-label="Cookie choice">
       <b>Cookies on this website</b>
-      We use essential cookies to run the site. With your permission we also use analytics and advertising cookies to see which pages help and whether our ads work. <Link href="/cookie-policy">Cookie policy</Link>
+      We use essential cookies to run the site. With your permission, we also use analytics and advertising cookies to see which pages help and whether our ads work. <Link href="/cookie-policy">Cookie policy</Link>
       <div className="btn-row">
         <button type="button" className="btn btn-primary" onClick={() => choose("granted")}>Accept all</button>
         <button type="button" className="btn btn-ghost" onClick={() => choose("denied")}>Essential only</button>

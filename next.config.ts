@@ -125,7 +125,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
       { source: "/case-study-details", destination: "/case-studies", permanent: true },
-      // Old article links (/blog-details?id=…) are resolved by the catch-all page using each post's legacy ID.
+      // Old article links (/blog-details?id=…) are resolved by src/app/(frontend)/blog-details/route.ts using each post's legacy ID.
     ];
   },
   async rewrites() {
