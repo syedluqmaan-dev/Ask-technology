@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 
 /**
  * Cal.com webhook. In Cal.com → Settings → Developer → Webhooks, add:
- *   URL: https://www.asktek.net/api/webhooks/cal
+ *   URL: https://asktek.net/api/webhooks/cal
  *   Triggers: Booking created, Booking rescheduled, Booking cancelled
  *   Secret: the same value as CAL_WEBHOOK_SECRET
  */

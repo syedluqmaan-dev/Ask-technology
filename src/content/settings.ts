@@ -1,6 +1,6 @@
 import type { Settings } from "@/lib/types";
 
-const LIVE_URL = "https://www.asktek.net";
+const LIVE_URL = "https://asktek.net";
 
 /**
  * Public address used in canonical tags, the sitemap and structured data.
