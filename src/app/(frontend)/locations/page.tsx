@@ -30,7 +30,7 @@ export default async function LocationsPage() {
       {countries.filter((c) => !isHiddenCountry(c.slug)).map((c, i) => {
         const list = cities.filter((x) => x.country === c.slug);
         return (
-          <section key={c.slug} className={`section sm${i % 2 ? " bg-tint" : ""}`} aria-labelledby={`c-${c.slug}`}>
+          <section key={c.slug} className={`section${i % 2 ? " bg-tint" : ""}`} aria-labelledby={`c-${c.slug}`}>
             <div className="wrap">
               <Reveal className="head-row" style={{ marginBottom: 28 }}>
                 <h2 className="h2" id={`c-${c.slug}`} style={{ fontSize: "clamp(26px,3vw,36px)" }}><Phrases text={c.h1} /></h2>
@@ -43,7 +43,6 @@ export default async function LocationsPage() {
           </section>
         );
       })}
-      <div style={{ height: 112 }} />
       <DemoBand title="Wherever your factories are" text="TARGET 360 runs in the cloud, so office, factory and buyers work in one system across countries." />
       <JsonLd data={itemList(s, "Locations", countries.filter((c) => !isHiddenCountry(c.slug)).map((c) => ({ name: c.name, path: `/locations/${c.slug}` })))} />
     </>

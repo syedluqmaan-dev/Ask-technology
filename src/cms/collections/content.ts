@@ -112,7 +112,7 @@ export const Products = content("products", "products", {
                 { name: "image", type: "upload", relationTo: "media", label: "Icon", required: true },
               ],
             },
-            { name: "stepsTitle", type: "text", label: "Steps heading", admin: { description: "Optional. When set, the steps show as a workflow near the top of the page under this heading." } },
+            { name: "stepsTitle", type: "text", label: "Functional Flow caption", admin: { description: "Optional. When set, the Functional Flow diagram shows near the top of the page. The heading on the page is always \"Functional Flow\"; this text is the caption in the enlarged picture." } },
             { name: "stepsLead", type: "textarea", label: "Steps intro" },
             { name: "stepsImage", type: "upload", relationTo: "media", label: "Functional Flow diagram", admin: { description: "Upload to replace the flow chart on the page. Write every step in the image description so Google and screen readers can read it." } },
             { name: "stepsImagePath", type: "text", admin: { description: "Used only if no diagram is uploaded above." } },

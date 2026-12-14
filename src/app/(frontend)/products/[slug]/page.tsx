@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LeadForm } from "@/components/LeadForm";
 import { Reveal } from "@/components/Reveal";
-import { Accent, Crumbs, FaqSection, splitHeading, Phrases } from "@/components/ui";
+import { Accent, Crumbs, FaqSection, splitHeading } from "@/components/ui";
 import { Arrow, Check, Icon } from "@/components/Icon";
 
 import { JsonLd } from "@/components/JsonLd";
@@ -94,7 +94,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section sm overview" aria-labelledby="overview-title">
+      <section className="section overview" aria-labelledby="overview-title">
         <div className="wrap">
           <Reveal className="overview-card">
             <p className="eyebrow">Overview</p>
@@ -105,9 +105,9 @@ export default async function ProductPage({ params }: Props) {
       </section>
 
       {p.keyFeatures && p.keyFeatures.length > 0 && (
-        <section className="section sm" aria-labelledby="key-title">
+        <section className="section" aria-labelledby="key-title">
           <div className="wrap">
-            <Reveal className="section-head center"><p className="eyebrow">Key Features</p><h2 className="h2" id="key-title">Key Features</h2></Reveal>
+            <Reveal className="section-head center"><h2 className="h2" id="key-title">Key Features</h2></Reveal>
             <div className="grid g3 stack-m key-feats">
               {p.keyFeatures.map((k, i) => (
                 <Reveal key={k.title} className="card" delay={(i % 3) * 70}>
@@ -122,9 +122,9 @@ export default async function ProductPage({ params }: Props) {
       )}
 
       {p.stepsTitle && p.stepsImage && (
-        <section className="section sm" id="how" aria-labelledby="flow-title">
+        <section className="section" id="how" aria-labelledby="flow-title">
           <div className="wrap">
-            <Reveal className="section-head center"><p className="eyebrow">Functional Flow</p><h2 className="h2" id="flow-title"><Phrases text={p.stepsTitle} /></h2></Reveal>
+            <Reveal className="section-head center"><h2 className="h2" id="flow-title">Functional Flow</h2></Reveal>
             <Reveal className="flow-frame">
               <ZoomImage src={p.stepsImage} alt={p.stepsImageAlt || p.stepsTitle} caption={p.stepsTitle} group="flow" />
             </Reveal>

@@ -5,10 +5,11 @@ import "@/styles/globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Consent } from "@/components/Consent";
+import { menuLogoLookup } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { LivePreview } from "@/components/LivePreview";
 import { ImageGuard } from "@/components/ImageGuard";
-import { getCaseStudies, getNavigation, getProducts, getSettings } from "@/lib/cms";
+import { getCaseStudies, getClients, getNavigation, getProducts, getSettings } from "@/lib/cms";
 import { organization, website, localBusiness } from "@/lib/schema";
 import { fullAddress, telHref, waHref } from "@/lib/format";
 import { SITE_URL } from "@/lib/seo";
@@ -57,11 +58,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
-  const [s, nav, products, cases, draft] = await Promise.all([
+  const [s, nav, products, cases, clients, draft] = await Promise.all([
     getSettings(),
     getNavigation(),
     getProducts(),
     getCaseStudies(),
+    getClients(),
     draftMode().then((d) => d.isEnabled).catch(() => false),
   ]);
 
@@ -94,6 +96,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         },
       ];
   const featured = cases.filter((c) => c.featured);
+  const storyLogo = menuLogoLookup(clients);
 
   return (
     <html lang="en" className={`${sora.variable} ${manrope.variable}`}>
@@ -108,8 +111,8 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           whatsappHref={waHref(s.whatsapp, "Hello ASK Technology, I would like to know more about TARGET 360.")}
           address={fullAddress(s)}
           cta={nav.headerCta}
-          products={products.map((p) => ({ slug: p.slug, name: p.name, shortName: p.shortName, tagline: p.tagline, audience: p.audience }))}
-          stories={(featured.length ? featured : cases).slice(0, 4).map((c) => ({ slug: c.slug, client: c.client, productLabel: c.productLabel }))}
+          products={products.map((p) => ({ slug: p.slug, name: p.name, shortName: p.shortName, tagline: p.tagline, logo: p.logo, audience: p.audience }))}
+          stories={(featured.length ? featured : cases).slice(0, 4).map((c) => ({ slug: c.slug, client: c.client, productLabel: c.productLabel, logo: storyLogo(c.client) }))}
           storyCount={cases.length}
           menuImage={nav.menuImage}
         />

@@ -32,7 +32,7 @@ export default async function CategoryPage({ params }: Props) {
   return (
     <>
       <PageHero s={s} crumbs={[{ name: "Insights", path: "/insights" }, { name: c.name, path: `/insights/category/${c.slug}` }]} eyebrow="Insights" title={c.name} lead={c.description} />
-      <section className="section" style={{ paddingTop: 48 }}>
+      <section className="section">
         <div className="wrap">
           <h2 className="sr-only">{c.name} articles</h2>
           <div className="filter-row">

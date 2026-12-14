@@ -57,16 +57,11 @@ export default async function CasePage({ params }: Props) {
               {c.image && <img src={c.image} alt={`${c.client} customer story`} style={{ objectFit: "cover" }} />}
             </div>
           </div>
-          {c.results && c.results.length > 0 && (
-            <div className={`stats${c.results.length === 3 ? " r3" : ""}`} style={{ marginTop: 48 }}>
-              {c.results.map((r) => <div key={r.label}><strong className="grad-text">{r.value}</strong><span>{r.label}</span></div>)}
-            </div>
-          )}
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 72 }}>
-        <div className="wrap split top wide-l">
+      <section className="section">
+        <div className="wrap split top wide-l case-body">
           <article className="article">
             <h2 style={{ marginTop: 0 }}>About {c.client}</h2>
             <p>{c.about}</p>
@@ -87,6 +82,15 @@ export default async function CasePage({ params }: Props) {
               </>
             )}
           </article>
+          {/* The numbers close the story: full width under it on desktop, right after the text on phones and tablets. */}
+          {c.results && c.results.length > 0 && (
+            <section className="case-results" aria-labelledby="results-title">
+              <h2 className="h3" id="results-title">The results</h2>
+              <div className={`stats r${Math.min(c.results.length, 4)}`}>
+                {c.results.map((r) => <div key={r.label}><strong className="grad-text">{r.value}</strong><span>{r.label}</span></div>)}
+              </div>
+            </section>
+          )}
           <aside style={{ position: "sticky", top: 110, display: "flex", flexDirection: "column", gap: 16 }}>
             {p && (
               <Link href={`/products/${p.slug}`} className="card" style={{ gap: 12 }}>
@@ -114,7 +118,6 @@ export default async function CasePage({ params }: Props) {
         </section>
       )}
 
-      <div style={{ height: 112 }} />
       <DemoBand />
       <JsonLd data={caseStudyArticle(s, c)} />
     </>

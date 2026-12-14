@@ -66,7 +66,7 @@ export default async function PostPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 64 }}>
+      <section className="section">
         <div className="wrap">
           <div className={toc.length ? "doc-grid" : ""}>
             <Prose body={p.body} />
@@ -92,7 +92,6 @@ export default async function PostPage({ params }: Props) {
         </section>
       )}
 
-      <div style={{ height: 112 }} />
       <DemoBand title="Put this into practice with TARGET 360" />
       <JsonLd data={article(s, p)} />
     </>

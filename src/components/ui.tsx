@@ -1,12 +1,13 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Arrow, Check, Icon, Plus } from "./Icon";
 import { JsonLd } from "./JsonLd";
 import { Reveal } from "./Reveal";
 import { breadcrumbs, faqPage } from "@/lib/schema";
 import { fmtDate, telHref } from "@/lib/format";
 import type { CaseStudy, Client, Faq, Feature, Post, Settings } from "@/lib/types";
+
+export { Img } from "./Img";
 
 type Crumb = { name: string; path: string };
 
@@ -140,29 +141,17 @@ export function StepGrid({ items }: { items: string[] }) {
   );
 }
 
-const isRemote = (src: string) => /^https?:\/\//.test(src) || src.startsWith("/cms/") || src.startsWith("/assets/");
-
-/** Image that works for local files, CMS media and old-site images. */
-export function Img({ src, alt, width, height, priority, sizes, className, style }: { src: string; alt: string; width: number; height: number; priority?: boolean; sizes?: string; className?: string; style?: React.CSSProperties }) {
-  return (
-    <Image
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      priority={priority}
-      sizes={sizes || "(max-width: 720px) 100vw, 600px"}
-      className={className}
-      style={style}
-      unoptimized={isRemote(src) && !src.startsWith("/api/")}
-    />
-  );
-}
-
 /** Client logo lookup by name, for case study cards. */
 export const logoLookup = (clients: Client[]) => {
   const m = new Map(clients.map((c) => [c.name.toLowerCase(), c.logo]));
   return (name: string) => m.get(name.toLowerCase());
+};
+
+/** Company name without endings such as "Ltd" or "Private Limited", so "Padma Textiles Ltd" finds the logo saved as "Padma Textiles". */
+const companyKey = (name: string) => name.toLowerCase().replace(/\s+/g, " ").replace(/[^a-z0-9 ]/g, "").replace(/\b(private|pvt|limited|ltd)\b/g, "").replace(/\s+/g, "");
+export const menuLogoLookup = (clients: Client[]) => {
+  const m = new Map(clients.map((c) => [companyKey(c.name), c.logo]));
+  return (name: string) => m.get(companyKey(name));
 };
 
 /**

@@ -26,7 +26,7 @@ export default async function IndustriesPage() {
         title={<>TARGET 360 for your kind of <span className="grad-text">apparel business</span></>}
         lead="A knit unit and a buying office need different things from the same system. Pick yours to see what fits."
       />
-      <section className="section" style={{ paddingTop: 56 }}>
+      <section className="section">
         <div className="wrap grid g3">
           {industries.map((x, i) => <LinkCard key={x.slug} href={`/industries/${x.slug}`} title={x.h1} text={x.intro} icon={icons[i % icons.length]} />)}
         </div>

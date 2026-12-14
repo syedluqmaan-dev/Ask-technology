@@ -21,7 +21,7 @@ export async function LegalPage({ slug }: { slug: string }) {
       <PageHero s={s} crumbs={[{ name: d.title, path: `/${slug}` }]} eyebrow="Legal" title={d.title} lead={d.summary} small>
         <p className="small mt-m">Last updated <time dateTime={d.updated}>{fmtDate(d.updated)}</time></p>
       </PageHero>
-      <section className="section" style={{ paddingTop: 56 }}>
+      <section className="section">
         <div className="wrap">
           <div className={toc.length > 2 ? "doc-grid" : "legal"}>
             <Prose body={d.body} s={s} />

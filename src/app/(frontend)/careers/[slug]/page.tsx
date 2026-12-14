@@ -31,7 +31,7 @@ export default async function JobPage({ params }: Props) {
       <PageHero s={s} crumbs={[{ name: "Careers", path: "/careers" }, { name: j.title, path: `/careers/${j.slug}` }]} eyebrow="Careers" title={j.title} lead={j.summary} small>
         <div className="byline"><span><b>{j.department}</b></span><span>{j.location}</span>{j.experience && <span>{j.experience}</span>}<span>Posted <time dateTime={j.datePosted}>{fmtDate(j.datePosted)}</time></span></div>
       </PageHero>
-      <section className="section" style={{ paddingTop: 56 }}>
+      <section className="section">
         <div className="wrap split top">
           <div>
             {j.responsibilities.length > 0 && <><h2 className="h2" style={{ fontSize: 30 }}>What you will do</h2><div className="mt-m"><Ticks items={j.responsibilities} /></div></>}

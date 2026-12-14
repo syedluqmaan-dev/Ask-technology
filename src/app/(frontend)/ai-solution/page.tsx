@@ -97,7 +97,7 @@ export default async function AiPage() {
 
       <FaqSection s={s} faqs={a.faqs} title="Questions about AI in garment ERP" tint />
 
-      <section style={{ padding: "112px 0" }}>
+      <section className="section">
         <div className="wrap">
           <div className="split top soft-box">
             <div>

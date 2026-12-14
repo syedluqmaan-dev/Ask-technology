@@ -113,7 +113,6 @@ export default async function SolutionPage({ params }: Props) {
         </section>
       )}
 
-      <div style={{ height: 112 }} />
       <DemoBand title={`See ${x.name.toLowerCase()} in TARGET 360`} text="Bring one of your current orders. We will show you the process in the software, start to finish." />
       <JsonLd data={solutionService(s, x)} />
     </>

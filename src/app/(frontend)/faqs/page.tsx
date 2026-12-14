@@ -32,7 +32,6 @@ export default async function FaqsPage() {
     <>
       <PageHero s={s} crumbs={[{ name: "FAQs", path: "/faqs" }]} eyebrow="FAQs" title={<>Frequently asked <span className="grad-text">questions</span></>} lead="Everything garment businesses usually ask us about TARGET 360, in one place." />
       {groups.map((g, i) => <FaqSection key={g.title} s={s} faqs={g.faqs} title={g.title} tint={i % 2 === 1} withSchema={false} id={`faq-${i}`} />)}
-      <div style={{ height: groups.length % 2 === 0 ? 112 : 0 }} />
       <DemoBand title="Still have a question?" text="Ask a specialist. We reply within one working day." />
       <JsonLd data={faqPage(groups.flatMap((g) => g.faqs))} />
     </>

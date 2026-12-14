@@ -4,12 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
+import { Img } from "./Img";
 import { Arrow, Chevron, Close, Icon, Menu, productIcon } from "./Icon";
 import type { IconName } from "@/lib/types";
 
 type MenuKey = "products" | "customers" | "resources" | "company" | null;
 
-type P = { slug: string; name: string; shortName: string; tagline: string; audience: "manufacturers" | "buyingHouses" };
+type P = { slug: string; name: string; shortName: string; tagline: string; logo?: string; audience: "manufacturers" | "buyingHouses" };
 type Props = {
   email: string;
   phone: string;
@@ -20,15 +21,14 @@ type Props = {
   address: string;
   cta: { label: string; href: string };
   products: P[];
-  stories: { slug: string; client: string; productLabel: string }[];
+  stories: { slug: string; client: string; productLabel: string; logo?: string }[];
   storyCount: number;
   menuImage?: string;
 };
 
-/** Routes that use the focused layout (no header or footer). */
 /** The product icon for a customer story, from its product label (same icons as the Products menu). */
 function storyIcon(label: string): IconName {
-  const l = label.toLowerCase();
+  const l = label.toLowerCase().replace(/\s+/g, " "); // CMS text can hold no-break spaces
   if (/plm|brand|sampling/.test(l)) return productIcon["garment-erp-brands"];
   if (/quick ob|operation bulletin/.test(l) && !/erp/.test(l)) return productIcon["operation-bulletin-quick-ob"];
   if (/bms|buying house/.test(l)) return productIcon["buying-house-management"];
@@ -37,12 +37,22 @@ function storyIcon(label: string): IconName {
   return productIcon["garment-erp-knit-woven"];
 }
 
+/** Routes that use the focused layout (no header or footer). */
 export const FOCUS_ROUTES = ["/book-a-demo"];
+
+/** White tile with the real logo (product or customer), or a brand icon when there is no logo. Every tile is the same size, so the text lines up. */
+function MenuLogo({ logo, icon }: { logo?: string; icon: IconName }) {
+  return (
+    <span className={`menu-logo${logo ? "" : " no-logo"}`} aria-hidden="true">
+      {logo ? <Img src={logo} alt="" width={240} height={120} sizes="96px" /> : <Icon name={icon} size={24} />}
+    </span>
+  );
+}
 
 function ProductLink({ p }: { p: P }) {
   return (
     <Link className="mega-link" href={`/products/${p.slug}`}>
-      <span className="ico"><Icon name={productIcon[p.slug] ?? "layers"} /></span>
+      <MenuLogo logo={p.logo} icon={productIcon[p.slug] ?? "layers"} />
       <span><b>{p.name}</b><span>{p.tagline}</span></span>
     </Link>
   );
@@ -135,7 +145,7 @@ export function Header(props: Props) {
           <details open>
             <summary>Products <Chevron size={20} /></summary>
             <div className="d-links">
-              {products.map((p) => <Link key={p.slug} href={`/products/${p.slug}`}>{p.name}</Link>)}
+              {products.map((p) => <Link key={p.slug} className="d-product" href={`/products/${p.slug}`}><MenuLogo logo={p.logo} icon={productIcon[p.slug] ?? "layers"} />{p.name}</Link>)}
               <Link href="/products">All products</Link>
             </div>
           </details>
@@ -202,7 +212,7 @@ function Mega({ id, products, stories, storyCount, address, menuImage }: { id: E
             <div className="grid g2" style={{ gap: 4 }}>
               {stories.slice(0, 4).map((c) => (
                 <Link key={c.slug} className="mega-link" href={`/case-studies/${c.slug}`}>
-                  <span className="ico"><Icon name={storyIcon(c.productLabel)} /></span>
+                  <MenuLogo logo={c.logo} icon={storyIcon(c.productLabel)} />
                   <span><b>{c.client}</b><span>{c.productLabel}</span></span>
                 </Link>
               ))}

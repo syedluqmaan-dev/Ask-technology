@@ -41,7 +41,7 @@ export default async function ProductsPage() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 56 }}>
+      <section className="section">
         <div className="wrap">
           {products.map((p, i) => (
             <Reveal key={p.slug} className={`show${i % 2 ? " flip" : ""}`}>
@@ -93,7 +93,6 @@ export default async function ProductsPage() {
       </section>
 
       <ClientLogos clients={clients} />
-      <div style={{ height: 112 }} />
       <DemoBand />
       <JsonLd data={itemList(s, "TARGET 360 products", products.map((p) => ({ name: p.name, path: `/products/${p.slug}` })))} />
     </>

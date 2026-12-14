@@ -24,7 +24,7 @@ export default async function CareersPage() {
           <p className="lead" style={{ marginTop: 22, maxWidth: 700 }}>{c.lead}</p>
         </div>
       </section>
-      <section className="section" style={{ paddingTop: 56 }}>
+      <section className="section">
         <div className="wrap split top">
           <div>
             <h2 className="h2" style={{ fontSize: 34 }}>Why join us</h2>

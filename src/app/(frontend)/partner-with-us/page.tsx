@@ -26,7 +26,7 @@ export default async function PartnerPage() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 80 }}>
+      <section className="section">
         <div className="wrap">
           <h2 className="h2 mb-l">Why partner with us</h2>
           <Reveal className="cells g3">
@@ -45,7 +45,6 @@ export default async function PartnerPage() {
         </div>
       </section>
 
-      <div style={{ height: 96 }} />
       <DemoBand />
     </>
   );

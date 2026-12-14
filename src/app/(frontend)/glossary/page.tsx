@@ -28,7 +28,7 @@ export default async function GlossaryPage() {
         title={<>Garment industry <span className="grad-text">glossary</span></>}
         lead={`${terms.length} terms every merchandiser, planner and factory manager uses, explained in plain words with formulas and examples.`}
       />
-      <section className="section" style={{ paddingTop: 56 }}>
+      <section className="section">
         <div className="wrap">
           <ul className="az" aria-label="Jump to letter">
             {az.map((l) => <li key={l}>{letters.includes(l) ? <a href={`#letter-${l}`}>{l}</a> : <span aria-hidden="true">{l}</span>}</li>)}

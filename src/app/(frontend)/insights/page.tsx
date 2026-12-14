@@ -26,7 +26,7 @@ export default async function InsightsPage() {
         title={<>Ideas for running a <span className="grad-text">smarter garment business</span></>}
         lead={`${posts.length} articles on apparel ERP, quality control, production planning, AI and industry news.`}
       />
-      <section className="section" style={{ paddingTop: 48 }}>
+      <section className="section">
         <div className="wrap"><h2 className="sr-only">All articles</h2><PostFilter posts={sorted.map(postSummary)} /></div>
       </section>
       <DemoBand />

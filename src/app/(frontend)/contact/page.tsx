@@ -17,7 +17,7 @@ export default async function ContactPage() {
   const a = s.address;
   const address = fullAddress(s);
   return (
-    <section style={{ padding: "64px 0 96px", background: "linear-gradient(180deg, #F3F8FE 0%, #fff 60%)" }}>
+    <section style={{ padding: "64px 0 var(--gap)", background: "linear-gradient(180deg, #F3F8FE 0%, #fff 60%)" }}>
       <div className="wrap">
         <Crumbs s={s} items={[{ name: "Contact us", path: "/contact" }]} />
         <h1 className="h1" style={{ fontSize: "clamp(38px, 5vw, 52px)" }}><Accent text={c.title} accent={c.accent} /></h1>

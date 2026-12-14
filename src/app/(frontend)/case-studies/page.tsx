@@ -27,14 +27,13 @@ export default async function CasesPage() {
         title={<>Real garment businesses. <span className="grad-text">Real transformations.</span></>}
         lead={`${cases.length} stories from manufacturers, exporters, buying houses and brands that run on TARGET 360.`}
       />
-      <section className="section" style={{ paddingTop: 48 }}>
+      <section className="section">
         <div className="wrap">
           <h2 className="sr-only">All customer stories</h2>
           <CaseFilter items={cases} options={products.map((p) => ({ slug: p.slug, label: p.shortName }))} logos={logos} />
         </div>
       </section>
       <ClientLogos clients={clients} />
-      <div style={{ height: 112 }} />
       <DemoBand title="Write your own success story with TARGET 360" />
       <JsonLd data={itemList(s, "TARGET 360 customer stories", cases.map((c) => ({ name: c.title, path: `/case-studies/${c.slug}` })))} />
     </>

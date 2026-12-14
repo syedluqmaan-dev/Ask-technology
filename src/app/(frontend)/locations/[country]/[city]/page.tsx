@@ -100,7 +100,6 @@ export default async function CityPage({ params }: Props) {
         </div>
       </section>
 
-      <div style={{ height: 112 }} />
       <DemoBand title="See TARGET 360 on an order like yours" text="A 30-minute demo, online, at a time that suits you." />
       <JsonLd data={cityService(s, c, country)} />
     </>

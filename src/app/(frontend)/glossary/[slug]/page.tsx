@@ -43,7 +43,7 @@ export default async function TermPage({ params }: Props) {
       >
         {t.aka && <p className="small mt-m">Also called: {t.aka}</p>}
       </PageHero>
-      <section className="section" style={{ paddingTop: 64 }}>
+      <section className="section">
         <div className="wrap split top wide-l">
           <div className="article">{t.body.map((b) => <p key={b.slice(0, 40)}>{b}</p>)}</div>
           <aside style={{ display: "flex", flexDirection: "column", gap: 16 }}>

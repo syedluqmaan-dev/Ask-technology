@@ -128,7 +128,6 @@ export default async function AboutPage() {
       </section>
 
       <ClientLogos clients={clients} />
-      <div style={{ height: 112 }} />
       <DemoBand />
       <JsonLd
         data={{

@@ -96,7 +96,7 @@ export default async function HomePage() {
       <ClientLogos clients={clients} title={h.clientsTitle || undefined} />
 
       {stats.length > 0 && (
-        <section className="section sm">
+        <section className="section">
           <div className="wrap">
             <Reveal className={`stats${stats.length === 3 ? " r3" : ""}`}>
               {stats.map((x) => <div key={x.label}><strong className="grad-text">{x.value}</strong><span>{x.label}</span></div>)}
@@ -106,7 +106,7 @@ export default async function HomePage() {
       )}
 
       {/* 3. Solution: the Target Suite, opened by a 40–60 word direct answer that search and AI assistants can quote. */}
-      <section className="section" id="products" style={{ paddingTop: 40 }}>
+      <section className="section" id="products">
         <div className="wrap">
           <Reveal className="section-head center">
             <p className="eyebrow chapter"><span>01</span>{h.routeEyebrow || "The solution"}</p>
@@ -153,6 +153,12 @@ export default async function HomePage() {
                         <span className="suite-text">{j.text}</span>
                         {flagship && p?.image && (
                           <span className="suite-shot">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={p.image} alt="" loading="lazy" />
+                          </span>
+                        )}
+                        {(lg || md) && p?.image && (
+                          <span className="suite-side" aria-hidden="true">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={p.image} alt="" loading="lazy" />
                           </span>

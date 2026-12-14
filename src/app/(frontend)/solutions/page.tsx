@@ -26,7 +26,7 @@ export default async function SolutionsPage() {
         title={<>Software for every job in a <span className="grad-text">garment business</span></>}
         lead="Each page covers one job in detail: what usually goes wrong, how TARGET 360 handles it and which product to use."
       />
-      <section className="section" style={{ paddingTop: 56 }}>
+      <section className="section">
         <div className="wrap">
           <Reveal className="section-head"><p className="eyebrow">By job</p><h2 className="h2">What garment teams use TARGET 360 for</h2></Reveal>
           <div className="grid g3">
@@ -42,7 +42,6 @@ export default async function SolutionsPage() {
           </div>
         </div>
       </section>
-      <div style={{ height: 112 }} />
       <DemoBand title="Show us the job that costs you most" text="Costing, planning, inspection or something else: we will show you how TARGET 360 handles it on your own data." />
       <JsonLd data={itemList(s, "TARGET 360 solutions", solutions.map((x) => ({ name: x.h1, path: `/solutions/${x.slug}` })))} />
     </>

@@ -28,7 +28,7 @@ export function DemoBand({
   text = "Book a live demo with a product specialist. Our team replies on WhatsApp, typically within 1 hour.",
 }: { title?: string; text?: string }) {
   return (
-    <section style={{ padding: "0 0 88px" }}>
+    <section className="demo-band">
       <div className="wrap">
         <div className="band">
           <div>

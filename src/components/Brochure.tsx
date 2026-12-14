@@ -42,7 +42,7 @@ export function Brochure({ title, text, url }: { title: string; text: string; ur
   }
 
   return (
-    <section className="section sm">
+    <section className="section">
       <div className="wrap">
         <div className="brochure">
           <div>
