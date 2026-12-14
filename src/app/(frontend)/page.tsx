@@ -5,11 +5,12 @@ import { Reveal } from "@/components/Reveal";
 import { HeroVideo } from "@/components/HeroVideo";
 import { Accent, CaseCard, FaqSection, logoLookup, splitHeading, Phrases, TwoLines } from "@/components/ui";
 import { Arrow, Icon } from "@/components/Icon";
+import { Img } from "@/components/Img";
 import { JsonLd } from "@/components/JsonLd";
 import { Testimonials } from "@/components/Testimonials";
 import { InlineCta } from "@/components/InlineCta";
 import { Brochure } from "@/components/Brochure";
-import { getCaseStudies, getClients, getHome, getProducts, getSettings, getTestimonials } from "@/lib/cms";
+import { getCaseStudies, getClients, getHome, getProducts, getSettings, getTestimonials, shapeOf } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { itemList } from "@/lib/schema";
 import { telHref } from "@/lib/format";
@@ -140,8 +141,7 @@ export default async function HomePage() {
                       <Link href={href} aria-label={`${j.stage}: ${j.headline || p?.tagline || ""}`}>
                         <span className="suite-top">
                           {p?.logo ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <span className="suite-logo"><img src={p.logo} alt={`${j.stage} logo`} loading="lazy" /></span>
+                            <span className="suite-logo"><Img src={p.logo} alt={`${j.stage} logo`} width={300} height={100} sizes="150px" /></span>
                           ) : (
                             <span className="suite-ico"><Icon name={j.icon} size={flagship ? 24 : 20} /></span>
                           )}
@@ -153,14 +153,12 @@ export default async function HomePage() {
                         <span className="suite-text">{j.text}</span>
                         {flagship && p?.image && (
                           <span className="suite-shot">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={p.image} alt="" loading="lazy" />
+                            <Img src={p.image} alt="" {...shapeOf(p.image)} sizes="(max-width: 640px) 84vw, (max-width: 1100px) 50vw, 400px" />
                           </span>
                         )}
                         {(lg || md) && p?.image && (
                           <span className="suite-side" aria-hidden="true">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={p.image} alt="" loading="lazy" />
+                            <Img src={p.image} alt="" {...shapeOf(p.image)} sizes="(max-width: 1100px) 45vw, 540px" />
                           </span>
                         )}
                         <span className="suite-go">Explore {j.stage} <Arrow /></span>

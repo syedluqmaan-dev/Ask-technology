@@ -1,5 +1,6 @@
 "use client";
 
+import { Img } from "./Img";
 import { useEffect, useRef, useState } from "react";
 import type { Testimonial } from "@/lib/types";
 import { VideoDialog, youtubeId } from "./VideoDialog";
@@ -87,8 +88,7 @@ export function Testimonials({ items, title = "Hear from our customers", link, v
             <li key={t.name + t.quote.slice(0, 20)} className="t-card">
               <div className="t-top">
                 {t.photo
-                  // eslint-disable-next-line @next/next/no-img-element
-                  ? <span className="t-logo"><img src={t.photo} alt={t.company ? `${t.company} logo` : ""} loading="lazy" decoding="async" /></span>
+                  ? <span className="t-logo"><Img src={t.photo} alt={t.company ? `${t.company} logo` : ""} width={126} height={40} sizes="126px" /></span>
                   : <span className="t-initial" aria-hidden="true">{(t.company || t.name)[0]}</span>}
                 <span className="t-mark" aria-hidden="true">“</span>
               </div>

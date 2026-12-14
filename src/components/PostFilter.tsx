@@ -23,7 +23,7 @@ export function PostFilter({ posts }: { posts: PostSummary[] }) {
       </div>
       <div className="grid g3">
         {/* Every article stays in the HTML so search engines can find it; extra ones are hidden until "Load more". */}
-        {list.map((p, i) => <div key={p.slug} style={{ display: "grid" }} hidden={i >= shown}><PostCard p={p} /></div>)}
+        {list.map((p, i) => <div key={p.slug} style={{ display: i < shown ? "grid" : "none" }}><PostCard p={p} priority={i === 0} /></div>)}
       </div>
       {shown < list.length && (
         <div style={{ textAlign: "center", marginTop: 40 }}>

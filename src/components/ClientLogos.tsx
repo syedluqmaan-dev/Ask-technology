@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { isRemote } from "./Img";
 import type { Client } from "@/lib/types";
 
 /** One logo. If the image is missing or fails to load, the client's name shows instead, so the strip never looks broken. */
@@ -17,8 +19,7 @@ function Cell({ c, dup }: { c: Client; dup?: boolean }) {
       {failed ? (
         <span className="logo-name">{c.name}</span>
       ) : (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img ref={ref} src={c.logo} alt={dup ? "" : c.name} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+        <Image ref={ref} src={c.logo!} alt={dup ? "" : c.name} width={140} height={54} sizes="140px" unoptimized={isRemote(c.logo!)} style={{ width: "auto", height: "auto" }} onError={() => setFailed(true)} />
       )}
     </li>
   );

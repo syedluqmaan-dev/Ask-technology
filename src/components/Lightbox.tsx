@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Img, resized } from "./Img";
 
 /**
  * Image preview with zoom.
@@ -19,28 +20,22 @@ const MAX = 5;
 export const fullSize = (src: string) => (src.startsWith("/images/legacy/") && !src.includes("-full.") ? src.replace(/\.webp$/, "-full.webp") : src);
 
 export function ZoomImage({
-  src, alt, caption, group = "page", priority = false, className = "",
-}: { src: string; alt: string; caption?: string; group?: string; priority?: boolean; className?: string }) {
-  const full = fullSize(src);
+  src, alt, caption, group = "page", priority = false, className = "", width, height, sizes,
+}: { width: number; height: number; sizes: string; src: string; alt: string; caption?: string; group?: string; priority?: boolean; className?: string }) {
+  const full = resized(fullSize(src), 2048, 90);
   return (
     <button
       type="button"
       className={`zoomable ${className}`}
       data-lb-group={group}
-      data-lb-src={src}
+      data-lb-src={resized(src, 1200)}
       data-lb-full={full}
       data-lb-alt={alt}
       data-lb-caption={caption || alt}
       aria-label={`Preview image: ${caption || alt}`}
       onClick={(e) => window.dispatchEvent(new CustomEvent(OPEN, { detail: e.currentTarget }))}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt={alt}
-        loading={priority ? "eager" : "lazy"}
-        decoding="async"
-      />
+      <Img src={src} alt={alt} width={width} height={height} priority={priority} sizes={sizes} />
       <span className="zoom-pill" aria-hidden="true"><ZoomIcon /> Preview</span>
     </button>
   );

@@ -5,9 +5,10 @@ import { Reveal } from "@/components/Reveal";
 import { Accent, Crumbs, FaqSection, splitHeading } from "@/components/ui";
 import { Arrow, Check, Icon } from "@/components/Icon";
 
+import { Img } from "@/components/Img";
 import { JsonLd } from "@/components/JsonLd";
 import { BrochureButton } from "@/components/BrochureButton";
-import { getDemoPage, getProduct, getProducts, getSettings } from "@/lib/cms";
+import { getDemoPage, getProduct, getProducts, getSettings, shapeOf } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { areaId, productPage, softwareApp } from "@/lib/schema";
 import { products as builtIn } from "@/content/products";
@@ -88,7 +89,7 @@ export default async function ProductPage({ params }: Props) {
               </div>
             </div>
             <div className="hero-shot">
-              <ZoomImage src={p.image} alt={`${p.brand} dashboard`} caption={`${p.brand} dashboard`} group="hero" priority />
+              <ZoomImage src={p.image} alt={`${p.brand} dashboard`} caption={`${p.brand} dashboard`} group="hero" priority width={1600} height={1000} sizes="(max-width: 900px) 90vw, 560px" />
             </div>
           </div>
         </div>
@@ -111,8 +112,7 @@ export default async function ProductPage({ params }: Props) {
             <div className="grid g3 stack-m key-feats">
               {p.keyFeatures.map((k, i) => (
                 <Reveal key={k.title} className="card" delay={(i % 3) * 70}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={k.image} alt="" width={56} height={56} loading="lazy" />
+                  <Img src={k.image} alt="" width={56} height={56} sizes="56px" />
                   <h3 className="h3">{k.title}</h3>
                 </Reveal>
               ))}
@@ -126,7 +126,7 @@ export default async function ProductPage({ params }: Props) {
           <div className="wrap">
             <Reveal className="section-head center"><h2 className="h2" id="flow-title">Functional Flow</h2></Reveal>
             <Reveal className="flow-frame">
-              <ZoomImage src={p.stepsImage} alt={p.stepsImageAlt || p.stepsTitle} caption={p.stepsTitle} group="flow" />
+              <ZoomImage src={p.stepsImage} alt={p.stepsImageAlt || p.stepsTitle} caption={p.stepsTitle} group="flow" {...shapeOf(p.stepsImage)} sizes="(max-width: 1240px) 92vw, 1112px" />
             </Reveal>
           </div>
         </section>
@@ -150,7 +150,7 @@ export default async function ProductPage({ params }: Props) {
                 </div>
                 <div className="area-img">
                   {f.image
-                    ? <ZoomImage src={f.image} alt={`${p.shortName}: ${f.title}`} caption={f.title} group="areas" />
+                    ? <ZoomImage src={f.image} alt={`${p.shortName}: ${f.title}`} caption={f.title} group="areas" width={1200} height={900} sizes="(max-width: 900px) 84vw, 500px" />
                     : <span className="ico"><Icon name={f.icon ?? "layers"} /></span>}
                 </div>
               </Reveal>
@@ -172,8 +172,7 @@ export default async function ProductPage({ params }: Props) {
             <div className={`grid g${p.benefits.length === 4 ? 4 : 3} stack-m benefits`}>
               {p.benefits.map((b, i) => (
                 <Reveal key={b.title} className="card benefit" delay={(i % 3) * 70}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {b.image && <img src={b.image} alt="" width={56} height={56} loading="lazy" />}
+                  {b.image && <Img src={b.image} alt="" width={64} height={64} sizes="64px" />}
                   <h3 className="h3">{b.title}</h3>
                   <p className="body">{b.text}</p>
                 </Reveal>
@@ -210,8 +209,7 @@ export default async function ProductPage({ params }: Props) {
             <p className="eyebrow">Book Demo</p>
             <h2 className="h2">Request a Demo Today</h2>
             <p className="sub" style={{ margin: "18px 0 24px" }}>Experience Our Garment Solutions</p>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={demo.productFormImage || "/images/legacy/erp/Demo-amico.webp"} alt="" loading="lazy" style={{ maxWidth: 420, width: "100%" }} />
+            <Img src={demo.productFormImage || "/images/legacy/erp/Demo-amico.webp"} alt="" width={420} height={420} sizes="420px" style={{ maxWidth: 420, width: "100%", height: "auto" }} />
           </Reveal>
           <LeadForm type="product" products={all.map((x) => ({ slug: x.slug, name: x.name }))} defaultProduct={p.name} phone={s.phone} email={s.email} />
         </div>

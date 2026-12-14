@@ -1,13 +1,14 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { Arrow, Check, Icon, Plus } from "./Icon";
+import { Img } from "./Img";
 import { JsonLd } from "./JsonLd";
 import { Reveal } from "./Reveal";
 import { breadcrumbs, faqPage } from "@/lib/schema";
 import { fmtDate, telHref } from "@/lib/format";
 import type { CaseStudy, Client, Faq, Feature, Post, Settings } from "@/lib/types";
 
-export { Img } from "./Img";
+export { Img };
 
 type Crumb = { name: string; path: string };
 
@@ -159,20 +160,21 @@ export const menuLogoLookup = (clients: Client[]) => {
  * so the whole picture is shown, never cropped, and a soft blurred copy of it fills the rest of the box.
  * Without a picture, the label shows on a soft gradient so the box is never empty.
  */
-function CardCover({ src, label }: { src?: string; label: string }) {
+function CardCover({ src, label, priority }: { src?: string; label: string; priority?: boolean }) {
   return (
-    <div className={`cover${src ? " has-img" : ""}`} data-client={label} style={src ? ({ "--cover": `url("${src}")` } as React.CSSProperties) : undefined}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      {src && <img src={src} alt="" loading="lazy" decoding="async" />}
+    <div className={`cover${src ? " has-img" : ""}`} data-client={label}>
+      {/* The blurred fill is a tiny 64px copy, loaded only when the card is near the screen. */}
+      {src && <span className="cover-fill" aria-hidden="true"><Img src={src} alt="" width={64} height={40} sizes="64px" /></span>}
+      {src && <Img src={src} alt="" width={900} height={563} priority={priority} sizes="(max-width: 640px) 92vw, (max-width: 900px) 46vw, 370px" />}
     </div>
   );
 }
 
-export function CaseCard({ c, logo }: { c: CaseStudy; logo?: string }) {
+export function CaseCard({ c, logo, priority }: { c: CaseStudy; logo?: string; priority?: boolean }) {
   return (
     <Link className="card case" href={`/case-studies/${c.slug}`}>
       {/* Branded placeholder (client name on a soft gradient) sits under the photo, so a missing image never leaves an empty box. */}
-      <CardCover src={c.cardImage || c.image} label={c.client} />
+      <CardCover src={c.cardImage || c.image} label={c.client} priority={priority} />
       <div className="body-pad">
         <div className="meta"><span className="badge">{c.productLabel}</span>{c.location && <span className="small">{c.location}</span>}</div>
         <h3>{c.title}</h3>
@@ -182,8 +184,7 @@ export function CaseCard({ c, logo }: { c: CaseStudy; logo?: string }) {
           </div>
         )}
         <div className="client">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {logo && <img src={logo} alt="" loading="lazy" />}
+          {logo && <Img src={logo} alt="" width={40} height={40} sizes="40px" />}
           <span>{c.client}</span>
         </div>
       </div>
@@ -196,10 +197,10 @@ export type PostSummary = Pick<Post, "slug" | "title" | "category" | "date" | "i
 export const postSummary = ({ slug, title, category, date, image, cardImage }: Post): PostSummary => ({ slug, title, category, date, image, cardImage });
 
 /** Article card with its cover picture, like the case study cards. Without a picture, the topic shows on a soft gradient. */
-export function PostCard({ p }: { p: PostSummary }) {
+export function PostCard({ p, priority }: { p: PostSummary; priority?: boolean }) {
   return (
     <Link className="card case post-card" href={`/insights/${p.slug}`}>
-      <CardCover src={p.cardImage || p.image} label={p.category} />
+      <CardCover src={p.cardImage || p.image} label={p.category} priority={priority} />
       <div className="body-pad">
         <div className="meta">
           <span className="badge">{p.category}</span>

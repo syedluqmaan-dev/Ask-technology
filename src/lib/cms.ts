@@ -98,11 +98,16 @@ const lines = (v: unknown): string[] => splitLines(v).map(typeset);
 const opt = (v: unknown, fb = "") => typeset(sentenceLines(v === null || v === undefined ? fb : typeof v === "string" ? v.trim() : fb));
 /** CMS files are served by this same app. Use a relative URL so images load on every domain (www, non-www, Vercel previews). */
 const rel = (u: string) => u.replace(/^https?:\/\/[^/]+(?=\/api\/(?:media|documents)\/file\/)/, "");
+/** Width and height of each CMS picture, so pages can reserve its space before it loads. 16:9 when unknown. */
+const shapes = new Map<string, { width: number; height: number }>();
+export const shapeOf = (src?: string) => (src && shapes.get(src)) || { width: 1600, height: 900 };
 const media = (v: unknown, fb = ""): string => {
   if (v && typeof v === "object") {
-    const m = v as { url?: string; sizes?: { hero?: { url?: string } } };
+    const m = v as { url?: string; width?: number; height?: number; sizes?: { hero?: { url?: string } } };
     const u = m.sizes?.hero?.url || m.url;
-    return u ? rel(u) : fb;
+    if (!u) return fb;
+    if (m.width && m.height) shapes.set(rel(u), { width: m.width, height: m.height });
+    return rel(u);
   }
   return fb;
 };

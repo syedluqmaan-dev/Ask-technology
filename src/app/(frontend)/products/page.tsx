@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DemoBand } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { Img } from "@/components/Img";
 import { JsonLd } from "@/components/JsonLd";
 import { ClientLogos } from "@/components/ClientLogos";
 import { Arrow, Check } from "@/components/Icon";
@@ -58,8 +59,7 @@ export default async function ProductsPage() {
                 </div>
               </div>
               <div className="show-media">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.image} alt={`${p.brand} screens on laptop, tablet and phone`} loading={i ? "lazy" : "eager"} />
+                <Img src={p.image} alt={`${p.brand} screens on laptop, tablet and phone`} width={1600} height={900} priority={i === 0} sizes="(max-width: 900px) 86vw, 560px" />
               </div>
             </Reveal>
           ))}

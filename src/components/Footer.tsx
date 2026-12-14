@@ -1,3 +1,4 @@
+import { Img } from "./Img";
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { Arrow, Facebook, Instagram, LinkedIn, WhatsApp, YouTube } from "./Icon";
@@ -116,8 +117,7 @@ export function Footer({ s, columns }: { s: Settings; columns: Col[] }) {
             <ul className="trust-row" aria-label="Certifications">
               {s.trust.map((t) => (
                 <li key={t.label}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {t.image && <img src={t.image} alt="" loading="lazy" />}
+                  {t.image && <Img src={t.image} alt="" width={80} height={40} sizes="80px" />}
                   <span><b>{t.label}</b>{t.text && <span>{t.text}</span>}</span>
                 </li>
               ))}

@@ -20,7 +20,7 @@ export function CaseFilter({ items, options, logos }: { items: CaseStudy[]; opti
         <span className="small" aria-live="polite">{list.length} {list.length === 1 ? "story" : "stories"}</span>
       </div>
       <div className="grid g3">
-        {list.map((c) => <div key={c.slug} style={{ display: "grid" }}><CaseCard c={c} logo={logos[c.client.toLowerCase()]} /></div>)}
+        {list.map((c, i) => <div key={c.slug} style={{ display: "grid" }}><CaseCard c={c} logo={logos[c.client.toLowerCase()]} priority={i === 0} /></div>)}
       </div>
     </>
   );

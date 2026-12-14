@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { DemoBand } from "@/components/Footer";
 import { CaseCard, Crumbs, logoLookup, Phrases } from "@/components/ui";
 import { Arrow, Check, Icon, productIcon } from "@/components/Icon";
+import { Img } from "@/components/Img";
 import { JsonLd } from "@/components/JsonLd";
 import { getCaseStudies, getCaseStudy, getClients, getProducts, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
@@ -47,14 +48,12 @@ export default async function CasePage({ params }: Props) {
               </div>
               <h1 className="h1" style={{ fontSize: "clamp(32px,3.8vw,50px)" }}><Phrases text={c.title} /></h1>
               <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 28 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {logo && <img src={logo} alt={`${c.client} logo`} style={{ width: 64, height: 64, objectFit: "contain", borderRadius: 14, border: "1px solid var(--line)", background: "#fff", padding: 6 }} />}
+                {logo && <Img src={logo} alt={`${c.client} logo`} width={64} height={64} sizes="64px" style={{ width: 64, height: 64, objectFit: "contain", borderRadius: 14, border: "1px solid var(--line)", background: "#fff", padding: 6 }} />}
                 <b style={{ fontSize: 17 }}>{c.client}</b>
               </div>
             </div>
             <div className="hero-shot">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {c.image && <img src={c.image} alt={`${c.client} customer story`} style={{ objectFit: "cover" }} />}
+              {c.image && <Img src={c.image} alt={`${c.client} customer story`} width={1600} height={900} priority sizes="(max-width: 900px) 90vw, 500px" style={{ objectFit: "cover" }} />}
             </div>
           </div>
         </div>
@@ -91,7 +90,9 @@ export default async function CasePage({ params }: Props) {
               </div>
             </section>
           )}
-          <aside style={{ position: "sticky", top: 110, display: "flex", flexDirection: "column", gap: 16 }}>
+          {/* The side column is as tall as the story text; its cards stick only inside it, so they never slide over the results. */}
+          <aside className="case-side">
+            <div className="case-side-in">
             {p && (
               <Link href={`/products/${p.slug}`} className="card" style={{ gap: 12 }}>
                 <span className="ico"><Icon name={productIcon[p.slug] ?? "layers"} /></span>
@@ -104,6 +105,7 @@ export default async function CasePage({ params }: Props) {
               <b style={{ fontSize: 18 }}>Get results like {c.client}</b>
               <span style={{ color: "rgba(255,255,255,.9)", fontSize: 15 }}>A live demo on a workflow like yours.</span>
               <Link className="btn btn-white btn-sm" href={`/book-a-demo?product=${c.product}`} style={{ alignSelf: "flex-start" }}>Book a demo</Link>
+            </div>
             </div>
           </aside>
         </div>

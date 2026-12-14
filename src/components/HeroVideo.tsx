@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { resized } from "./Img";
 
 /**
  * Hero ad video, framed as the live TARGET 360 app in a browser window,
@@ -28,8 +29,11 @@ export function HeroVideo({ src = "/videos/ask-ad-web.mp4", poster = "/videos/as
       },
       { threshold: 0.25 },
     );
-    io.observe(v);
-    return () => io.disconnect();
+    // The video file is large, so it starts only after everything else on the page has loaded.
+    const start = () => io.observe(v);
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => { window.removeEventListener("load", start); io.disconnect(); };
   }, []);
 
   const toggle = () => {
@@ -47,6 +51,8 @@ export function HeroVideo({ src = "/videos/ask-ad-web.mp4", poster = "/videos/as
 
   return (
     <>
+      {/* On laptops the poster is the first big picture on the page: fetch it early. On phones it sits below the text. */}
+      <link rel="preload" as="image" href={resized(poster, 1200)} media="(min-width: 1141px)" fetchPriority="high" />
       <div className="hero-shot">
         <div className="browser-bar" aria-hidden="true">
           <span className="browser-dots"><i /><i /><i /></span>
@@ -61,7 +67,7 @@ export function HeroVideo({ src = "/videos/ask-ad-web.mp4", poster = "/videos/as
           <video
             ref={ref}
             src={src}
-            poster={poster}
+            poster={resized(poster, 1200)}
             muted
             loop
             playsInline
