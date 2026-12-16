@@ -142,16 +142,15 @@ export function StepGrid({ items }: { items: string[] }) {
   );
 }
 
-/** Client logo lookup by name, for case study cards. */
-export const logoLookup = (clients: Client[]) => {
-  const m = new Map(clients.map((c) => [c.name.toLowerCase(), c.logo]));
-  return (name: string) => m.get(name.toLowerCase());
-};
-
 /** Company name without endings such as "Ltd" or "Private Limited", so "Padma Textiles Ltd" finds the logo saved as "Padma Textiles". */
 const companyKey = (name: string) => name.toLowerCase().replace(/\s+/g, " ").replace(/[^a-z0-9 ]/g, "").replace(/\b(private|pvt|limited|ltd)\b/g, "").replace(/\s+/g, "");
-export const menuLogoLookup = (clients: Client[]) => {
-  const m = new Map(clients.map((c) => [companyKey(c.name), c.logo]));
+/** Logos for story customers that are not in CMS → Client logos yet. A logo added in the CMS wins. */
+const STORY_LOGOS: [string, string][] = [["aienterprises", "/images/clients/aie-group.png"]];
+
+/** Client logo lookup by company name, for the customer story cards, pages and menu. */
+export const logoLookup = (clients: Client[]) => {
+  const m = new Map<string, string | undefined>(STORY_LOGOS);
+  for (const c of clients) if (c.logo) m.set(companyKey(c.name), c.logo);
   return (name: string) => m.get(companyKey(name));
 };
 
@@ -178,11 +177,12 @@ export function CaseCard({ c, logo, priority }: { c: CaseStudy; logo?: string; p
       <div className="body-pad">
         <div className="meta"><span className="badge">{c.productLabel}</span>{c.location && <span className="small">{c.location}</span>}</div>
         <h3>{c.title}</h3>
-        {c.results && (
-          <div className="result-row" style={{ marginTop: 6 }}>
+        {/* Result numbers side by side; a story without numbers shows a short summary, so no card has an empty middle. */}
+        {c.results?.length ? (
+          <div className="result-row">
             {c.results.slice(0, 2).map((r) => <div key={r.label}><strong>{r.value}</strong><span>{r.label}</span></div>)}
           </div>
-        )}
+        ) : c.about ? <p className="case-sum">{c.about}</p> : null}
         <div className="client">
           {logo && <Img src={logo} alt="" width={40} height={40} sizes="40px" />}
           <span>{c.client}</span>

@@ -5,7 +5,7 @@ import "@/styles/globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Consent } from "@/components/Consent";
-import { menuLogoLookup } from "@/components/ui";
+import { logoLookup } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { LivePreview } from "@/components/LivePreview";
 import { ImageGuard } from "@/components/ImageGuard";
@@ -96,7 +96,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         },
       ];
   const featured = cases.filter((c) => c.featured);
-  const storyLogo = menuLogoLookup(clients);
+  const storyLogo = logoLookup(clients);
 
   return (
     <html lang="en" className={`${sora.variable} ${manrope.variable}`}>

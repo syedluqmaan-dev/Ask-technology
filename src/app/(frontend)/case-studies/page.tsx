@@ -2,7 +2,7 @@ import { CaseFilter } from "@/components/CaseFilter";
 import { DemoBand } from "@/components/Footer";
 import { ClientLogos } from "@/components/ClientLogos";
 import { JsonLd } from "@/components/JsonLd";
-import { PageHero } from "@/components/ui";
+import { PageHero, logoLookup } from "@/components/ui";
 import { getCaseStudies, getClients, getProducts, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { itemList } from "@/lib/schema";
@@ -17,7 +17,8 @@ export const metadata = buildMetadata({
 
 export default async function CasesPage() {
   const [s, cases, products, clients] = await Promise.all([getSettings(), getCaseStudies(), getProducts(), getClients()]);
-  const logos = Object.fromEntries(clients.map((c) => [c.name.toLowerCase(), c.logo]));
+  const logo = logoLookup(clients);
+  const logos = Object.fromEntries(cases.map((c) => [c.client.toLowerCase(), logo(c.client)]));
   return (
     <>
       <PageHero

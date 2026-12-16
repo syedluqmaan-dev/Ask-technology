@@ -1,6 +1,6 @@
 import path from "path";
 import { fileURLToPath } from "url";
-import { buildConfig } from "payload";
+import { buildConfig, type CollectionConfig } from "payload";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { FixedToolbarFeature, TextStateFeature, lexicalEditor } from "@payloadcms/richtext-lexical";
 import { TEXT_STATE } from "./lib/textStyles";
@@ -20,6 +20,16 @@ import { pathFor, globalPaths } from "./cms/paths";
 
 /** TEMPORARY: serve CMS images from public/media-files (see the storage plugin below). Set to false to use storage again. */
 const MEDIA_FROM_SITE = true;
+
+/**
+ * Self-hosted server (no S3 storage): uploads are saved on the server's disk under UPLOADS_DIR/<collection>,
+ * outside the code folder, so code updates never touch them. Without UPLOADS_DIR they go to ./<collection>.
+ */
+const uploadsDir = process.env.UPLOADS_DIR;
+const onDisk = (c: CollectionConfig): CollectionConfig =>
+  uploadsDir && !process.env.S3_BUCKET && c.upload
+    ? { ...c, upload: { ...(c.upload === true ? {} : c.upload), staticDir: path.join(uploadsDir, c.slug) } }
+    : c;
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -111,9 +121,9 @@ export default buildConfig({
     // Website content
     ...[Products, Solutions, Industries, Countries, Cities, CaseStudies, Clients, Testimonials, Posts, Categories, Glossary, Jobs, Legal].map(withLineBreaks),
     // Leads (private)
-    Leads, Bookings, JobApplications, Resumes,
+    Leads, Bookings, JobApplications, onDisk(Resumes),
     // Settings
-    Media, Documents, Redirects, Users,
+    onDisk(Media), onDisk(Documents), Redirects, Users,
   ],
   globals: [HomePage, AboutPage, AIPage, CareersPage, PartnerPage, ContactPage, DemoPage, SiteSettings, Navigation].map(withLineBreaks),
   // Rich text (Articles, Legal pages) edits like Word: a toolbar always on top with bold, italic, underline,

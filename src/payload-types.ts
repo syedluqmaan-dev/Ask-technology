@@ -364,7 +364,7 @@ export interface Product {
       }[]
     | null;
   /**
-   * Optional. When set, the steps show as a workflow near the top of the page under this heading. Press Enter where the line should break on the website.
+   * Optional. When set, the Functional Flow diagram shows near the top of the page. The heading on the page is always "Functional Flow"; this text is the caption in the enlarged picture. Press Enter where the line should break on the website.
    */
   stepsTitle?: string | null;
   stepsLead?: string | null;
@@ -573,8 +573,6 @@ export interface Media {
    */
   alt: string;
   caption?: string | null;
-  prefix?: string | null;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -622,8 +620,6 @@ export interface Media {
 export interface Document {
   id: number;
   title: string;
-  prefix?: string | null;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1469,8 +1465,6 @@ export interface JobApplication {
 export interface Resume {
   id: number;
   applicant?: string | null;
-  prefix?: string | null;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -2381,8 +2375,6 @@ export interface JobApplicationsSelect<T extends boolean = true> {
  */
 export interface ResumesSelect<T extends boolean = true> {
   applicant?: T;
-  prefix?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -2402,8 +2394,6 @@ export interface ResumesSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
-  prefix?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -2456,8 +2446,6 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface DocumentsSelect<T extends boolean = true> {
   title?: T;
-  prefix?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

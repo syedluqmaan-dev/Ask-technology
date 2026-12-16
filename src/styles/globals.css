@@ -403,7 +403,12 @@ a.case:hover .cover img { transform: scale(1.04); }
 .case .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .case .client { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; font-weight: 700; font-size: 14.5px; }
 .case .client img { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; border: 1px solid var(--line); background: #fff; padding: 3px; }
-.result-row { display: flex; flex-direction: column; gap: 18px; }
+.result-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 6px; }
+.result-row span { display: block; margin-top: 6px; line-height: 1.4; }
+.case-sum { margin-top: 6px; font-size: 14.5px; line-height: 1.6; color: var(--text); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+/* Laptops: titles take the same height, so the numbers and summaries start on one line across a row. */
+@media (min-width: 1001px) { .case:not(.post-card) h3 { min-height: 4.2em; } }
+@media (max-width: 640px) { .result-row { grid-template-columns: 1fr; } }
 .result-row strong { display: block; font-family: var(--font-head); font-size: 34px; font-weight: 600; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .result-row span { font-size: 14px; color: var(--text); }
 
