@@ -5,7 +5,7 @@ import { getContactPage, getProducts, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { fullAddress, telHref, waHref } from "@/lib/format";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // Once a day; publishing in the CMS refreshes pages at once (afterChange hook).
 
 export async function generateMetadata() {
   const c = await getContactPage();

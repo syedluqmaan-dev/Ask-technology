@@ -18,6 +18,9 @@ import { Leads, Bookings, JobApplications } from "./cms/collections/leads";
 import { HomePage, AboutPage, AIPage, CareersPage, PartnerPage, ContactPage, DemoPage, SiteSettings, Navigation } from "./cms/globals";
 import { pathFor, globalPaths } from "./cms/paths";
 
+/** TEMPORARY: serve CMS images from public/media-files (see the storage plugin below). Set to false to use storage again. */
+const MEDIA_FROM_SITE = true;
+
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
@@ -147,7 +150,14 @@ export default buildConfig({
   plugins: process.env.S3_BUCKET
     ? [
         s3Storage({
-          collections: { media: { prefix: "media" }, documents: { prefix: "documents" }, resumes: { prefix: "private/resumes" } },
+          collections: {
+            // TEMPORARY (Dec 2026): Supabase storage is blocked (free-plan download quota used up), so images are
+            // served from copies in public/media-files instead of from storage. New uploads will not show until this
+            // is removed and storage works again (or the site moves to the client's own server).
+            media: MEDIA_FROM_SITE ? { prefix: "media", generateFileURL: ({ filename }) => `/media-files/${encodeURIComponent(filename)}` } : { prefix: "media" },
+            documents: { prefix: "documents" },
+            resumes: { prefix: "private/resumes" },
+          },
           bucket: process.env.S3_BUCKET,
           config: {
             endpoint: process.env.S3_ENDPOINT,

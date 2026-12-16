@@ -11,7 +11,7 @@ import { article } from "@/lib/schema";
 import { fmtDate, tocFromHtml } from "@/lib/format";
 import { normalizeHeadings } from "@/lib/headings";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // Once a day; publishing in the CMS refreshes pages at once (afterChange hook).
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ slug: string }> };

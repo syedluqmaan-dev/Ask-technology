@@ -6,7 +6,7 @@ import { getPosts, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { itemList } from "@/lib/schema";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // Once a day; publishing in the CMS refreshes pages at once (afterChange hook).
 
 export const metadata = buildMetadata({
   title: "Garment Industry Insights: Apparel ERP, Quality, Production",

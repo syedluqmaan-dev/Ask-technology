@@ -15,7 +15,7 @@ import { buildMetadata } from "@/lib/seo";
 import { itemList } from "@/lib/schema";
 import { telHref } from "@/lib/format";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // Once a day; publishing in the CMS refreshes pages at once (afterChange hook).
 
 const LIFECYCLE = ["Enquiry", "Costing", "Sampling", "Production", "QC", "Shipment"];
 

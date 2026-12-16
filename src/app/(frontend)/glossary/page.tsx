@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { getGlossary, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // Once a day; publishing in the CMS refreshes pages at once (afterChange hook).
 
 export const metadata = buildMetadata({
   title: "Garment Industry Glossary: SMV, AQL, T&A, CMT and More",

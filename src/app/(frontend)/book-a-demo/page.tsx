@@ -11,7 +11,7 @@ import { breadcrumbs } from "@/lib/schema";
 import { telHref, waHref } from "@/lib/format";
 import { Phrases } from "@/components/ui";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // Once a day; publishing in the CMS refreshes pages at once (afterChange hook).
 
 export async function generateMetadata() {
   const d = await getDemoPage();

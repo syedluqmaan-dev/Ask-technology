@@ -7,7 +7,7 @@ import { getCaseStudies, getClients, getProducts, getSettings } from "@/lib/cms"
 import { buildMetadata } from "@/lib/seo";
 import { itemList } from "@/lib/schema";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // Once a day; publishing in the CMS refreshes pages at once (afterChange hook).
 
 export const metadata = buildMetadata({
   title: "Garment ERP Case Studies and Customer Stories | TARGET 360",

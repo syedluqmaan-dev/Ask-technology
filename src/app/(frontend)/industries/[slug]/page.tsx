@@ -9,7 +9,7 @@ import { getIndustries, getIndustry, getProducts, getSettings, getSolutions } fr
 import { buildMetadata } from "@/lib/seo";
 import { service } from "@/lib/schema";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // Once a day; publishing in the CMS refreshes pages at once (afterChange hook).
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ slug: string }> };

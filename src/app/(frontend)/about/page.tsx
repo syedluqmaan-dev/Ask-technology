@@ -9,7 +9,7 @@ import { Accent, Crumbs, Img } from "@/components/ui";
 import { getAbout, getCaseStudies, getClients, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // Once a day; publishing in the CMS refreshes pages at once (afterChange hook).
 
 /** Used until a CEO photo is uploaded in the CMS (About page → CEO photo). */
 const CEO_PHOTO = "/images/team/mohammed-salahuddin.webp";

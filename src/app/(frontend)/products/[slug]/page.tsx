@@ -14,7 +14,7 @@ import { areaId, productPage, softwareApp } from "@/lib/schema";
 import { products as builtIn } from "@/content/products";
 import { Lightbox, ZoomImage } from "@/components/Lightbox";
 
-export const revalidate = 3600;
+export const revalidate = 86400; // Once a day; publishing in the CMS refreshes pages at once (afterChange hook).
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ slug: string }> };
