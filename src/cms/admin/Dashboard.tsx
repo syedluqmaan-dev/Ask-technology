@@ -130,7 +130,7 @@ export async function Dashboard(props: Props) {
         { ok: !!process.env.RESEND_API_KEY, emoji: "✉️", label: "Form emails (Resend)", hint: "Add RESEND_API_KEY in Vercel" },
         { ok: !!s.calLink, emoji: "📅", label: "Demo booking calendar", hint: "Site settings → Integrations" },
         { ok: !!(s.brochure?.file || s.brochure?.fileUrl), emoji: "📑", label: "Brochure download", hint: "Site settings → Trust and brochure" },
-        { ok: !!s.gtmId, emoji: "📊", label: "Google Tag Manager", hint: "Site settings → Integrations" },
+        { ok: true, emoji: "📊", label: "Google Analytics 4 (G-C9QDQ9WGY8)", hint: "Reports at analytics.google.com" },
         { ok: !!s.googleVerification, emoji: "🔎", label: "Google Search Console", hint: "Site settings → Integrations" },
         { ok: !!(s.company?.cin || s.company?.gstin), emoji: "🧾", label: "Company CIN / GSTIN", hint: "Site settings → Company" },
         { ok: !!s.grievance?.name, emoji: "🛡️", label: "Grievance Officer", hint: "Site settings → Contact" },

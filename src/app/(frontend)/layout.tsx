@@ -55,6 +55,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/** GA4 Measurement ID (public, it appears in every visitor's browser). Live builds use ASK's property unless
+ * NEXT_PUBLIC_GA_MEASUREMENT_ID overrides it; set that to "off" to disable. Local `next dev` sends nothing unless it is set. */
+const GA_ID = ((process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? (process.env.NODE_ENV === "production" ? "G-C9QDQ9WGY8" : "")).trim()) || undefined;
+
 export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
@@ -118,7 +122,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
         />
         <main id="main">{children}</main>
         <Footer s={s} columns={columns} />
-        <Consent gtmId={s.gtmId} linkedinId={s.linkedinPartnerId} />
+        <Consent gtmId={s.gtmId} linkedinId={s.linkedinPartnerId} gaId={GA_ID} />
         <ImageGuard />
         <JsonLd data={[organization(s), website(s), localBusiness(s)]} />
         {draft && (

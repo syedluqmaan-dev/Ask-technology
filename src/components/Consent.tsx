@@ -6,8 +6,9 @@ import { useEffect, useState } from "react";
 /**
  * Cookie consent + tracking loader. The banner shows on the first visit until the visitor chooses,
  * whether or not tracking IDs are set yet (the booking calendar and spam check set their own cookies).
- * Google Consent Mode v2 defaults to "denied". GTM is loaded only after the visitor accepts;
- * GA4, Google Ads and other tags are configured inside GTM. LinkedIn Insight loads only after consent too.
+ * Google Consent Mode v2 defaults to "denied". Nothing from Google loads until the visitor accepts.
+ * GA4 loads directly (gtag.js) when NEXT_PUBLIC_GA_MEASUREMENT_ID is set; GTM loads when a GTM ID is set in the CMS.
+ * Use one or the other for GA4, or page views are counted twice. LinkedIn Insight loads only after consent too.
  * Also stores first-touch campaign data (utm, gclid) for 90 days so it can be saved with each lead.
  */
 
@@ -39,7 +40,13 @@ function loadScript(src: string, id: string) {
   document.head.appendChild(el);
 }
 
-function startTracking(gtmId?: string, linkedinId?: string) {
+function startTracking(gtmId?: string, linkedinId?: string, gaId?: string) {
+  if (gaId && /^G-[A-Z0-9]+$/.test(gaId) && !document.getElementById("ga4")) {
+    gtag("js", new Date());
+    // Page changes inside the site are counted by GA4's enhanced measurement (browser history events).
+    gtag("config", gaId);
+    loadScript(`https://www.googletagmanager.com/gtag/js?id=${gaId}`, "ga4");
+  }
   if (gtmId && /^GTM-[A-Z0-9]+$/.test(gtmId)) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
@@ -83,7 +90,7 @@ export function getAttribution(): Record<string, string> {
   }
 }
 
-export function Consent({ gtmId, linkedinId }: { gtmId?: string; linkedinId?: string }) {
+export function Consent({ gtmId, linkedinId, gaId }: { gtmId?: string; linkedinId?: string; gaId?: string }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -97,12 +104,12 @@ export function Consent({ gtmId, linkedinId }: { gtmId?: string; linkedinId?: st
     }
     if (saved === "granted") {
       gtag("consent", "update", { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" });
-      startTracking(gtmId, linkedinId);
+      startTracking(gtmId, linkedinId, gaId);
     } else if (!saved) {
       setShow(true);
     }
     window.askConsent = { open: () => setShow(true) };
-  }, [gtmId, linkedinId]);
+  }, [gtmId, linkedinId, gaId]);
 
   const choose = (c: Choice) => {
     try {
@@ -111,7 +118,7 @@ export function Consent({ gtmId, linkedinId }: { gtmId?: string; linkedinId?: st
       /* ignore */
     }
     gtag("consent", "update", { ad_storage: c, analytics_storage: c, ad_user_data: c, ad_personalization: c });
-    if (c === "granted") startTracking(gtmId, linkedinId);
+    if (c === "granted") startTracking(gtmId, linkedinId, gaId);
     setShow(false);
   };
 
@@ -139,5 +146,6 @@ export function CookieSettingsLink() {
 /** Fire the lead conversion only after a real, successful submission. */
 export function trackLead(event: string, params: Record<string, unknown> = {}) {
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event, ...params });
+  window.dataLayer.push({ event, ...params }); // for GTM
+  gtag("event", event, params); // for GA4 loaded directly; ignored if the visitor declined
 }
