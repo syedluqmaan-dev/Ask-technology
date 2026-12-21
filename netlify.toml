@@ -5,11 +5,3 @@
 [build.environment]
   NODE_VERSION = "22"
   NPM_FLAGS = "--legacy-peer-deps"
-
-# TEMPORARY (Dec 2026): Supabase storage is blocked, so CMS images are served from public/media-files.
-# Old image links (search engines, cached pages) are sent to the copies there.
-[[redirects]]
-  from = "/api/media/file/*"
-  to = "/media-files/:splat"
-  status = 301
-  force = true

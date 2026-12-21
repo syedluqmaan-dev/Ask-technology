@@ -8,6 +8,7 @@ import { withLineBreaks } from "./cms/lineBreaks";
 import { s3Storage } from "@payloadcms/storage-s3";
 import { resendAdapter } from "@payloadcms/email-resend";
 import sharp from "sharp";
+import siteMedia from "./cms/siteMedia.json";
 
 import { Users } from "./cms/collections/Users";
 import { Media, Resumes } from "./cms/collections/Media";
@@ -18,8 +19,15 @@ import { Leads, Bookings, JobApplications } from "./cms/collections/leads";
 import { HomePage, AboutPage, AIPage, CareersPage, PartnerPage, ContactPage, DemoPage, SiteSettings, Navigation } from "./cms/globals";
 import { pathFor, globalPaths } from "./cms/paths";
 
-/** TEMPORARY: serve CMS images from public/media-files (see the storage plugin below). Set to false to use storage again. */
-const MEDIA_FROM_SITE = true;
+/**
+ * Images copied into public/media-files (Dec 2026, while Supabase storage was blocked) are served from there:
+ * fast, and no storage downloads. Every other image (new uploads) is served from storage through /api/media/file.
+ */
+const siteMediaFiles = new Set<string>(siteMedia);
+const mediaFileURL = ({ filename, prefix }: { filename: string; prefix?: string }) =>
+  siteMediaFiles.has(filename)
+    ? `/media-files/${encodeURIComponent(filename)}`
+    : `/api/media/file/${encodeURIComponent(filename)}${prefix ? `?prefix=${encodeURIComponent(prefix)}` : ""}`;
 
 /**
  * Self-hosted server (no S3 storage): uploads are saved on the server's disk under UPLOADS_DIR/<collection>,
@@ -161,10 +169,7 @@ export default buildConfig({
     ? [
         s3Storage({
           collections: {
-            // TEMPORARY (Dec 2026): Supabase storage is blocked (free-plan download quota used up), so images are
-            // served from copies in public/media-files instead of from storage. New uploads will not show until this
-            // is removed and storage works again (or the site moves to the client's own server).
-            media: MEDIA_FROM_SITE ? { prefix: "media", generateFileURL: ({ filename }) => `/media-files/${encodeURIComponent(filename)}` } : { prefix: "media" },
+            media: { prefix: "media", generateFileURL: mediaFileURL },
             documents: { prefix: "documents" },
             resumes: { prefix: "private/resumes" },
           },
