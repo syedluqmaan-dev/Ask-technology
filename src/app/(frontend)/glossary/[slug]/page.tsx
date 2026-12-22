@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { PageHero, ProductRow } from "@/components/ui";
 import { DemoBand } from "@/components/Footer";
 import { Arrow, Icon, productIcon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { getGlossary, getProducts, getSettings, getTerm } from "@/lib/cms";
+import { getGlossary, getProducts, getSettings, getTerm, missing } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { definedTerm, faqPage } from "@/lib/schema";
 
@@ -26,7 +25,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function TermPage({ params }: Props) {
   const { slug } = await params;
   const [s, t, all, products] = await Promise.all([getSettings(), getTerm(slug), getGlossary(), getProducts()]);
-  if (!t) notFound();
+  if (!t) return missing(`/glossary/${slug}`);
   const related = t.related.map((r) => all.find((x) => x.slug === r)).filter(Boolean) as typeof all;
   const product = t.product ? products.find((p) => p.slug === t.product) : undefined;
   const name = t.term.replace(/\s*\(.*\)$/, "");

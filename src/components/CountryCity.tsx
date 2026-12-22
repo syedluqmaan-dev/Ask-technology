@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 /** Countries most of our visitors pick, shown first. Names match public/geo/countries.json. */
 const COMMON = ["India", "Bangladesh", "Sri Lanka", "United Arab Emirates", "United Kingdom", "Vietnam", "Pakistan", "Indonesia", "Cambodia", "Turkey", "United States"];
@@ -35,10 +35,21 @@ export function CountryCity({ defaultCountry = "India", required = true, errors 
   const [country, setCountry] = useState(defaultCountry);
   const [cities, setCities] = useState<string[]>([]);
   const [city, setCity] = useState("");
+  // The lists load when the form comes near the screen (or is used), not while the page itself is loading.
+  const [active, setActive] = useState(false);
+  const selectRef = useRef<HTMLSelectElement>(null);
 
   useEffect(() => {
-    loadCountries().then(setCountries);
+    const el = selectRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return setActive(true);
+    const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { setActive(true); io.disconnect(); } }, { rootMargin: "600px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (active) loadCountries().then(setCountries);
+  }, [active]);
 
   const code = countries.find(([, n]) => n === country)?.[0];
   useEffect(() => {
@@ -47,6 +58,23 @@ export function CountryCity({ defaultCountry = "India", required = true, errors 
     if (code) loadCities(code).then((c) => live && setCities(c));
     return () => { live = false; };
   }, [code]);
+
+  /**
+   * Suggestions for what has been typed, at most 50: names that start with it first, then names that contain it.
+   * (India alone has over 6,000 towns; putting them all in the page made it slow on phones.)
+   */
+  const q = city.trim().toLowerCase();
+  const suggestions = useMemo(() => {
+    if (!q || !cities.length) return [];
+    const starts: string[] = [];
+    const contains: string[] = [];
+    for (const c of cities) {
+      const l = c.toLowerCase();
+      if (l.startsWith(q)) { if (starts.push(c) >= 50) break; }
+      else if (contains.length < 50 && l.includes(q)) contains.push(c);
+    }
+    return starts.concat(contains).slice(0, 50);
+  }, [cities, q]);
 
   const common = COMMON.map((n) => countries.find(([, x]) => x === n)).filter(Boolean) as [string, string][];
   const req = required && <span className="req" aria-hidden="true">*</span>;
@@ -57,8 +85,10 @@ export function CountryCity({ defaultCountry = "India", required = true, errors 
       <label className={fld}>
         <span>Country {req}</span>
         <select
+          ref={selectRef}
           name="country"
           value={country}
+          onFocus={() => setActive(true)}
           required={required}
           autoComplete="country-name"
           aria-invalid={!!errors.country}
@@ -94,7 +124,7 @@ export function CountryCity({ defaultCountry = "India", required = true, errors 
           aria-invalid={!!errors.city}
         />
         <datalist id={`${id}-cities`}>
-          {cities.map((c) => <option key={c} value={c} />)}
+          {suggestions.map((c) => <option key={c} value={c} />)}
         </datalist>
         {errors.city && <span className="err">{errors.city}</span>}
       </label>

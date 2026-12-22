@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Crumbs, FaqSection, Img, PostCard, Phrases } from "@/components/ui";
 import { DemoBand } from "@/components/Footer";
 import { Arrow } from "@/components/Icon";
 import { Prose } from "@/components/Prose";
 import { JsonLd } from "@/components/JsonLd";
-import { getPost, getPosts, getSettings } from "@/lib/cms";
+import { getPost, getPosts, getSettings, missing } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { article } from "@/lib/schema";
 import { fmtDate, tocFromHtml } from "@/lib/format";
@@ -39,7 +38,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function PostPage({ params }: Props) {
   const { slug } = await params;
   const [s, p, all] = await Promise.all([getSettings(), getPost(slug), getPosts()]);
-  if (!p) notFound();
+  if (!p) return missing(`/insights/${slug}`);
   const html = normalizeHeadings(p.body).html;
   const toc = html ? tocFromHtml(html) : [];
   const related = all.filter((x) => x.slug !== p.slug && x.categorySlug === p.categorySlug).slice(0, 3);

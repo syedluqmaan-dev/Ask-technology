@@ -1,5 +1,6 @@
 import { LeadForm } from "@/components/LeadForm";
 import { LocationsMap } from "@/components/LocationsMap";
+import { JsonLd } from "@/components/JsonLd";
 import { Accent, Crumbs } from "@/components/ui";
 import { getContactPage, getProducts, getSettings } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
@@ -17,6 +18,7 @@ export default async function ContactPage() {
   const a = s.address;
   const address = fullAddress(s);
   return (
+    <>
     <section style={{ padding: "64px 0 var(--gap)", background: "linear-gradient(180deg, #F3F8FE 0%, #fff 60%)" }}>
       <div className="wrap">
         <Crumbs s={s} items={[{ name: "Contact us", path: "/contact" }]} />
@@ -62,5 +64,8 @@ export default async function ContactPage() {
         <LocationsMap title="Serving garment businesses across four countries" lead="From our head office in Chennai, we implement and support TARGET 360 for manufacturers, exporters and buying houses in India, the UK, the UAE and Bangladesh." />
       </div>
     </section>
+    {/* Tells Google and AI assistants this is the page for reaching ASK Technology (details are in the Organization data). */}
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "ContactPage", url: `${s.url}/contact`, name: c.seo.title, mainEntity: { "@id": `${s.url}/#organization` } }} />
+    </>
   );
 }

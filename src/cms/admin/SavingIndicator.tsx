@@ -7,6 +7,13 @@ type Phase = "idle" | "busy" | "done";
 /** Background calls the CMS makes on its own; they are not something the editor is waiting for. */
 const QUIET = /\/(refresh-token|payload-preferences|logout|access|me|payload-locked-documents)(\/|\?|$)/;
 
+/** The method the server acts on. Payload sends some reads (relationship and upload pickers) as POST with this header set to GET. */
+function realMethod(input: RequestInfo | URL, init?: RequestInit): string {
+  const method = (init?.method || (input instanceof Request ? input.method : "GET")).toUpperCase();
+  const headers = new Headers(init?.headers || (input instanceof Request ? input.headers : undefined));
+  return (headers.get("X-Payload-HTTP-Method-Override") || method).toUpperCase();
+}
+
 function labelFor(url: string, method: string, body: unknown): string | null {
   if (!url.includes("/api/") || method === "GET" || method === "HEAD" || method === "OPTIONS") return null;
   if (QUIET.test(url)) return null;
@@ -43,7 +50,7 @@ export function SavingIndicator({ children }: { children?: ReactNode }) {
     const original = window.fetch;
     const wrapped: typeof fetch = async (input, init) => {
       const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
-      const method = (init?.method || (input instanceof Request ? input.method : "GET")).toUpperCase();
+      const method = realMethod(input, init);
       const text = labelFor(url, method, init?.body);
       if (!text) return original(input, init);
 

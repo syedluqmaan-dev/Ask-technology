@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { DemoBand } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { Arrow, productIcon } from "@/components/Icon";
 import { FaqSection, FeatureGrid, PageHero, ProductRow } from "@/components/ui";
-import { getIndustries, getIndustry, getProducts, getSettings, getSolutions } from "@/lib/cms";
+import { getIndustries, getIndustry, getProducts, getSettings, getSolutions, missing } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { service } from "@/lib/schema";
 
@@ -27,7 +26,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function IndustryPage({ params }: Props) {
   const { slug } = await params;
   const [s, x, products, solutions] = await Promise.all([getSettings(), getIndustry(slug), getProducts(), getSolutions()]);
-  if (!x) notFound();
+  if (!x) return missing(`/industries/${slug}`);
   const prods = x.products.map((p) => products.find((q) => q.slug === p)).filter(Boolean) as typeof products;
   const sols = x.solutions.map((p) => solutions.find((q) => q.slug === p)).filter(Boolean) as typeof solutions;
 

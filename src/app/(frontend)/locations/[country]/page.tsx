@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { DemoBand } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { Arrow, productIcon } from "@/components/Icon";
 import { CaseCard, FaqSection, FeatureGrid, PageHero, ProductRow, logoLookup } from "@/components/ui";
-import { getCaseStudies, getCities, getClients, getCountries, getCountry, getProducts, getSettings } from "@/lib/cms";
+import { getCaseStudies, getCities, getClients, getCountries, getCountry, getProducts, getSettings, missing } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { countryService } from "@/lib/schema";
 
@@ -27,7 +26,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function CountryPage({ params }: Props) {
   const { country } = await params;
   const [s, c, cities, products, cases, clients] = await Promise.all([getSettings(), getCountry(country), getCities(), getProducts(), getCaseStudies(), getClients()]);
-  if (!c) notFound();
+  if (!c) return missing(`/locations/${country}`);
   const list = cities.filter((x) => x.country === c.slug);
   const prods = c.products.map((p) => products.find((q) => q.slug === p)).filter(Boolean) as typeof products;
   const stories = c.caseStudies.map((x) => cases.find((q) => q.slug === x)).filter(Boolean) as typeof cases;

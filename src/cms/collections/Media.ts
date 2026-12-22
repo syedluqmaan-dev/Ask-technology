@@ -1,11 +1,14 @@
 import type { CollectionConfig } from "payload";
 import { adminOnly, anyone, loggedIn } from "../access";
+import { afterChangeRefresh, afterDeleteRefresh } from "../hooks";
 
 export const Media: CollectionConfig = {
   slug: "media",
   labels: { singular: "Image", plural: "Media library" },
   admin: { group: "Settings", defaultColumns: ["filename", "alt", "updatedAt"], description: "Every image on the website. Always fill in the description for Google and screen readers." },
   access: { read: anyone, create: loggedIn, update: loggedIn, delete: adminOnly },
+  // Replacing a picture or changing its description updates every page that shows it.
+  hooks: { afterChange: [afterChangeRefresh()], afterDelete: [afterDeleteRefresh] },
   upload: {
     mimeTypes: ["image/png", "image/jpeg", "image/webp", "image/avif", "image/gif", "video/mp4"],
     focalPoint: true,

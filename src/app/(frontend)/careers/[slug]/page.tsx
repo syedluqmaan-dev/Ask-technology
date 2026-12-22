@@ -1,8 +1,7 @@
-import { notFound } from "next/navigation";
 import { PageHero, Ticks } from "@/components/ui";
 import { CareersForm } from "@/components/CareersForm";
 import { JsonLd } from "@/components/JsonLd";
-import { getJob, getJobs, getSettings } from "@/lib/cms";
+import { getJob, getJobs, getSettings, missing } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { jobPosting } from "@/lib/schema";
 import { fmtDate } from "@/lib/format";
@@ -25,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function JobPage({ params }: Props) {
   const { slug } = await params;
   const [s, j, jobs] = await Promise.all([getSettings(), getJob(slug), getJobs()]);
-  if (!j) notFound();
+  if (!j) return missing(`/careers/${slug}`);
   return (
     <>
       <PageHero s={s} crumbs={[{ name: "Careers", path: "/careers" }, { name: j.title, path: `/careers/${j.slug}` }]} eyebrow="Careers" title={j.title} lead={j.summary} small>

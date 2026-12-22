@@ -10,7 +10,8 @@ export async function GET(req: Request) {
   const secret = url.searchParams.get("secret") || "";
 
   if (!process.env.PREVIEW_SECRET || secret !== process.env.PREVIEW_SECRET) return new Response("Preview not allowed", { status: 403 });
-  if (!path.startsWith("/") || path.startsWith("//")) return new Response("Invalid path", { status: 400 });
+  // Only addresses on this site ("/\evil.com" is read by browsers as another site).
+  if (!path.startsWith("/") || path.startsWith("//") || path.includes("\\")) return new Response("Invalid path", { status: 400 });
 
   const payload = await getPayload({ config });
   const { user } = await payload.auth({ headers: req.headers });

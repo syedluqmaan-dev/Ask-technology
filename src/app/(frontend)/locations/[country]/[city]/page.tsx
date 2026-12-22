@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { LeadForm } from "@/components/LeadForm";
 import { DemoBand } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { Arrow, productIcon } from "@/components/Icon";
 import { FaqSection, PageHero, ProductRow } from "@/components/ui";
-import { getCities, getCity, getCountry, getProducts, getSettings } from "@/lib/cms";
+import { getCities, getCity, getCountry, getProducts, getSettings, missing } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { cityService } from "@/lib/schema";
 
@@ -29,7 +28,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function CityPage({ params }: Props) {
   const { country: cSlug, city } = await params;
   const [s, c, country, products, cities] = await Promise.all([getSettings(), getCity(cSlug, city), getCountry(cSlug), getProducts(), getCities()]);
-  if (!c || !country) notFound();
+  if (!c || !country) return missing(`/locations/${cSlug}/${city}`);
   const prods = c.products.map((p) => products.find((q) => q.slug === p)).filter(Boolean) as typeof products;
   const nearby = cities.filter((x) => x.country === cSlug && x.slug !== c.slug);
   const place = country.short === "Dubai" ? "the UAE" : country.name;

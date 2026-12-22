@@ -4,6 +4,7 @@ import type { Rich, Settings } from "@/lib/types";
 import { fillTokens } from "@/lib/format";
 import { normalizeHeadings } from "@/lib/headings";
 import { textStateStyle } from "@/lib/textStyles";
+import { cleanLink } from "@/lib/legacyRedirects";
 
 type Block = { format?: string; indent?: number; children?: unknown[] };
 const HEADINGS = new Set(["h1", "h2", "h3", "h4", "h5", "h6"]);
@@ -36,11 +37,21 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   },
 });
 
+type LinkNode = { type?: string; fields?: { url?: unknown }; children?: LinkNode[] };
+/** Tidies every link in the body (lib/legacyRedirects.ts → cleanLink). Works on a copy. */
+function cleanLinks(node: LinkNode): LinkNode {
+  const out: LinkNode = { ...node };
+  if ((node.type === "link" || node.type === "autolink") && typeof node.fields?.url === "string") out.fields = { ...node.fields, url: cleanLink(node.fields.url) };
+  if (Array.isArray(node.children)) out.children = node.children.map(cleanLinks);
+  return out;
+}
+
 /** Article and legal body: Lexical JSON from the CMS, or HTML from the built-in defaults. Fills {{tokens}} from settings. */
 export function Prose({ body: raw, s }: { body: Rich; s?: Settings }) {
   const body = normalizeHeadings(raw);
   if (body.lexical) {
-    const data = s ? (JSON.parse(fillTokens(JSON.stringify(body.lexical), s, true)) as SerializedEditorState) : (body.lexical as SerializedEditorState);
+    const filled = s ? (JSON.parse(fillTokens(JSON.stringify(body.lexical), s, true)) as SerializedEditorState) : (body.lexical as SerializedEditorState);
+    const data = filled?.root ? ({ ...filled, root: cleanLinks(filled.root as LinkNode) } as SerializedEditorState) : filled;
     return (
       <div className="article">
         <RichText data={data} converters={converters} />

@@ -17,7 +17,8 @@ function page(slug: string, label: string, fields: Field[], mod: Module = "websi
     label,
     admin: { group: "Website pages", hidden: ({ user }) => !hasModule(user as never, mod), preview: () => globalPaths[slug] ?? "/" },
     versions: { drafts: { autosave: { interval: 1500 } }, max: 25 },
-    access: { read: () => true, update: canEdit(mod) },
+    // Visitors (the public API) see the published page only, never unpublished drafts. The website reads with overrideAccess.
+    access: { read: ({ req }) => (req.user ? true : { _status: { equals: "published" } }), update: canEdit(mod) },
     hooks: { afterChange: [globalRefresh(globalPaths[slug])] },
     fields,
   };

@@ -393,7 +393,7 @@ export const Categories: CollectionConfig = {
   labels: { singular: "Blog category", plural: "Blog categories" },
   admin: { useAsTitle: "name", group: "Blog", hidden: ({ user }) => !(user && ((user as { role?: string }).role === "admin" || ((user as { modules?: string[] }).modules || []).includes("blog"))) },
   access: { read: anyone, create: canEdit("blog"), update: canEdit("blog"), delete: adminOnly },
-  hooks: { afterChange: [afterChangeRefresh((d) => pathFor("categories", d))] },
+  hooks: { afterChange: [afterChangeRefresh((d) => pathFor("categories", d))], afterDelete: [afterDeleteRefresh] },
   fields: [{ name: "name", type: "text", required: true }, { name: "description", type: "textarea" }, slugField("name")],
 };
 
@@ -478,9 +478,17 @@ export const Redirects: CollectionConfig = {
   labels: { singular: "Redirect", plural: "Redirects" },
   admin: { useAsTitle: "from", defaultColumns: ["from", "to", "permanent"], group: "Settings", description: "Send an old address to a new one so visitors and Google rankings are not lost.", hidden: ({ user }) => !(user && ((user as { role?: string }).role === "admin" || ((user as { modules?: string[] }).modules || []).includes("settings"))) },
   access: { read: moduleOnly("settings"), create: canEdit("settings"), update: canEdit("settings"), delete: canEdit("settings") },
+  // A new redirect works at once, even for an address whose 404 page was already cached.
+  hooks: { afterChange: [afterChangeRefresh()], afterDelete: [afterDeleteRefresh] },
   fields: [
-    { name: "from", type: "text", required: true, unique: true, index: true, admin: { description: "Old address starting with /, for example /old-page" }, validate: (v: unknown) => (typeof v === "string" && v.startsWith("/") ? true : "Must start with /") },
-    { name: "to", type: "text", required: true, admin: { description: "New address, for example /products or https://…" } },
+    { name: "from", type: "text", required: true, unique: true, index: true, admin: { description: "Old address starting with /, for example /old-page" }, validate: (v: unknown) => (typeof v === "string" && v.startsWith("/") && !v.startsWith("//") ? true : "Must start with / (for example /old-page)") },
+    {
+      name: "to",
+      type: "text",
+      required: true,
+      admin: { description: "New address, for example /products or https://…" },
+      validate: (v: unknown) => (typeof v === "string" && /^(\/(?!\/)|https?:\/\/)/.test(v.trim()) ? true : "Must start with / or https://"),
+    },
     { name: "permanent", type: "checkbox", defaultValue: true, label: "Permanent (301)" },
   ],
 };
@@ -512,6 +520,7 @@ export const Documents: CollectionConfig = {
   labels: { singular: "Document", plural: "Documents" },
   admin: { group: "Settings", description: "PDFs visitors can download, for example the product brochure. Choose it in Site settings → Brochure.", hidden: ({ user }) => !(user && ((user as { role?: string }).role === "admin" || ((user as { modules?: string[] }).modules || []).includes("settings"))) },
   access: { read: anyone, create: canEdit("settings"), update: canEdit("settings"), delete: adminOnly },
+  hooks: { afterChange: [afterChangeRefresh()], afterDelete: [afterDeleteRefresh] },
   upload: { mimeTypes: ["application/pdf"] },
   fields: [{ name: "title", type: "text", required: true }],
 };

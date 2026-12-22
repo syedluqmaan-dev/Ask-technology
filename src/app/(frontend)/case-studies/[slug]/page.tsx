@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { DemoBand } from "@/components/Footer";
 import { CaseCard, Crumbs, logoLookup, Phrases } from "@/components/ui";
 import { Arrow, Check, Icon, productIcon } from "@/components/Icon";
 import { Img } from "@/components/Img";
 import { JsonLd } from "@/components/JsonLd";
-import { getCaseStudies, getCaseStudy, getClients, getProducts, getSettings } from "@/lib/cms";
+import { getCaseStudies, getCaseStudy, getClients, getProducts, getSettings, missing } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { caseStudyArticle } from "@/lib/schema";
 import { fmtDate } from "@/lib/format";
@@ -28,7 +27,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function CasePage({ params }: Props) {
   const { slug } = await params;
   const [s, c, all, products, clients] = await Promise.all([getSettings(), getCaseStudy(slug), getCaseStudies(), getProducts(), getClients()]);
-  if (!c) notFound();
+  if (!c) return missing(`/case-studies/${slug}`);
   const p = products.find((x) => x.slug === c.product);
   const lookup = logoLookup(clients);
   const logo = lookup(c.client);

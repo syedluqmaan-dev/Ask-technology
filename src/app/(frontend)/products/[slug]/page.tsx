@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { LeadForm } from "@/components/LeadForm";
 import { Reveal } from "@/components/Reveal";
 import { Accent, Crumbs, FaqSection, splitHeading } from "@/components/ui";
@@ -8,7 +7,7 @@ import { Arrow, Check, Icon } from "@/components/Icon";
 import { Img } from "@/components/Img";
 import { JsonLd } from "@/components/JsonLd";
 import { BrochureButton } from "@/components/BrochureButton";
-import { getDemoPage, getProduct, getProducts, getSettings, shapeOf } from "@/lib/cms";
+import { getDemoPage, getProduct, getProducts, getSettings, shapeOf, missing } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { areaId, productPage, softwareApp } from "@/lib/schema";
 import { products as builtIn } from "@/content/products";
@@ -44,7 +43,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
   const [s, cms, all, demo] = await Promise.all([getSettings(), getProduct(slug), getProducts(), getDemoPage()]);
-  if (!cms) notFound();
+  if (!cms) return missing(`/products/${slug}`);
 
   // A picture uploaded in the CMS wins; otherwise the old site's picture from the built-in product data is used
   // (matched by title, then by position). The brochure is the one shared by every product page (Site settings →

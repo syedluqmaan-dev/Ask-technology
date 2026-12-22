@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { PageHero, PostCard } from "@/components/ui";
 import { DemoBand } from "@/components/Footer";
-import { getCategories, getPosts, getSettings } from "@/lib/cms";
+import { getCategories, getPosts, getSettings, missing } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 
 export const revalidate = 86400; // Once a day; publishing in the CMS refreshes pages at once (afterChange hook).
@@ -26,7 +25,7 @@ export default async function CategoryPage({ params }: Props) {
   const { slug } = await params;
   const [s, cats, posts] = await Promise.all([getSettings(), getCategories(), getPosts()]);
   const c = cats.find((x) => x.slug === slug);
-  if (!c) notFound();
+  if (!c) return missing(`/insights/category/${slug}`);
   const list = posts.filter((p) => p.categorySlug === slug);
   const used = cats.filter((x) => posts.some((p) => p.categorySlug === x.slug));
   return (

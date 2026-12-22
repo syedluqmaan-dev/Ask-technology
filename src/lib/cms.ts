@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { draftMode } from "next/headers";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import type { Payload, Where } from "payload";
 import * as D from "@/content";
 import type {
@@ -421,8 +422,20 @@ export const getLegal = cache(async (slug: string): Promise<LegalDoc | undefined
 export const getRedirect = async (from: string) => {
   const docs = await find("redirects", { where: { from: { equals: from } }, limit: 1, versioned: false });
   const d = docs?.[0];
-  return d ? { to: str(d.to), permanent: d.permanent !== false } : null;
+  // The address as typed: page-text formatting (str) is not for URLs.
+  return d && raw(d.to) ? { to: raw(d.to), permanent: d.permanent !== false } : null;
 };
+
+/**
+ * For a page that does not exist (for example a product or article whose slug was changed): follows the
+ * matching redirect from CMS → Settings → Redirects, otherwise shows the 404 page. The catch-all route only
+ * sees addresses no page matches, so /products/old-name and similar must check here.
+ */
+export async function missing(path: string): Promise<never> {
+  const r = await getRedirect(path);
+  if (r && r.to !== path) (r.permanent ? permanentRedirect : redirect)(r.to);
+  notFound();
+}
 
 /* ───────────────────────── Page globals ───────────────────────── */
 

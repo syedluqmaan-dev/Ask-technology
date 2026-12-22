@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { DemoBand } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { Arrow, productIcon } from "@/components/Icon";
 import { FaqSection, FeatureGrid, LinkCard, PageHero, ProductRow, StepGrid } from "@/components/ui";
-import { getGlossary, getProducts, getSettings, getSolution, getSolutions } from "@/lib/cms";
+import { getGlossary, getProducts, getSettings, getSolution, getSolutions, missing } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { solutionService } from "@/lib/schema";
 
@@ -27,7 +26,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function SolutionPage({ params }: Props) {
   const { slug } = await params;
   const [s, x, all, products, glossary] = await Promise.all([getSettings(), getSolution(slug), getSolutions(), getProducts(), getGlossary()]);
-  if (!x) notFound();
+  if (!x) return missing(`/solutions/${slug}`);
   const prods = x.products.map((p) => products.find((q) => q.slug === p)).filter(Boolean) as typeof products;
   const others = all.filter((o) => o.slug !== x.slug).slice(0, 3);
   const terms = glossary.filter((t) => t.product && x.products.includes(t.product)).slice(0, 8);
