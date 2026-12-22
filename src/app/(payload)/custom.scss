@@ -507,3 +507,27 @@ body { padding-bottom: 32px; }
 .ask-icon:hover { border-color: var(--theme-elevation-400); }
 .ask-icon.on { border-color: #2c3e9e; background: #eef2fd; color: #2c3e9e; box-shadow: 0 0 0 1px #2c3e9e; }
 .ask-icon:disabled { cursor: default; opacity: .6; }
+
+/* ───────────── Saving indicator (src/cms/admin/SavingIndicator.tsx) ───────────── */
+
+.ask-saving { position: fixed; inset: 0; z-index: 10000; pointer-events: none; }
+.ask-saving__shield { position: absolute; inset: 0; background: rgba(246, 248, 252, 0.45); backdrop-filter: blur(1.5px); pointer-events: auto; cursor: progress; animation: ask-fade 0.2s ease; }
+.ask-saving__bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; overflow: hidden; background: rgba(69, 96, 208, 0.15); }
+.ask-saving__bar::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; background: var(--ask-grad); border-radius: 3px; animation: ask-bar 1.1s ease-in-out infinite; }
+.ask-saving__card {
+  position: absolute; top: 72px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px; padding: 14px 22px 14px 16px;
+  background: #fff; border: 1px solid var(--ask-line); border-radius: 16px; box-shadow: var(--ask-shadow-2);
+  font-family: var(--font-body); color: var(--ask-ink); animation: ask-pop 0.22s ease; pointer-events: auto;
+}
+.ask-saving__card strong { display: block; font-size: 15px; font-weight: 700; }
+.ask-saving__card small { display: block; font-size: 12.5px; color: var(--ask-muted); margin-top: 2px; }
+.ask-saving__spin { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 3px solid var(--t-blue-bg); border-top-color: var(--ask-blue); border-right-color: var(--ask-sky); animation: ask-spin 0.75s linear infinite; }
+.ask-saving__tick { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--t-green-bg); color: var(--t-green); font-weight: 800; font-size: 15px; }
+.ask-saving--done .ask-saving__card { border-color: #b7dfc3; }
+
+@keyframes ask-spin { to { transform: rotate(360deg); } }
+@keyframes ask-bar { 0% { left: -40%; } 100% { left: 100%; } }
+@keyframes ask-pop { from { opacity: 0; transform: translate(-50%, -8px) scale(0.97); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@keyframes ask-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ask-saving__spin, .ask-saving__bar::after { animation-duration: 2.5s; } }
