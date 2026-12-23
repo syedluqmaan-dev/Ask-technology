@@ -2,7 +2,8 @@ import { after } from "next/server";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { getSettings } from "@/lib/cms";
-import { clean, clientIp, isEmail, isPhone, rateLimit, sameOrigin, verifyTurnstile } from "@/lib/security";
+import { clean, clientIp, domainReceivesMail, isPhone, rateLimit, sameOrigin, verifyTurnstile } from "@/lib/security";
+import { emailDomain, workEmailError } from "@/lib/workEmail";
 import { leadAdmin, leadThankYou, notifyList, sendEmail, type LeadData } from "@/lib/email";
 
 export const runtime = "nodejs";
@@ -51,9 +52,12 @@ export async function POST(req: Request) {
   };
 
   if (lead.name.length < 2) return json({ error: "Enter your name." }, 400);
-  if (!isEmail(lead.email)) return json({ error: "Enter a valid email address." }, 400);
+  // Company email only: personal and throwaway mailboxes are refused, and the domain must be registered for mail.
+  const emailErr = workEmailError(lead.email);
+  if (emailErr) return json({ error: emailErr }, 400);
+  if (!(await domainReceivesMail(emailDomain(lead.email)))) return json({ error: "This email domain does not exist or cannot receive email. Please check it, or use your company email." }, 400);
   if (!isPhone(lead.phone || "")) return json({ error: "Enter a valid phone number." }, 400);
-  if (lead.type === "brochure" && (lead.company || "").length < 2) return json({ error: "Enter your company name." }, 400);
+  if ((lead.company || "").length < 2) return json({ error: "Enter your company name." }, 400);
   if (body.consent !== "yes") return json({ error: "Please tick the consent box so we can reply." }, 400);
 
   let cmsUrl: string | undefined;

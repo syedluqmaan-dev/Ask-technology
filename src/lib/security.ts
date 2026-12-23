@@ -56,3 +56,25 @@ export const clean = (v: unknown, max = 200) =>
 
 export const isEmail = (v: string) => /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/.test(v);
 export const isPhone = (v: string) => !v || /^[+\d][\d\s()-]{6,19}$/.test(v);
+
+/**
+ * True when the email domain is registered and set up to receive mail (it has MX records, or at least an address).
+ * A slow or failing DNS lookup counts as fine, so a network problem never blocks a real visitor.
+ */
+export async function domainReceivesMail(domain: string): Promise<boolean> {
+  const { promises: dns } = await import("dns");
+  const timeout = <T,>(p: Promise<T>) => Promise.race([p, new Promise<"slow">((r) => setTimeout(() => r("slow"), 3000))]);
+  const missing = (e: unknown) => ["ENOTFOUND", "ENODATA", "ESERVFAIL", "NXDOMAIN"].includes((e as NodeJS.ErrnoException)?.code || "");
+  try {
+    const mx = await timeout(dns.resolveMx(domain));
+    if (mx === "slow" || mx.some((r) => r.exchange && r.exchange !== ".")) return true;
+  } catch (e) {
+    if (!missing(e)) return true;
+  }
+  try {
+    const a = await timeout(dns.resolve4(domain));
+    return a === "slow" || a.length > 0;
+  } catch (e) {
+    return !missing(e);
+  }
+}

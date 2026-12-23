@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { getAttribution, trackLead } from "./Consent";
 import { Turnstile } from "./Turnstile";
 import { CountryCity } from "./CountryCity";
+import { workEmailError } from "@/lib/workEmail";
 
 const SLOTS = ["10:00 am", "11:30 am", "2:00 pm", "3:30 pm", "5:00 pm"];
 const ZONES = [
@@ -88,8 +89,12 @@ export function BookingForm({ products, phone }: { products: Mod[]; phone: strin
     e.preventDefault();
     if (step < 2) return next();
     if (day === null || slot === null) return go(1);
-    setState("sending");
     const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
+    const emailErr = workEmailError(data.email || "");
+    if (emailErr) return setHint(emailErr);
+    if ((data.company || "").trim().length < 2) return setHint("Enter your company name.");
+    setHint("");
+    setState("sending");
     try {
       const res = await fetch("/api/forms/lead", {
         method: "POST",
@@ -200,9 +205,9 @@ export function BookingForm({ products, phone }: { products: Mod[]; phone: strin
             </div>
             <div className="fields bk-fields">
               <label className="fld"><span>Full name <span className="req" aria-hidden="true">*</span></span><input name="name" autoComplete="name" required minLength={2} /></label>
-              <label className="fld"><span>Work email <span className="req" aria-hidden="true">*</span></span><input name="email" type="email" autoComplete="email" inputMode="email" required /></label>
+              <label className="fld"><span>Company email <span className="req" aria-hidden="true">*</span></span><input name="email" type="email" autoComplete="email" inputMode="email" placeholder="name@yourcompany.com" required /></label>
               <label className="fld"><span>Phone or WhatsApp <span className="req" aria-hidden="true">*</span></span><input name="phone" type="tel" autoComplete="tel" inputMode="tel" required /></label>
-              <label className="fld"><span>Company name <span className="req" aria-hidden="true">*</span></span><input name="company" autoComplete="organization" required /></label>
+              <label className="fld"><span>Company name <span className="req" aria-hidden="true">*</span></span><input name="company" autoComplete="organization" required minLength={2} /></label>
               {/* Starts on the country of the chosen time zone. */}
               <CountryCity key={zone} defaultCountry={ZONES[zone].country} />
               <label className="fld full">Business type

@@ -6,6 +6,7 @@ import { getAttribution, trackLead } from "./Consent";
 import { Turnstile } from "./Turnstile";
 import { CountryCity } from "./CountryCity";
 import { HEARD_FROM } from "@/lib/heard";
+import { workEmailError } from "@/lib/workEmail";
 
 type Props = {
   type: "demo" | "contact" | "partner" | "ai" | "product";
@@ -19,7 +20,7 @@ type Props = {
   email?: string;
 };
 
-type Errors = Partial<Record<"name" | "email" | "phone" | "country" | "city" | "consent" | "form", string>>;
+type Errors = Partial<Record<"name" | "email" | "phone" | "company" | "country" | "city" | "consent" | "form", string>>;
 
 /** Enquiry form used on product, AI, partner and contact pages. Saves to CMS → Leads and emails the team and the visitor. */
 export function LeadForm({ type, button = "Request a call back", products, defaultProduct, extraLabel = "Remarks", partnerType = false, phone = "+91 98408 99559", email = "sales@asktek.net" }: Props) {
@@ -44,7 +45,9 @@ export function LeadForm({ type, button = "Request a call back", products, defau
     const errs: Errors = {};
     if (!data.name?.trim() || data.name.trim().length < 2) errs.name = "Enter your name.";
     if (!/^[+\d][\d\s()-]{6,19}$/.test(data.phone || "")) errs.phone = "Enter a phone number with country code, for example +91 98408 99559.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email || "")) errs.email = "Enter a valid email, for example name@company.com.";
+    if ((data.company || "").trim().length < 2) errs.company = "Enter your company name.";
+    const emailErr = workEmailError(data.email || "");
+    if (emailErr) errs.email = emailErr;
     if (!data.country?.trim()) errs.country = "Choose your country.";
     if ((data.city || "").trim().length < 2) errs.city = "Choose or type your city.";
     if (!data.consent) errs.consent = "Tick the box so we can reply to you.";
@@ -90,9 +93,12 @@ export function LeadForm({ type, button = "Request a call back", products, defau
           <input name="phone" type="tel" inputMode="tel" autoComplete="tel" required aria-invalid={!!errors.phone} aria-describedby={errors.phone ? f("phone-e") : undefined} />
           {err("phone", f("phone-e"))}
         </label>
-        <label className="fld">Company name<input name="company" type="text" autoComplete="organization" /></label>
-        <label className="fld"><span>Work email <span className="req" aria-hidden="true">*</span></span>
-          <input name="email" type="email" autoComplete="email" required aria-invalid={!!errors.email} aria-describedby={errors.email ? f("email-e") : undefined} />
+        <label className="fld"><span>Company name <span className="req" aria-hidden="true">*</span></span>
+          <input name="company" type="text" autoComplete="organization" required aria-invalid={!!errors.company} aria-describedby={errors.company ? f("company-e") : undefined} />
+          {err("company", f("company-e"))}
+        </label>
+        <label className="fld"><span>Company email <span className="req" aria-hidden="true">*</span></span>
+          <input name="email" type="email" autoComplete="email" inputMode="email" placeholder="name@yourcompany.com" required aria-invalid={!!errors.email} aria-describedby={errors.email ? f("email-e") : undefined} />
           {err("email", f("email-e"))}
         </label>
         <CountryCity errors={{ country: errors.country, city: errors.city }} />

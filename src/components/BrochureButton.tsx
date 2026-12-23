@@ -5,6 +5,7 @@ import { useCallback, useRef, useState } from "react";
 import { getAttribution, trackLead } from "./Consent";
 import { Turnstile } from "./Turnstile";
 import { CountryCity } from "./CountryCity";
+import { workEmailError } from "@/lib/workEmail";
 
 const Download = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
@@ -33,7 +34,8 @@ export function BrochureButton({ url, product, className = "btn btn-ghost" }: { 
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
     if ((data.name || "").trim().length < 2) return setError("Enter your name.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email || "")) return setError("Enter a valid work email.");
+    const emailErr = workEmailError(data.email || "");
+    if (emailErr) return setError(emailErr);
     if (!/^[+\d][\d\s()-]{6,19}$/.test((data.phone || "").trim())) return setError("Enter a valid phone number.");
     if ((data.company || "").trim().length < 2) return setError("Enter your company name.");
     if (!data.country?.trim()) return setError("Choose your country.");
@@ -83,7 +85,7 @@ export function BrochureButton({ url, product, className = "btn btn-ghost" }: { 
                 <p className="body" style={{ margin: "6px 0 18px" }}>Tell us where to reach you and the brochure opens straight away.</p>
                 <form className="brochure-form" onSubmit={submit} noValidate>
                   <label className="fld"><span>Name <span className="req" aria-hidden="true">*</span></span><input name="name" autoComplete="name" required /></label>
-                  <label className="fld"><span>Work email <span className="req" aria-hidden="true">*</span></span><input name="email" type="email" autoComplete="email" required /></label>
+                  <label className="fld"><span>Company email <span className="req" aria-hidden="true">*</span></span><input name="email" type="email" autoComplete="email" inputMode="email" placeholder="name@yourcompany.com" required /></label>
                   <label className="fld"><span>Phone <span className="req" aria-hidden="true">*</span></span><input name="phone" type="tel" autoComplete="tel" required /></label>
                   <label className="fld"><span>Company <span className="req" aria-hidden="true">*</span></span><input name="company" autoComplete="organization" required /></label>
                   <CountryCity />
